@@ -1,0 +1,13 @@
+{
+  "case_id": "AT-10",
+  "scope": "US2-only",
+  "criteria": {
+    "mission": "indeterminate",
+    "obligations": "indeterminate",
+    "risk": "supported",
+    "correctness": "supported",
+    "correctness-control": "supported"
+  },
+  "recorded_results": "supported",
+  "terminal_complete": "claimed-complete"
+}

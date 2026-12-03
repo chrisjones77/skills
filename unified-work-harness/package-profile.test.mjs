@@ -11,7 +11,9 @@ import { packageInventory, resolvePackageProfile } from "./package.mjs";
 test("all inventory entries resolve to inspected package bytes without conferring authority",()=>{
   const inventory=packageInventory();
   const names=inventory.capabilities.map(c=>c.name);
-  assert.deepEqual(names.sort(),listWorkCapabilities().map(c=>c.name).sort());
+  assert.deepEqual(names.filter(n=>n!=="evidence_review").sort(),listWorkCapabilities().map(c=>c.name).sort());
+  assert.ok(names.includes("evidence_review"));
+  assert.ok(!listWorkCapabilities().some(c=>c.name==="evidence_review"));
   const all=["read","write","git","dispatch","provider","network"];
   const req={primary:"0xB",companions:["0x3"],sourceSha256:inventory.sourceSha256,requiredCapabilities:names,effectCeiling:all};
   const profile=resolvePackageProfile(req);

@@ -1,0 +1,35 @@
+{
+  "case_id": "AT-12",
+  "hosts": {
+    "complete-host": {
+      "uwh": [
+        "yes",
+        "yes",
+        "unknown",
+        "no"
+      ],
+      "adapter": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    }
+  },
+  "baselines": {
+    "complete-host": {
+      "uwh": [
+        "present",
+        "present",
+        "unknown",
+        "accepted"
+      ],
+      "adapter": [
+        "present",
+        "present",
+        "yes",
+        "accepted"
+      ]
+    }
+  }
+}

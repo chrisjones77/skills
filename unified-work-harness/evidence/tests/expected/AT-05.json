@@ -1,0 +1,13 @@
+{
+  "case_id": "AT-05",
+  "scope": "US2-only",
+  "criteria": {
+    "mission": "supported",
+    "obligations": "indeterminate",
+    "risk": "indeterminate",
+    "correctness": "contradicted",
+    "correctness-control": "supported"
+  },
+  "recorded_results": "supported",
+  "terminal_complete": "claimed-complete"
+}

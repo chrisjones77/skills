@@ -1,0 +1,17 @@
+{
+  "case_id": "AT-13",
+  "policies": {
+    "optional-recording": {
+      "qualification": "proposed-qualified",
+      "recording": "optional-failed"
+    },
+    "required-recording": {
+      "qualification": "unqualified",
+      "recording": "required-failed"
+    },
+    "missing-response": {
+      "qualification": "unqualified",
+      "recording": "available"
+    }
+  }
+}

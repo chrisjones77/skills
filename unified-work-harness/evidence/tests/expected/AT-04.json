@@ -1,0 +1,18 @@
+{
+  "case_id": "AT-04",
+  "scope": "US1-only",
+  "bindings": [
+    {
+      "binding_id": "binding-0-1",
+      "content_binding": "matched",
+      "historical_adoption": "not-recorded",
+      "is_current_assignment": true,
+      "current_disposition": "declined",
+      "work_state": "paused",
+      "review_state": "pending",
+      "validity": "within-window",
+      "window_at_acceptance": "unknown",
+      "window_at_evaluation": "within"
+    }
+  ]
+}

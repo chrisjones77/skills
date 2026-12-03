@@ -1,0 +1,65 @@
+{
+  "case_id": "AT-14",
+  "policies": {
+    "bounded-response": {
+      "qualification": "proposed-qualified",
+      "recording": "available"
+    }
+  },
+  "scenarios": {
+    "scenario-0": {
+      "disposition": "target-reached",
+      "stop": "target-reached",
+      "recovery": "none",
+      "consumed": 1
+    },
+    "scenario-1": {
+      "disposition": "stable-but-wrong",
+      "stop": "no-progress",
+      "recovery": "review",
+      "consumed": 1
+    },
+    "scenario-2": {
+      "disposition": "oscillation",
+      "stop": "oscillation",
+      "recovery": "review",
+      "consumed": 1
+    },
+    "scenario-3": {
+      "disposition": "regression",
+      "stop": "regression",
+      "recovery": "review",
+      "consumed": 1
+    },
+    "scenario-4": {
+      "disposition": "no-progress",
+      "stop": "no-progress",
+      "recovery": "review",
+      "consumed": 1
+    },
+    "scenario-5": {
+      "disposition": "blocked",
+      "stop": "applicability-failure",
+      "recovery": "review",
+      "consumed": 0
+    },
+    "scenario-6": {
+      "disposition": "exhausted",
+      "stop": "budget-exhausted",
+      "recovery": "review",
+      "consumed": 3
+    },
+    "scenario-7": {
+      "disposition": "unknown-effect",
+      "stop": "unknown-effect",
+      "recovery": "reconcile",
+      "consumed": 1
+    },
+    "scenario-8": {
+      "disposition": "out-of-envelope",
+      "stop": "applicability-failure",
+      "recovery": "review",
+      "consumed": 0
+    }
+  }
+}
