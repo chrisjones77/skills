@@ -9,6 +9,17 @@ The Universal Work Harness coordinates scoped human, agent and hybrid work. QVCH
 
 Start with the [package resolver](package-guide.md) and [capability crosswalk](capabilities.md). For a human-led task, use the [worked engineering and advisory methods](methods.md). For an assignment, record [intake review](intake.md) and follow the [attended lifecycle](coordination.md). For new package-bound read-only work use [the v6 contract](integrated.md). For execution, select [supervised sequential review](queue.md) or [scoped candidate changes](candidate.md). The operator and recipient must establish actual authority for the selected path.
 
+## Optional offline evidence review
+
+For supplied promise/evidence records, host capability declarations, bounded
+response scenarios or saved reports, read [evidence-review.md](evidence-review.md).
+The optional `evidence_review` method evaluates fictional/synthetic records and
+checks retained relationships; it never collects evidence, qualifies a host,
+authenticates an owner, dispatches work or grants adoption. Keep UWH as the
+coordinator and QVCH as purpose selection. Historical operational records require
+their original format and independently reviewed adapters; do not convert them
+by replacing schema names or source hashes.
+
 ## Original bundle and compatibility interfaces
 
 This self-contained package combines three layers: QVCH-style purpose routing, a Hypervisor v1 work contract, and a read-only agent executor. It coordinates bounded work. The bundled runtime uses Node.js built-ins only; it does not import another skill or repository. A real run additionally needs Git, OpenCode, and an explicitly approved local model endpoint. An endpoint on loopback is not proof that the model processes data locally; verify the model and deployment independently.

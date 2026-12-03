@@ -1,0 +1,1164 @@
+{
+  "schema": "uwh.assurance.case.v1",
+  "case_id": "AT-11",
+  "synthetic": true,
+  "evaluation_at": "2026-11-16T12:00:30.000Z",
+  "work": {
+    "namespace": "fiction",
+    "id": "host-review"
+  },
+  "records": [
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-context"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "complete-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "complete-host",
+          "id": "complete-host",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 1,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-uwh"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "complete-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "complete-host",
+          "id": "uwh",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 2,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "adoption-decision",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-uwh-adoption"
+      },
+      "revision": 1,
+      "payload": {
+        "component": "uwh",
+        "candidate_revision": "B",
+        "candidate_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "intended_use": "inspect",
+        "decision_role": "fictional-owner",
+        "decided_at": "2026-11-16T12:00:10.000Z",
+        "disposition": "accepted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "complete-host-uwh",
+            "revision": 1,
+            "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+            "producer_id": "complete-host",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "limits": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-outbox"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "complete-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "complete-host",
+          "id": "outbox",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 3,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "adoption-decision",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-outbox-adoption"
+      },
+      "revision": 1,
+      "payload": {
+        "component": "outbox",
+        "candidate_revision": "B",
+        "candidate_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "intended_use": "inspect",
+        "decision_role": "fictional-owner",
+        "decided_at": "2026-11-16T12:00:10.000Z",
+        "disposition": "accepted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "complete-host-outbox",
+            "revision": 1,
+            "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+            "producer_id": "complete-host",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "limits": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-adapter"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "complete-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "complete-host",
+          "id": "adapter",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 4,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "adoption-decision",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host-adapter-adoption"
+      },
+      "revision": 1,
+      "payload": {
+        "component": "adapter",
+        "candidate_revision": "wrong",
+        "candidate_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "intended_use": "inspect",
+        "decision_role": "fictional-owner",
+        "decided_at": "2026-11-16T12:00:10.000Z",
+        "disposition": "accepted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "complete-host-adapter",
+            "revision": 1,
+            "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+            "producer_id": "complete-host",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "limits": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "limited-host-context"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "limited-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "limited-host",
+          "id": "limited-host",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 5,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "limited-host-uwh"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "limited-host",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-operator",
+        "subject": {
+          "namespace": "limited-host",
+          "id": "uwh",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:00.000Z",
+        "sequence": 6,
+        "meaning_class": "observed",
+        "provenance": "synthetic",
+        "coverage": [
+          "support"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "adoption-decision",
+      "key": {
+        "namespace": "fiction",
+        "id": "limited-host-uwh-adoption"
+      },
+      "revision": 1,
+      "payload": {
+        "component": "uwh",
+        "candidate_revision": "B",
+        "candidate_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "intended_use": "inspect",
+        "decision_role": "fictional-owner",
+        "decided_at": "2026-11-16T12:00:10.000Z",
+        "disposition": "accepted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "limited-host-uwh",
+            "revision": 1,
+            "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+            "producer_id": "limited-host",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "limits": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "host",
+      "key": {
+        "namespace": "fiction",
+        "id": "complete-host"
+      },
+      "revision": 1,
+      "payload": {
+        "host_id": "complete-host",
+        "runtime": {
+          "name": "node",
+          "version": "fictional-24"
+        },
+        "adapter": {
+          "name": "fictional-local",
+          "version": "1"
+        },
+        "contract_families": [
+          "attended-coordination.v1"
+        ],
+        "filesystem_boundary": "Fictional read boundary",
+        "network_boundary": "Fictional disabled network",
+        "identity_basis": "Fictional operator identity",
+        "provider_locality": "Fictional local provider",
+        "cancellation_limits": "Fictional bounded cancellation",
+        "intended_use": "inspect",
+        "capabilities": [
+          {
+            "name": "uwh",
+            "components": [
+              "uwh"
+            ],
+            "implemented": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "available": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualified": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "authorized": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            }
+          },
+          {
+            "name": "outbox",
+            "components": [
+              "outbox"
+            ],
+            "implemented": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "available": {
+              "value": "no",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualified": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "authorized": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            }
+          },
+          {
+            "name": "adapter",
+            "components": [
+              "adapter"
+            ],
+            "implemented": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "available": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualified": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "authorized": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            }
+          }
+        ],
+        "baselines": [
+          {
+            "component": "uwh",
+            "installed": {
+              "state": "present",
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "candidate": {
+              "state": "present",
+              "identity": {
+                "revision": "B",
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualification": {
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "intended_use": "inspect",
+              "at": "2026-11-16T12:00:10.000Z",
+              "state": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-uwh",
+                  "revision": 1,
+                  "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "adoption": {
+              "kind": "adoption-decision",
+              "namespace": "fiction",
+              "id": "complete-host-uwh-adoption",
+              "revision": 1,
+              "sha256": "8f6d3e70ce6fa3bc1197dc50d88c21413f9e524247d573a784c076de05c94ff6"
+            }
+          },
+          {
+            "component": "outbox",
+            "installed": {
+              "state": "absent",
+              "identity": null,
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": "absent"
+            },
+            "candidate": {
+              "state": "present",
+              "identity": {
+                "revision": "B",
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualification": {
+              "identity": {
+                "revision": "B",
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "intended_use": "inspect",
+              "at": "2026-11-16T12:00:10.000Z",
+              "state": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-outbox",
+                  "revision": 1,
+                  "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "adoption": null
+          },
+          {
+            "component": "adapter",
+            "installed": {
+              "state": "present",
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "candidate": {
+              "state": "present",
+              "identity": {
+                "revision": "B",
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualification": {
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "intended_use": "inspect",
+              "at": "2026-11-16T12:00:10.000Z",
+              "state": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "complete-host-adapter",
+                  "revision": 1,
+                  "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+                  "producer_id": "complete-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "adoption": {
+              "kind": "adoption-decision",
+              "namespace": "fiction",
+              "id": "complete-host-adapter-adoption",
+              "revision": 1,
+              "sha256": "2c03a4c15528e273e441dd684e353e253d9bbf3b8fb9a2367257ca028f197617"
+            }
+          }
+        ],
+        "qualification_at": "2026-11-16T12:00:20.000Z",
+        "invalidators": [
+          "package",
+          "provider",
+          "permission",
+          "data-class",
+          "intended-use"
+        ],
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "complete-host-context",
+            "revision": 1,
+            "sha256": "5b81d0e0b3cd44107695d6b63225fc5fe0f1b5effe571adcc54f3acd154e1312",
+            "producer_id": "complete-host",
+            "producer_epoch": "epoch-1"
+          }
+        ]
+      },
+      "unknowns": [
+        {
+          "field": "baselines.1.adoption",
+          "reason": "missing"
+        }
+      ]
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "host",
+      "key": {
+        "namespace": "fiction",
+        "id": "limited-host"
+      },
+      "revision": 1,
+      "payload": {
+        "host_id": "limited-host",
+        "runtime": {
+          "name": "node",
+          "version": "fictional-24"
+        },
+        "adapter": {
+          "name": "fictional-local",
+          "version": "1"
+        },
+        "contract_families": [
+          "attended-coordination.v1"
+        ],
+        "filesystem_boundary": null,
+        "network_boundary": "Fictional disabled network",
+        "identity_basis": "Fictional operator identity",
+        "provider_locality": null,
+        "cancellation_limits": null,
+        "intended_use": "inspect",
+        "capabilities": [
+          {
+            "name": "uwh",
+            "components": [
+              "uwh"
+            ],
+            "implemented": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "available": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualified": {
+              "value": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "authorized": {
+              "value": "yes",
+              "evidence": [],
+              "reason": null
+            }
+          }
+        ],
+        "baselines": [
+          {
+            "component": "uwh",
+            "installed": {
+              "state": "present",
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "candidate": {
+              "state": "present",
+              "identity": {
+                "revision": "B",
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "qualification": {
+              "identity": {
+                "revision": "A",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "intended_use": "inspect",
+              "at": "2026-11-16T12:00:10.000Z",
+              "state": "yes",
+              "evidence": [
+                {
+                  "kind": "observation",
+                  "namespace": "fiction",
+                  "id": "limited-host-uwh",
+                  "revision": 1,
+                  "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+                  "producer_id": "limited-host",
+                  "producer_epoch": "epoch-1"
+                }
+              ],
+              "reason": null
+            },
+            "adoption": {
+              "kind": "adoption-decision",
+              "namespace": "fiction",
+              "id": "limited-host-uwh-adoption",
+              "revision": 1,
+              "sha256": "b22f64611b9b58275e12bfca37e4c3e77bc10b9d2872e0ef46f8040c94e6584b"
+            }
+          }
+        ],
+        "qualification_at": "2026-11-16T12:00:20.000Z",
+        "invalidators": [
+          "package",
+          "provider",
+          "permission",
+          "data-class",
+          "intended-use"
+        ],
+        "evidence": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "limited-host-context",
+            "revision": 1,
+            "sha256": "34fcbb66b0955a02ca2ad3da697bef40abf62ce4a64211a1cecfe78ddb298a60",
+            "producer_id": "limited-host",
+            "producer_epoch": "epoch-1"
+          }
+        ]
+      },
+      "unknowns": [
+        {
+          "field": "filesystem_boundary",
+          "reason": "unknown"
+        },
+        {
+          "field": "provider_locality",
+          "reason": "unknown"
+        },
+        {
+          "field": "cancellation_limits",
+          "reason": "unknown"
+        }
+      ]
+    }
+  ],
+  "artifacts": [],
+  "deliveries": [
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "complete-host-context",
+        "revision": 1,
+        "sha256": "5b81d0e0b3cd44107695d6b63225fc5fe0f1b5effe571adcc54f3acd154e1312",
+        "producer_id": "complete-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "complete-host-uwh",
+        "revision": 1,
+        "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+        "producer_id": "complete-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "complete-host-outbox",
+        "revision": 1,
+        "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+        "producer_id": "complete-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "complete-host-adapter",
+        "revision": 1,
+        "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+        "producer_id": "complete-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "limited-host-context",
+        "revision": 1,
+        "sha256": "34fcbb66b0955a02ca2ad3da697bef40abf62ce4a64211a1cecfe78ddb298a60",
+        "producer_id": "limited-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "limited-host-uwh",
+        "revision": 1,
+        "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+        "producer_id": "limited-host",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:16.000Z",
+      "reason": null
+    }
+  ],
+  "required_observations": [
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "complete-host-context",
+      "revision": 1,
+      "sha256": "5b81d0e0b3cd44107695d6b63225fc5fe0f1b5effe571adcc54f3acd154e1312",
+      "producer_id": "complete-host",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "complete-host-uwh",
+      "revision": 1,
+      "sha256": "6a206a7715fbdefd4a57a079133ebcd7f2d1ac014e6fc9e3b5e8d079583154c2",
+      "producer_id": "complete-host",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "complete-host-outbox",
+      "revision": 1,
+      "sha256": "c96ee14b0597cabf44dc264779571ffb089b8548c72fcf10f011a1924e23fe0d",
+      "producer_id": "complete-host",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "complete-host-adapter",
+      "revision": 1,
+      "sha256": "9b7fa1b78c566d5102dfca3d3e66a5374215dab3c50969b79bae3d670e7a744b",
+      "producer_id": "complete-host",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "limited-host-context",
+      "revision": 1,
+      "sha256": "34fcbb66b0955a02ca2ad3da697bef40abf62ce4a64211a1cecfe78ddb298a60",
+      "producer_id": "limited-host",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "limited-host-uwh",
+      "revision": 1,
+      "sha256": "3a019122898e786c6f1dd09498b098b1c661126e45698d78e79d5c59ff93a51f",
+      "producer_id": "limited-host",
+      "producer_epoch": "epoch-1"
+    }
+  ],
+  "comparison": null,
+  "limitations": [
+    "synthetic-only"
+  ]
+}

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const sha = value => createHash("sha256").update(value).digest("hex");
 const catalog = {
+  evidence_review: ["offline supplied-evidence review", "evidence-review.mjs", [], []],
   purpose_selection: ["QVCH purpose map", "bundle.mjs", [], []],
   embedded_source_binding: ["bundle identity", "bundle.mjs", [], []],
   qvch_source_resolution: ["QVCH packaged profiles", "package.mjs", ["embedded_source_binding"], ["read"]],

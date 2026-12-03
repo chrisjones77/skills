@@ -175,6 +175,12 @@ if(mode==='suite'){
     ...['openai_chat','ollama_chat'].map(a=>a+' checks serialized request size before claiming'),
     'candidate rework requires fresh resume before ledger claim','candidate rejects erased clarification before ledger claim',
     'defect reproduction safely returns a failing accepted data fixture','cancellation during a provider request blocks persistence and replay');
+  family('evidence.offline','evidence-review',['evidence_review'],'portable evidence keeps synthetic support separate from execution authority',
+    'portable history preserves reconciled scope transitions and original holds',
+    'portable history keeps missing conflicting and unreconciled evidence held',
+    'portable clock latches rollback and original deadline',
+    'portable supervision retains unknown wait despite success-looking stdout',
+    'portable supervision distinguishes known wait from missing stream closure');
   family('package.methods','package-profile',['engineering_safety','fair_process','ai_lifecycle','professional_practice','coverage_review','issue_triage','advisory_workflow'],
     'manifest-only installation runs the documented offline walkthrough','all inventory entries resolve to inspected package bytes without conferring authority','changed guidance invalidates the accepted package pin');
   assert.deepEqual(rows.flatMap(r=>r.capabilities).sort(),inventory.capabilities.map(c=>c.name).sort(),'map each capability exactly once');

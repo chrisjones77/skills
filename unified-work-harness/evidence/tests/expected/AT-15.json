@@ -1,0 +1,72 @@
+{
+  "case_id": "AT-15",
+  "criteria": {
+    "mission": "supported",
+    "obligations": "indeterminate",
+    "risk": "supported",
+    "correctness": "indeterminate",
+    "correctness-control": "supported"
+  },
+  "recorded_results": "supported",
+  "terminal_complete": "incomplete",
+  "hosts": {
+    "complete-host": {
+      "uwh": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "outbox": [
+        "yes",
+        "no",
+        "unknown",
+        "yes"
+      ],
+      "adapter": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "limited-host": {
+      "uwh": [
+        "yes",
+        "yes",
+        "unknown",
+        "unknown"
+      ]
+    }
+  },
+  "baselines": {
+    "complete-host": {
+      "uwh": [
+        "present",
+        "present",
+        "yes",
+        "accepted"
+      ],
+      "outbox": [
+        "absent",
+        "present",
+        "yes",
+        "unknown"
+      ],
+      "adapter": [
+        "present",
+        "present",
+        "yes",
+        "unknown"
+      ]
+    },
+    "limited-host": {
+      "uwh": [
+        "present",
+        "present",
+        "yes",
+        "accepted"
+      ]
+    }
+  }
+}

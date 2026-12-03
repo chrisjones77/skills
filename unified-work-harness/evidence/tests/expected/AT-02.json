@@ -1,0 +1,30 @@
+{
+  "case_id": "AT-02",
+  "scope": "US1-only",
+  "bindings": [
+    {
+      "binding_id": "binding-0-1",
+      "content_binding": "matched",
+      "historical_adoption": "synthetic-recorded",
+      "is_current_assignment": false,
+      "current_disposition": "offered",
+      "work_state": "paused",
+      "review_state": "pending",
+      "validity": "superseded",
+      "window_at_acceptance": "within",
+      "window_at_evaluation": "within"
+    },
+    {
+      "binding_id": "binding-0-2",
+      "content_binding": "matched",
+      "historical_adoption": "not-recorded",
+      "is_current_assignment": true,
+      "current_disposition": "offered",
+      "work_state": "paused",
+      "review_state": "pending",
+      "validity": "within-window",
+      "window_at_acceptance": "unknown",
+      "window_at_evaluation": "within"
+    }
+  ]
+}

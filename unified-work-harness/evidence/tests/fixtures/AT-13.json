@@ -1,0 +1,1134 @@
+{
+  "artifacts": [],
+  "case_id": "AT-13",
+  "comparison": null,
+  "deliveries": [
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "optional-recording-response-authority",
+        "revision": 1,
+        "sha256": "9dc7280117708214014081930c9d3baf4b042cad4990f19f5e4195845eb7c534",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "optional-recording-capacity",
+        "revision": 1,
+        "sha256": "82f478c217ec7d9d724393013867437cfd86b4c7cc8f7795d6e09e47555cd5e7",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "optional-recording-recording",
+        "revision": 1,
+        "sha256": "2c35019579e12e156561ec2bba0d88f3da183b13ba4561981f37727f932994b6",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "optional-recording-urgent-authority",
+        "revision": 1,
+        "sha256": "757f95b08fdc122837e5a6ed282c4ba7459a34077b8dbafe81c8ddbf9a433b75",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "required-recording-response-authority",
+        "revision": 1,
+        "sha256": "eb915fc21ee766eb3c652d504e48fbea3a83cee68c70ebfd9022e0c2227fc8f8",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "required-recording-capacity",
+        "revision": 1,
+        "sha256": "7bc085bb47cab1cc0bc7fa07cb7a8193f79b497cb5f10a4d4306531c405e6a39",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "required-recording-recording",
+        "revision": 1,
+        "sha256": "a5634da836f54a89cd7a728e24a720d54512317e82ded10b6a45da23be590537",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "required-recording-urgent-authority",
+        "revision": 1,
+        "sha256": "5ffb31a4cc63a43f9526354074d53e89fd880f72108ee292d923808eb7f40271",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "missing-response-response-authority",
+        "revision": 1,
+        "sha256": "2c60634abb574ffbdca301538fd6f2ae7ef340cd6195c9802c6b845ce7c35077",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "missing-response-capacity",
+        "revision": 1,
+        "sha256": "2fd5334dfb7e543eb8ec48e2efdb8e1ff06855d5d2ba33ef44e0375c4df2492b",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "missing-response-recording",
+        "revision": 1,
+        "sha256": "e4bf6aab84dfd0d4a2bc32f67535a2be21ad2c0c9c60383065adca2023357e94",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    },
+    {
+      "observation": {
+        "kind": "observation",
+        "namespace": "fiction",
+        "id": "missing-response-urgent-authority",
+        "revision": 1,
+        "sha256": "e4adaa74bb480c74edd9b0c47d4dc51ef7794ec7a43dbd0988adc34d5323c574",
+        "producer_id": "fictional-assessor",
+        "producer_epoch": "epoch-1"
+      },
+      "receiver": "fictional-reviewer",
+      "received_at": "2026-11-16T12:00:21.000Z",
+      "reason": null
+    }
+  ],
+  "evaluation_at": "2026-11-16T12:00:30.000Z",
+  "limitations": [
+    "synthetic-only"
+  ],
+  "records": [
+    {
+      "key": {
+        "id": "comparison-evidence",
+        "namespace": "fiction"
+      },
+      "kind": "promise",
+      "payload": {
+        "accountable_role": "fictional-owner",
+        "authority_refs": [],
+        "behaviour": "Compare permitted fictional inventory facts",
+        "capacity_assumptions": [
+          "Bounded local review"
+        ],
+        "commitment_kind": "attempt",
+        "conditions": [
+          "Fictional input only"
+        ],
+        "criteria": [
+          {
+            "dimension": "mission",
+            "freshness_seconds": 45,
+            "id": "mission",
+            "independence_required": false,
+            "method": "assessor-declaration",
+            "required_evidence": [
+              {
+                "id": "mission",
+                "meaning_class": "declared",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "mission",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              }
+            ],
+            "statement": "Fictional mission judgment"
+          },
+          {
+            "dimension": "obligations",
+            "freshness_seconds": 45,
+            "id": "obligations",
+            "independence_required": false,
+            "method": "assessor-declaration",
+            "required_evidence": [
+              {
+                "id": "obligations",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "obligations",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              }
+            ],
+            "statement": "Fictional obligations judgment"
+          },
+          {
+            "dimension": "risk",
+            "freshness_seconds": 45,
+            "id": "risk",
+            "independence_required": false,
+            "method": "assessor-declaration",
+            "required_evidence": [
+              {
+                "id": "risk",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "risk",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              }
+            ],
+            "statement": "Fictional risk judgment"
+          },
+          {
+            "dimension": "correctness",
+            "freshness_seconds": 45,
+            "id": "correctness",
+            "independence_required": false,
+            "method": "fixture-comparison",
+            "required_evidence": [
+              {
+                "id": "left",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "left",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              },
+              {
+                "id": "right",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "right",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              },
+              {
+                "id": "claim",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "claim",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              }
+            ],
+            "statement": "Fictional correctness judgment"
+          },
+          {
+            "dimension": "correctness",
+            "freshness_seconds": 45,
+            "id": "correctness-control",
+            "independence_required": false,
+            "method": "assessor-declaration",
+            "required_evidence": [
+              {
+                "id": "control",
+                "meaning_class": "observed",
+                "source_namespace": "facts",
+                "subject": {
+                  "id": "control",
+                  "namespace": "fiction",
+                  "revision": 1
+                }
+              }
+            ],
+            "statement": "Fictional correctness-control judgment"
+          }
+        ],
+        "dependencies": [],
+        "direction": "provide",
+        "escalation": {
+          "response_seconds": 60,
+          "role": "fictional-owner",
+          "trigger": "Unresolved condition"
+        },
+        "exclusions": [
+          "Editing or deployment"
+        ],
+        "predecessor": null,
+        "promisee": "fictional-owner",
+        "promiser": "fictional-recipient",
+        "requirement_refs": [],
+        "valid_from": "2026-11-16T11:00:00.000Z",
+        "valid_until": "2026-11-16T13:00:00.000Z",
+        "work": {
+          "assignment_revision": 1,
+          "id": "fictional-work",
+          "namespace": "fiction"
+        }
+      },
+      "revision": 1,
+      "schema": "uwh.assurance.record.v1",
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "optional-recording-response-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "optional-recording",
+          "id": "response-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 1,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "response-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "optional-recording-capacity"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "optional-recording",
+          "id": "capacity",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 2,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "capacity"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "optional-recording-recording"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "optional-recording",
+          "id": "recording",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 3,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "recording"
+        ],
+        "freshness_seconds": 60,
+        "value": "optional-failed",
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "optional-recording-urgent-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "optional-recording",
+          "id": "urgent-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 4,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "urgent-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "required-recording-response-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "required-recording",
+          "id": "response-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 5,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "response-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "required-recording-capacity"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "required-recording",
+          "id": "capacity",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 6,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "capacity"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "required-recording-recording"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "required-recording",
+          "id": "recording",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 7,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "recording"
+        ],
+        "freshness_seconds": 60,
+        "value": "required-failed",
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "required-recording-urgent-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "required-recording",
+          "id": "urgent-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 8,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "urgent-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "missing-response-response-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "missing-response",
+          "id": "response-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 9,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "response-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "missing-response-capacity"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "missing-response",
+          "id": "capacity",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 10,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "capacity"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "missing-response-recording"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "missing-response",
+          "id": "recording",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 11,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "recording"
+        ],
+        "freshness_seconds": 60,
+        "value": "available",
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "observation",
+      "key": {
+        "namespace": "fiction",
+        "id": "missing-response-urgent-authority"
+      },
+      "revision": 1,
+      "payload": {
+        "producer": {
+          "id": "fictional-assessor",
+          "epoch": "epoch-1",
+          "source_revision": "source-1"
+        },
+        "observer": "fictional-assessor",
+        "subject": {
+          "namespace": "missing-response",
+          "id": "urgent-authority",
+          "revision": 1
+        },
+        "observed_at": "2026-11-16T12:00:20.000Z",
+        "sequence": 12,
+        "meaning_class": "declared",
+        "provenance": "synthetic",
+        "coverage": [
+          "urgent-authority"
+        ],
+        "freshness_seconds": 60,
+        "value": true,
+        "evidence": [],
+        "derivation": null,
+        "corrects": null,
+        "limitations": [
+          "synthetic-only"
+        ]
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "response-policy",
+      "key": {
+        "namespace": "fiction",
+        "id": "optional-recording"
+      },
+      "revision": 1,
+      "payload": {
+        "promise": {
+          "kind": "promise",
+          "namespace": "fiction",
+          "id": "comparison-evidence",
+          "revision": 1,
+          "sha256": "65f649c9d42fff7a5235a6890138386ecc1dbf31626b4ecd3aad4368a87f7bdf"
+        },
+        "trigger": "Fictional detected deviation",
+        "decision_rule": "Fictional reviewer assesses proposed response",
+        "responder": "fictional-responder",
+        "authority_refs": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "optional-recording-response-authority",
+            "revision": 1,
+            "sha256": "9dc7280117708214014081930c9d3baf4b042cad4990f19f5e4195845eb7c534",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "optional-recording-capacity",
+            "revision": 1,
+            "sha256": "82f478c217ec7d9d724393013867437cfd86b4c7cc8f7795d6e09e47555cd5e7",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "optional-recording-recording",
+            "revision": 1,
+            "sha256": "2c35019579e12e156561ec2bba0d88f3da183b13ba4561981f37727f932994b6",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "optional-recording-urgent-authority",
+            "revision": 1,
+            "sha256": "757f95b08fdc122837e5a6ed282c4ba7459a34077b8dbafe81c8ddbf9a433b75",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "enforcement_point": "Fictional separate approval boundary",
+        "bypass_assumptions": [
+          "No bypass entitlement"
+        ],
+        "response_seconds": 30,
+        "expected_measure": "Fictional corrected comparison",
+        "correction": null,
+        "recording_failure": "Fictional loss follows its declared dependency",
+        "urgent_route": "Fictional protective action requires separate authority"
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "response-policy",
+      "key": {
+        "namespace": "fiction",
+        "id": "required-recording"
+      },
+      "revision": 1,
+      "payload": {
+        "promise": {
+          "kind": "promise",
+          "namespace": "fiction",
+          "id": "comparison-evidence",
+          "revision": 1,
+          "sha256": "65f649c9d42fff7a5235a6890138386ecc1dbf31626b4ecd3aad4368a87f7bdf"
+        },
+        "trigger": "Fictional detected deviation",
+        "decision_rule": "Fictional reviewer assesses proposed response",
+        "responder": "fictional-responder",
+        "authority_refs": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "required-recording-response-authority",
+            "revision": 1,
+            "sha256": "eb915fc21ee766eb3c652d504e48fbea3a83cee68c70ebfd9022e0c2227fc8f8",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "required-recording-capacity",
+            "revision": 1,
+            "sha256": "7bc085bb47cab1cc0bc7fa07cb7a8193f79b497cb5f10a4d4306531c405e6a39",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "required-recording-recording",
+            "revision": 1,
+            "sha256": "a5634da836f54a89cd7a728e24a720d54512317e82ded10b6a45da23be590537",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "required-recording-urgent-authority",
+            "revision": 1,
+            "sha256": "5ffb31a4cc63a43f9526354074d53e89fd880f72108ee292d923808eb7f40271",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "enforcement_point": "Fictional separate approval boundary",
+        "bypass_assumptions": [
+          "No bypass entitlement"
+        ],
+        "response_seconds": 30,
+        "expected_measure": "Fictional corrected comparison",
+        "correction": null,
+        "recording_failure": "Fictional loss follows its declared dependency",
+        "urgent_route": "Fictional protective action requires separate authority"
+      },
+      "unknowns": []
+    },
+    {
+      "schema": "uwh.assurance.record.v1",
+      "kind": "response-policy",
+      "key": {
+        "namespace": "fiction",
+        "id": "missing-response"
+      },
+      "revision": 1,
+      "payload": {
+        "promise": {
+          "kind": "promise",
+          "namespace": "fiction",
+          "id": "comparison-evidence",
+          "revision": 1,
+          "sha256": "65f649c9d42fff7a5235a6890138386ecc1dbf31626b4ecd3aad4368a87f7bdf"
+        },
+        "trigger": "Fictional detected deviation",
+        "decision_rule": "Fictional reviewer assesses proposed response",
+        "responder": null,
+        "authority_refs": [
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "missing-response-response-authority",
+            "revision": 1,
+            "sha256": "2c60634abb574ffbdca301538fd6f2ae7ef340cd6195c9802c6b845ce7c35077",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "missing-response-capacity",
+            "revision": 1,
+            "sha256": "2fd5334dfb7e543eb8ec48e2efdb8e1ff06855d5d2ba33ef44e0375c4df2492b",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "missing-response-recording",
+            "revision": 1,
+            "sha256": "e4bf6aab84dfd0d4a2bc32f67535a2be21ad2c0c9c60383065adca2023357e94",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          },
+          {
+            "kind": "observation",
+            "namespace": "fiction",
+            "id": "missing-response-urgent-authority",
+            "revision": 1,
+            "sha256": "e4adaa74bb480c74edd9b0c47d4dc51ef7794ec7a43dbd0988adc34d5323c574",
+            "producer_id": "fictional-assessor",
+            "producer_epoch": "epoch-1"
+          }
+        ],
+        "enforcement_point": "Fictional separate approval boundary",
+        "bypass_assumptions": [
+          "No bypass entitlement"
+        ],
+        "response_seconds": null,
+        "expected_measure": "Fictional corrected comparison",
+        "correction": null,
+        "recording_failure": "Fictional loss follows its declared dependency",
+        "urgent_route": "Fictional protective action requires separate authority"
+      },
+      "unknowns": [
+        {
+          "field": "responder",
+          "reason": "unknown"
+        },
+        {
+          "field": "response_seconds",
+          "reason": "unknown"
+        }
+      ]
+    }
+  ],
+  "required_observations": [
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "optional-recording-response-authority",
+      "revision": 1,
+      "sha256": "9dc7280117708214014081930c9d3baf4b042cad4990f19f5e4195845eb7c534",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "optional-recording-capacity",
+      "revision": 1,
+      "sha256": "82f478c217ec7d9d724393013867437cfd86b4c7cc8f7795d6e09e47555cd5e7",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "optional-recording-recording",
+      "revision": 1,
+      "sha256": "2c35019579e12e156561ec2bba0d88f3da183b13ba4561981f37727f932994b6",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "optional-recording-urgent-authority",
+      "revision": 1,
+      "sha256": "757f95b08fdc122837e5a6ed282c4ba7459a34077b8dbafe81c8ddbf9a433b75",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "required-recording-response-authority",
+      "revision": 1,
+      "sha256": "eb915fc21ee766eb3c652d504e48fbea3a83cee68c70ebfd9022e0c2227fc8f8",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "required-recording-capacity",
+      "revision": 1,
+      "sha256": "7bc085bb47cab1cc0bc7fa07cb7a8193f79b497cb5f10a4d4306531c405e6a39",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "required-recording-recording",
+      "revision": 1,
+      "sha256": "a5634da836f54a89cd7a728e24a720d54512317e82ded10b6a45da23be590537",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "required-recording-urgent-authority",
+      "revision": 1,
+      "sha256": "5ffb31a4cc63a43f9526354074d53e89fd880f72108ee292d923808eb7f40271",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "missing-response-response-authority",
+      "revision": 1,
+      "sha256": "2c60634abb574ffbdca301538fd6f2ae7ef340cd6195c9802c6b845ce7c35077",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "missing-response-capacity",
+      "revision": 1,
+      "sha256": "2fd5334dfb7e543eb8ec48e2efdb8e1ff06855d5d2ba33ef44e0375c4df2492b",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "missing-response-recording",
+      "revision": 1,
+      "sha256": "e4bf6aab84dfd0d4a2bc32f67535a2be21ad2c0c9c60383065adca2023357e94",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    },
+    {
+      "kind": "observation",
+      "namespace": "fiction",
+      "id": "missing-response-urgent-authority",
+      "revision": 1,
+      "sha256": "e4adaa74bb480c74edd9b0c47d4dc51ef7794ec7a43dbd0988adc34d5323c574",
+      "producer_id": "fictional-assessor",
+      "producer_epoch": "epoch-1"
+    }
+  ],
+  "schema": "uwh.assurance.case.v1",
+  "synthetic": true,
+  "work": {
+    "id": "fictional-work",
+    "namespace": "fiction"
+  }
+}

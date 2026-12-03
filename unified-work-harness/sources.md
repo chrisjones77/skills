@@ -27,3 +27,23 @@ The following entries identify the method used for each adaptation. The public p
 | Bounded dispatch (separately maintained reference) | Named writer, scoped work and independent inspection | `d45c0fb3359b0e1f9e8cf557e18cb5e8d4c2f8f8` |
 | Advisory practice (separately maintained reference) | Decision owner, evidence, limitations and handoff | `2d58fd7c227d89f855bd530d52e3a95508162e91` |
 | Obligation review (separately maintained reference) | Applicability, evidence and limits on claims | `04ebf43a67d35e055f51ee333196f04b15bdce32` |
+
+## Offline evidence extraction
+
+The evidence modules are extracted from the maintainer's nonpublic integration
+work under the owner's explicit authorization to prepare a portable public PR.
+Only reusable code and authored fictional regression data are distributed here,
+under this package's MIT license. Private project names, paths, operational
+records, host measurements, approvals and qualification results are excluded.
+The private-to-public source mapping is retained by the maintainer, outside this
+repository; the public source identity is the reviewed package inventory.
+
+`evidence/encoding.mjs`, `evaluate.mjs`, `report.mjs`, `cli.mjs` and
+`supervisor.mjs` preserve their extracted implementation bytes. `clock.mjs`
+extracts the existing sampling class with local error plumbing. `history.mjs`
+retains the predecessor/reconciliation algorithm behind a new closed normalized
+input format; this is not an adapter for any previous saved operational record.
+Tests use included fictional cases and injected processes. The assurance
+binding projection intentionally supports the historical **public** package
+revision named in `evaluate.mjs`; it does not qualify the newly expanded package.
+See [portability decisions and limits](evidence-review.md#portability-boundary).

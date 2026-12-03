@@ -57,3 +57,12 @@ Inventory inspection requires regular, single-link files at their exact manifest
 For newly reviewed queues that require durable event emission, use [transactional recording](outbox.md).
 This option changes private metadata retention and must be selected explicitly before queue
 creation. It does not install the independent recorder or authorize delivery.
+
+## Optional offline evidence method
+
+Select `evidence_review` explicitly in a package profile when reviewing supplied
+synthetic promise/evidence cases. Read [the API and boundary guide](evidence-review.md)
+first. `node examples/evidence-review.mjs` evaluates the included fictional data
+and prints a report; it performs no installed-package inspection or dispatch.
+The added files change the package digest. Earlier source pins and observed
+qualification remain historical; inspect and review a new pin separately.

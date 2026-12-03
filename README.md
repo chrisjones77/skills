@@ -25,6 +25,8 @@ UWH carries that purpose into a bounded assignment with an accountable owner, a 
 
 UWH remains the top-level coordinator for work using its contracts. QVCH supplies purpose and guidance within that coordination; specialist skills and host adapters contribute methods and capabilities. Actual authority comes from the user and governing host/project rules. Recipient acceptance, execution evidence and human review remain separate decisions. “Universal” describes the common coordination model across kinds of work; each host and adapter still needs its own supported capabilities and operating bounds.
 
+The optional [offline evidence-review method](unified-work-harness/evidence-review.md) checks supplied synthetic promises, observations, host declarations and saved reports, preserving conflicting evidence and separate human dispositions. It also provides normalized history checks and injected clock/process utilities; it does not collect operational evidence, qualify a host or grant adoption.
+
 ## Using the skills together
 
 1. **Orient with QVCH.** Define the outcome, affected people and systems, relevant constraints and primary purpose. Select the methods that fit.

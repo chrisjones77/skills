@@ -1,0 +1,12 @@
+{
+  "case_id": "AT-17",
+  "scope": "US1-only",
+  "bindings": [
+    {
+      "binding_id": "binding-0-1",
+      "content_binding": "unsupported",
+      "historical_adoption": "unknown",
+      "validity": "unknown"
+    }
+  ]
+}

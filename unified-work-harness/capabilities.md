@@ -4,6 +4,7 @@ Read this table alongside the [source notes](sources.md). Method lineage describ
 
 | Capability | Source and entry point | What a user can do, and where support ends |
 | --- | --- | --- |
+| evidence_review | [Offline evidence review](evidence-review.md); evidence-review.mjs | Evaluate bounded supplied synthetic records; preserve missing/conflicting evidence, historical dispositions and independent dimensions. No operational collection, current qualification or adoption. |
 | purpose_selection | QVCH and engineering-work-safety, package.mjs profile | Select one purpose and up to two companion lenses and see their suggested methods. |
 | embedded_source_binding | Original bundle identity; package inventory | Pin the bundle alone for legacy work or the distributed file set for package work. External binaries and models have separate identities. |
 | qvch_source_resolution | QVCH; package.mjs | Resolve the fixed package registry, transitive prerequisites and required effects against a reviewed package pin. Local/private overlays are external. |
