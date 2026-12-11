@@ -35,6 +35,8 @@ The optional [offline evidence-review method](unified-work-harness/evidence-revi
 
 The [skills and work contract interface](docs/work-contract-interface.md) explains how methods, boundaries and responses fit together. Supporting guidance covers [engineering work and safety](engineering-work-safety/SKILL.md), [call and response](call-and-response-harness/SKILL.md), [bounded delegation](harnessed-dispatch/SKILL.md) and [AI-enabled engineering](forward-deployed-ai-engineer/SKILL.md). The [system description](unified-work-harness/engineered-system.md) provides a deeper architectural baseline.
 
+For adoption and checkpoint records, use the [bounded adoption guide](docs/uwh-bounded-adoption.md). It separates method suitability, invocation permission, recipient acceptance and evidence limits.
+
 ## Installation and compatibility
 
 The names above are the current expansions. Existing installation identifiers remain `qvch` and `unified-work-harness`; directory names, commands and contract/schema identifiers retain compatibility. Dated records and illustrations may use the former names.
