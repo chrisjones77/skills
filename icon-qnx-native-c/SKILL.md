@@ -1,6 +1,6 @@
 ---
 name: icon-qnx-native-c
-description: Build and iterate native C games, musical demos and utilities for the Unisys/CEMCORP ICON running historical QNX 2 in icon-emu. Use for ICON graphics, trackball, speech, sound and native task integration; not modern QNX Neutrino or ELKS applications.
+description: Build and iterate native C games, musical demos and utilities for the Unisys/CEMCORP ICON and ICON2 running historical QNX 2 in icon-emu. Use for model-specific graphics, trackball, speech, sampled sound and native task integration; not modern QNX Neutrino or ELKS applications.
 ---
 
 # ICON QNX native C
@@ -32,6 +32,16 @@ Read [toolchain and iteration](references/toolchain.md) for first setup, native
 build failures or packaging. Preserve source disks and existing work; develop on
 a separate writable image, with a distinct automation socket. Never overwrite
 an image still mounted by another emulator.
+
+## Choose ICON or ICON2
+
+For an ICON2 application, read the [ICON2 target guide](references/icon2.md)
+before choosing graphics, sound or storage adapters. Select a release 5.00
+networked or standalone profile and its card. Consider 16-colour graphics,
+a native sampled-audio arrangement and appropriate media/storage features.
+Prove the chosen native path; original-ICON compatibility mode is a different
+result. Preserve shared application logic while keeping model-specific hardware
+access separate. Test both targets when promising both.
 
 ## Design with the machine
 
@@ -65,8 +75,9 @@ Prefer dirty regions and cached poses over redrawing unchanged scenery. Allocate
 far storage through QNX; an apparently unused hardware page may belong to the
 OS. Use OS speech services rather than competing with their interrupt handler.
 Use beat telemetry to animate a performer; do not use animation frames as the
-music clock. Tune the music for the actual speaker and speech chip, not a host
-soundfont that the machine cannot play.
+music clock. Tune the music for the selected target: speaker/TMS5220 on the
+original ICON, or a verified native sound-service/DAC path on ICON2. Do not
+substitute a host soundfont for sound the guest cannot produce.
 
 ## Show that it works
 

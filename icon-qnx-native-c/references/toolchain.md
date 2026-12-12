@@ -1,5 +1,8 @@
 # Toolchain and short iteration loop
 
+For ICON2, select a profile from the [target guide](icon2.md) first; the original
+ICON setup below is not a substitute for its release 5.00 boot and device path.
+
 ## Establish the baseline
 
 Use the [source map](sources.md). Inspect the disk offline before changing it:

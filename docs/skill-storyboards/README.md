@@ -368,6 +368,6 @@ Human acceptance: pending.
 5. Test together — exercise real guest input under redraw and audio load; inspect timing, output and clean shutdown.
 6. Share the source — deliver editable application material and dependency links without bundling tools or system media.
 
-Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility.
+Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility. The retained artwork depicts the shared workflow; ICON2-specific display modes, DAC and cards are covered in the target guide, not illustrated here.
 
 Human acceptance: pending.
