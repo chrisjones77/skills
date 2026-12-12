@@ -67,12 +67,13 @@ The *States of Mind* grid shows the same Wasi River Bluegrass cover across eight
 
 ## Native ICON creative coding
 
-[ICON QNX Native C](icon-qnx-native-c/SKILL.md) turns playful ideas into native
+[ICON QNX Native C](icon-qnx-native-c/README.md) turns playful ideas into native
 C games, musical demos and utilities for the Ontario ICON. It covers trackball
 interaction, expressive graphics, speech and robotic singing, responsive QNX
 tasks, and opportunities for networked play and dot-matrix printouts.
 
-Copy the complete `icon-qnx-native-c/` folder into your host's skills directory.
+Follow the [installation and usage guide](icon-qnx-native-c/README.md#install), or copy
+the complete `icon-qnx-native-c/` folder into your host's skills directory.
 Try: “Use $icon-qnx-native-c to make a trackball-conducted band with a singing
 character, and test it in the emulator.” The skill includes guidance and
 [dependency links](icon-qnx-native-c/references/sources.md), not the emulator,
