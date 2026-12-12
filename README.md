@@ -64,3 +64,17 @@ Start with your image and a short prompt such as “Make this look like The New 
 [![States of Mind cover in eight retro publishing styles. Each row progresses from the original at left to a design built with that style’s tools at right.](./docs/retro-dtp/states-of-mind/grid/all-72.jpg)](./docs/retro-dtp/states-of-mind/grid/)
 
 The *States of Mind* grid shows the same Wasi River Bluegrass cover across eight styles and nine design settings. Open the gallery to see any cover at full size. [Complete *States of Mind* grid](docs/retro-dtp/states-of-mind/grid/) · [Raster continuum at design 8/8](docs/retro-dtp/states-of-mind/raster-grid/) · [Compare printer finishes](docs/retro-dtp/states-of-mind/printer-grid/) · [Standalone skill README](retro-dtp/README.md)
+
+## Native ICON creative coding
+
+[ICON QNX Native C](icon-qnx-native-c/SKILL.md) turns playful ideas into native
+C games, musical demos and utilities for the Ontario ICON. It covers trackball
+interaction, expressive graphics, speech and robotic singing, responsive QNX
+tasks, and opportunities for networked play and dot-matrix printouts.
+
+Copy the complete `icon-qnx-native-c/` folder into your host's skills directory.
+Try: “Use $icon-qnx-native-c to make a trackball-conducted band with a singing
+character, and test it in the emulator.” The skill includes guidance and
+[dependency links](icon-qnx-native-c/references/sources.md), not the emulator,
+compiler, SDK, ROM or system disks. Historical QNX 2 is the target; modern QNX
+Neutrino and ELKS are separate environments.

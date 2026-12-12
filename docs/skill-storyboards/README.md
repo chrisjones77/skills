@@ -2,7 +2,7 @@
 
 [QVCH and UWH architecture storyboard](../qvch-uwh/README.md): the current component names and their shared six-step workflow, also embedded in the repository README.
 
-Seventeen six-panel concept illustrations cover the current skill-entrypoint inventory. The manifest records the source and image for each board. The original ten-board manifest, prompts, lineage and prior coverage-board image remain in [revision history](revisions/20261022/README.md).
+Eighteen six-panel concept illustrations cover the current skill-entrypoint inventory. The manifest records the source and image for each board. The original ten-board manifest, prompts, lineage and prior coverage-board image remain in [revision history](revisions/20261022/README.md).
 
 These are AI-generated illustrations, not implemented products. All sample UI data, including file sizes, timing and frame counts, are fictional and are not technical calculations or evidence. Canonical skill sources and their references take precedence. Human acceptance remains pending.
 
@@ -26,6 +26,7 @@ These are AI-generated illustrations, not implemented products. All sample UI da
 
 - [Farmer Jones Victory Garden](#farmer-jones-victory-garden)
 - [Universal Work Harness](#unified-work-harness)
+- [ICON QNX Native C](#icon-qnx-native-c)
 
 <a id="unified-work-harness"></a>
 
@@ -349,5 +350,24 @@ Human acceptance: pending.
 6. Inspect the result. Compare spelling, placement and legibility with the brief. Inspect the PDF previews for a print job.
 
 The dot detail illustrates a simulated ribbon finish. Physical printer output requires a device test.
+
+Human acceptance: pending.
+
+<a id="icon-qnx-native-c"></a>
+
+## ICON QNX Native C
+
+[Canonical skill](../../icon-qnx-native-c/SKILL.md) · [Full PNG](assets/icon-qnx-native-c.png)
+
+![ICON QNX Native C: six-panel concept illustration](assets/icon-qnx-native-c.png)
+
+1. Choose the machine — identify the ICON model and release; preserve the original disk and work on a copy.
+2. Find the tools — follow external compiler, SDK and manual links; prove the native toolchain.
+3. Make one thing work — draw a character, respond to the trackball and exit cleanly.
+4. Bring it to life — combine expressive graphics, music and speech with appropriate native task ownership.
+5. Test together — exercise real guest input under redraw and audio load; inspect timing, output and clean shutdown.
+6. Share the source — deliver editable application material and dependency links without bundling tools or system media.
+
+Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility.
 
 Human acceptance: pending.

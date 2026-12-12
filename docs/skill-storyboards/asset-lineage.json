@@ -2,9 +2,9 @@
   "schema_version": 1,
   "record_date": "2026-11-22",
   "provenance": "Initial prompt strings and edit prompt strings transcribed from this authoring session; hashes recomputed from retained candidate files.",
-  "scope": "Current seventeen-entrypoint gallery. Repository-local and portable dispatch skills have separate boards. Prior snapshots and artwork are retained.",
-  "generation_count": 17,
-  "revision_count": 9,
+  "scope": "Current eighteen-entrypoint gallery. Repository-local and portable dispatch skills have separate boards. Prior snapshots and artwork are retained.",
+  "generation_count": 18,
+  "revision_count": 10,
   "reproducibility": "Prompts and byte lineage are retained; generator outputs are not guaranteed deterministic. Intermediate image bytes are not included in this repository.",
   "human_acceptance": "pending",
   "boards": [
@@ -299,6 +299,27 @@
       ],
       "selected_asset": "assets/retro-dtp.png",
       "selected_asset_sha256": "9503b41ca1aba787d79a5118033b04395a3e456551973fbb8024acdeeb9c6ba8"
+    },
+    {
+      "slug": "icon-qnx-native-c",
+      "stages": [
+        {
+          "stage": "initial",
+          "asset_sha256": "4eca2e067a83e690e9e0d3c90a6b390efa223b1ab3915174b963027c507daebf",
+          "prompt_record": "generation.json: initial_prompts entry with matching slug",
+          "generator": "OpenAI built-in image_gen"
+        },
+        {
+          "stage": "revision-1",
+          "parent_sha256": "4eca2e067a83e690e9e0d3c90a6b390efa223b1ab3915174b963027c507daebf",
+          "asset_sha256": "5dcfcd8e52f2b5da3974257bf119429f03f80f6bca201ed11c8cf373963b2add",
+          "edit_prompt": "Edit this storyboard preserving its layout, artwork, six headings and footer. Correct panel 02 terminal text: replace \"qcc main.c\" with \"cc main.c c=iconapp\"; replace \"qcc -o iconapp\" with \"iconapp\". Historical Quantum C uses cc, never qcc. In panel05 replace label \"Real machine (ICON)\" with \"Emulated ICON\". Leave \"Timing trace (from emulator)\" unchanged. All terminal details are illustrative. No other changes.",
+          "generator": "OpenAI built-in image_gen",
+          "transparent_background": false
+        }
+      ],
+      "selected_asset": "assets/icon-qnx-native-c.png",
+      "selected_asset_sha256": "5dcfcd8e52f2b5da3974257bf119429f03f80f6bca201ed11c8cf373963b2add"
     }
   ]
 }

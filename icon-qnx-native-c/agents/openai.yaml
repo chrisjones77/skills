@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICON QNX Native C"
+  short_description: "Build playful native ICON apps with QNX 2 and C"
+  default_prompt: "Use $icon-qnx-native-c to build and test a playful native ICON application that makes good use of its OS and hardware."

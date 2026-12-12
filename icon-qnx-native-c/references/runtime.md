@@ -1,0 +1,93 @@
+# Native runtime patterns
+
+These are observed original-ICON/QNX 2 patterns. Verify service signatures,
+identifiers and memory layouts against the selected release before using them.
+Use the linked manuals and emulator sources; do not invent prototypes.
+
+## Tasks, input and ownership
+
+Use native `fork`, `send`, `creceive`, `reply` and timer services where supplied
+by the installed SDK. Give each device one owner. One successful arrangement
+used renderer priority 8, input 6, music 7 and a speech sender 7; those values are
+an example, not a universal scheduling recipe. Sleep service tasks between
+cycles rather than spinning. The reference timer tick was 50 ms.
+
+Perform a parent/child startup handshake and filter messages by expected sender.
+Unrelated device notifications must not look like application requests. Copy
+message data: a pointer into another process's private data is not a transport.
+Bound queues, requests and waits; count overflow and lateness. For path-sensitive
+trackball play, retain motion/button order and timestamps instead of reducing
+an entire batch to its final coordinate. On overflow, retry the interaction
+rather than awarding success for a path that was not observed.
+
+The input child must acquire its own console stream. On the tested QNX 2 console,
+the latest read-open owns input; simply inheriting a parent's stream was not
+sufficient. Check `$con` ownership and restore it on exit. Decode the installed
+keyboard/ACTION variants and convert coordinates exactly once. Kernel trackball
+services and an existing graphical trackball manager must not fight for control.
+
+Use timeouts and a stop/acknowledge/join protocol. Keep idle exchanges alive if a
+service exits after inactivity. Test long mute/idle periods, not only startup.
+Free owned segments and restore console mode, palette, input settings, speaker
+state and any replaced vectors. Failure partway through initialization must
+unwind acquired resources; killing the parent is not a substitute for cleanup.
+
+## Graphics that leave time for interaction
+
+Discover the console's allocated framebuffer rather than assuming a segment.
+Use a software backbuffer and copy damaged regions to that page. The second
+hardware page may be allocated to other QNX tasks even when it looks invisible.
+
+Cache the static scene and masked character poses in allocated far memory.
+Restore old sprite bounds, draw new bounds, then composite the cursor last.
+Masks must distinguish a deliberately drawn background-colour pixel from an
+untouched transparent pixel. Include expression, pose, blink and mouth state in
+cache keys. Invalidate the background on scene changes; caption changes can
+invalidate just their strip. Align damage to packed-pixel byte boundaries and
+fall back to a full redraw if a bounded damage list overflows.
+
+Keep a simple uncached renderer as a correctness reference and allocation-failure
+fallback. Prefer cursor updates over decorative animation. Measure cold poses,
+warm poses and scene changes separately; the fast cached case is not a frame-rate
+guarantee. Drive simulation and music from elapsed time, not frame count.
+
+## Music, voices and singing
+
+The original ICON's speaker uses its own 80186 timer/PPI path, not IBM PC speaker
+registers. If a native adapter owns the tone interrupt, preserve registers,
+acknowledge the correct interrupt and restore the previous state on shutdown.
+Read the current hardware notes before writing I/O code.
+
+A one-bit speaker can time-share bass, arpeggiated chords, picked transients and
+melodic rolls. These are sequential tones, not true polyphony. Anchor events to
+a beat grid and count missed deadlines; repeatedly scheduling relative to the
+last late callback accumulates drift. Make tempo and subdivisions fit the actual
+timer resolution. Expose beat/note telemetry for animated hands and mouths.
+
+Use Speech Administrator while QNX owns the TMS5220. A tested service path used
+12-byte LPC frames, 25 ms per frame, transferred in batches up to 40; the server's
+reply 3 meant idle after the final queued frame. Confirm this protocol and service
+lookup on the target system rather than hard-coding a task number as universal.
+Packed chip bitstreams and the administrator's expanded frame format differ.
+
+Speech transfers can block long enough to skip music notes. A separate sender
+can rendezvous with the music task: announce readiness/completion, receive a
+copied packet in a reply, perform the blocking OS call, then report back. The
+music task polls readiness without waiting for speech. Cancellation must reset
+pending speech and discard stale completions before a new phrase. Include the
+sender in normal shutdown and test timeout recovery.
+
+For robotic singing, preserve unvoiced consonants and change voiced-frame pitch
+indices to the closest supported notes. Use valid energy/coefficient/stop fields,
+short syllables, envelopes and musical rests. Quantized pitch, a narrow register
+and one speech voice are constraints to compose with. Do not promise natural
+vocals or a simultaneous choir. Original phrases or appropriately licensed
+speech assets are preferable; retain corpus and derived-asset attribution.
+
+Budget accompaniment around words. Spoken hints may duck or pause the score;
+sung phrases need a predictable entrance and a sparse backing part. Test both
+sources together: the emulator's summed float output can exceed full scale even
+when individual sources seem fine. Lower LPC energy alone did not eliminate all
+peaks in the reference experiment. Check raw and encoded levels, listen, and
+separate a recording gain adjustment from a live mixer fix. Never add host music
+to a capture and describe it as native output.
