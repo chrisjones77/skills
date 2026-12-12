@@ -8,7 +8,8 @@ original-ICON compatibility service.
 
 ## Select a reproducible profile
 
-Use release 5.00 media and the emulator's replacement ICON2 ROM path. For a
+For the upstream release 5.00 profile, use matching media and the emulator's
+replacement ICON2 ROM path. For a
 networked target, prepare a compatible fileserver with 1 MiB configured and
 select an ICON2 card/node. For a standalone target, prepare a **new** Disk-card
 image using the upstream conversion guide. Do not overwrite the source image.
@@ -22,8 +23,10 @@ Use its [headless guide](https://github.com/danifunker/icon-emu/blob/ad760e37451
 [administrator sound section](https://github.com/danifunker/icon-emu/blob/ad760e3745108466fcd60542456c95bbdeeffa80/docs/ADMIN.md#sound)
 and [rebuild guide](https://github.com/danifunker/icon-emu/blob/ad760e3745108466fcd60542456c95bbdeeffa80/docs/REBUILD.md).
 Later revisions may change behavior. Hardware notes contain both confirmed
-software observations and inferences; retain that distinction. This skill update
-reviewed documentation/source, not a newly compiled ICON2 application.
+software observations and inferences; retain that distinction. For a separate working networked Video setup, follow the
+[River Keepers walkthrough](river-keepers.md). It documents a 4.10 kernel
+mapping workaround and uses [direct sampled playback](icon2-audio.md).
+Keep the boot and service assumptions of each profile together.
 
 | Target profile | Choose it for | Establish first |
 | --- | --- | --- |

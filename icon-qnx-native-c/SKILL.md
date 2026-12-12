@@ -36,9 +36,9 @@ an image still mounted by another emulator.
 ## Choose ICON or ICON2
 
 For an ICON2 application, read the [ICON2 target guide](references/icon2.md)
-before choosing graphics, sound or storage adapters. Select a release 5.00
-networked or standalone profile and its card. Consider 16-colour graphics,
-a native sampled-audio arrangement and appropriate media/storage features.
+before choosing graphics, sound or storage adapters. Identify the actual release,
+boot path and card. For a dual build, see the [River Keepers example](references/river-keepers.md).
+Consider 16-colour graphics, sampled music and card-specific storage.
 Prove the chosen native path; original-ICON compatibility mode is a different
 result. Preserve shared application logic while keeping model-specific hardware
 access separate. Test both targets when promising both.
@@ -57,6 +57,11 @@ Prefer documented native services; use small isolated probes for unfamiliar
 ones. Treat a symbol, manual description or emulated device as a lead until the
 actual guest demonstrates it. Keep a small capability note with the source,
 release, probe result and fallback. Expand it as the work discovers features.
+
+Sketch the most ambitious scene first. Budget what must change live. Prepare
+[packed artwork](references/asset-pipeline.md) and [ICON2 music phrases](references/icon2-audio.md)
+on the host when that frees the guest to respond to the player. Use the
+[animation guide](references/animation.md) for poses, redraw and trackball focus.
 
 Build a vertical slice: launch, draw one object, act on trackball input, produce
 one sound if relevant, and quit cleanly. Then add expressive poses, scene
@@ -86,6 +91,9 @@ link evidence, a fresh boot, real input, representative load, clean exit and
 inspected output. Assert guest receipts; a successful host CLI command does not
 prove that the guest program passed. Measure timing with the guest clock and
 state its resolution. Test the devices together, including mute and cancellation.
+
+For automated installs and playthroughs, follow [guest testing](references/guest-testing.md)
+to verify deployed bytes, capture long audio runs and recover after failed assertions.
 
 Deliver editable application source, build/run instructions, dependency links,
 and evidence appropriate to the request. Capture real emulator audio/video when

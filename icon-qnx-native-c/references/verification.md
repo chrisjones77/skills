@@ -1,5 +1,8 @@
 # Verification and delivery
 
+For automated transfers, framebuffer comparisons, continuous audio capture
+and failure recovery, use the [guest regression guide](guest-testing.md).
+
 For ICON2, also apply the [profile-specific acceptance checks](icon2.md#application-structure-and-acceptance).
 Record native versus compatibility execution and do not reuse original-ICON
 runtime evidence as proof of the second target.
