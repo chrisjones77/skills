@@ -140,8 +140,8 @@ for application assets and any linked runtime components before redistribution.
 
 The reference implementation used an original ICON with 1 MiB RAM, Rel 2.11 ROM,
 QNX 2.05b / SSW 4.10.05 and period Quantum C. Other combinations need their own
-probes. The skill does not require the unpublished application that established
-those patterns.
+probes. The public [River Keepers walkthrough](references/river-keepers.md)
+connects these patterns to a game with two native builds.
 
 The original ICON speaker is a one-bit tone source. Bass, chords and melody can
 be rapidly alternated; that is not simultaneous multi-channel synthesis. The
@@ -150,8 +150,9 @@ produce characterful robotic singing, but not a natural choir. Combined output
 needs level checks and listening review as well as timing tests.
 
 ICON2 is an explicit optional target with its own setup and acceptance path.
-Its hardware capabilities are grounded in upstream documentation; this skill
-update does not establish that a new application has used them successfully.
+River Keepers demonstrates 16-colour graphics, animated performers and
+sampled music on an emulated networked Video workstation. Its direct DAC
+path does not establish release 5.00 sound-service compatibility.
 Networked application protocols and SDK windowing still need project-specific
 probes. The full Developer's Toolkit
 public acquisition route remains unverified; the source map identifies public
@@ -161,6 +162,19 @@ Emulator tests, human listening and physical-hardware tests are separate results
 A successful host command or attractive screenshot alone does not establish a
 working native application.
 
+## Try one scene from River Keepers
+
+Start with the [source walkthrough](references/river-keepers.md). Give your
+agent the game checkout or a link to the public source and try this prompt.
+
+```text
+Use $icon-qnx-native-c to trace the River Keepers pump station on ICON2.
+Show me where to change Quack’s reaction, how much memory the new cue
+would need and how to check that it still works with music muted.
+Keep the ICON1 build playable. If the guest is unavailable, identify
+which checks can run on the host and leave emulator results open.
+```
+
 ## Find the right reference
 
 | Document | Use it for |
@@ -169,6 +183,11 @@ working native application.
 | [External sources](references/sources.md) | Emulator, preservation/toolchain routes, public native C examples and speech documentation. |
 | [Toolchain and iteration](references/toolchain.md) | Quantum C setup, native builds, transfer and segmented-memory pitfalls. |
 | [ICON2 target](references/icon2.md) | Release 5.00 profiles, richer graphics, sampled audio, storage and native tests. |
+| [River Keepers](references/river-keepers.md) | Trace a playable station from shared C through two native targets. |
+| [Asset pipeline](references/asset-pipeline.md) | Pack art and budget scene banks. |
+| [ICON2 audio](references/icon2-audio.md) | Arrange and switch sampled music and reactions. |
+| [Animation](references/animation.md) | Keep performers, feedback and pointer focus responsive. |
+| [Guest testing](references/guest-testing.md) | Check installed bytes, frames, audio continuity and console recovery. |
 | [Capability palette](references/capabilities.md) | Choosing useful OS and hardware features for your idea. |
 | [Native runtime patterns](references/runtime.md) | Tasks, ownership, input, rendering, music and speech. |
 | [Verification](references/verification.md) | Evidence for builds, behavior, timing, output and delivery. |

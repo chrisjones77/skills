@@ -6,6 +6,9 @@ working disk copy; change one layer at a time. These checks complement the
 
 | Symptom | Next useful check |
 | --- | --- |
+| Changes appear to install but the old scene remains | Check the socket and guest path, then [read back the installed bytes](guest-testing.md). Verify the cache was invalidated. |
+| A pointer parked over a building steals keyboard focus | [Update hover on movement](animation.md) and draw the same selection that the keyboard activates. |
+| Long recordings lose the ending | [Drain audio in chunks](guest-testing.md) and check the last cue against elapsed guest time. |
 | ICON2 boots but the app uses only original-ICON features | Check whether it runs under `icon_emul`; follow the [native ICON2 target path](icon2.md) for model-specific graphics and sound. |
 | ICON2 high-resolution graphics wrap or corrupt memory | Budget the selected framebuffer; 640×240×4 exceeds 64 KiB. Verify segment-crossing transfers and OS allocation. |
 | ICON2 sampled sound is silent or fights speech | Check card/release, installed sound services and exclusive hardware ownership. Original-ICON TMS5220 success does not establish the native DAC path. |

@@ -40,8 +40,8 @@ manuals and probes when no reusable application source is available.
 
 The tested patterns include native input/music tasks, a separate speech sender,
 owned far-memory caches, retained rendering and LPC pitch-controlled scat.
-The [ICON2 target guide](icon2.md) adds an explicit release 5.00 development path
-based on upstream hardware and service documentation. Native application use of
-those features, multi-node application IPC and SDK windowing still needs its
-own probes; none is established by the original-ICON game. Public upstream
-links move; record a commit or release for reproducible implementation claims.
+The [ICON2 target guide](icon2.md) covers the upstream release 5.00 route.
+The [River Keepers source walkthrough](river-keepers.md) separately documents
+a networked Video workstation, native packed graphics and direct DAC playback.
+Verify other profiles, multi-node application IPC and SDK windowing separately.
+Record the exact emulator and application revisions used for each probe.
