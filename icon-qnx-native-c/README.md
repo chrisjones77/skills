@@ -1,6 +1,6 @@
 # ICON QNX Native C
 
-Build playful native C applications for the Ontario ICON: trackball games,
+Build playful native C applications for the Ontario ICON and ICON2: trackball games,
 animated characters, musical toys, talking instruments and useful little tools.
 This skill helps a coding agent turn an idea into a program running inside
 **historical QNX 2**, with evidence from the emulator.
@@ -81,6 +81,27 @@ The agent should identify the machine and guest release, preserve your source
 media, prove the toolchain, then make one complete interaction work. You do not
 need to specify every API or an elaborate task architecture up front.
 
+## Choose your target
+
+Use the original ICON for the four-colour, one-bit-speaker and TMS5220 character
+experience. Choose ICON2 for a release 5.00 project that can benefit from
+16-colour graphics, native sampled sound and card-specific storage. ICON2 still
+needs segmented-memory budgeting and its own native adapters. Follow the
+[ICON2 target guide](references/icon2.md) for profiles, probes and test directions.
+
+```text
+Use $icon-qnx-native-c to build an ICON2 musical character demo.
+Target release 5.00 on a networked Video-card workstation. Start with
+320×240 in 16 colours, expressive cached sprites and native sampled sound.
+Prove the sound-service path before adding multiple instruments or voices.
+Keep input responsive, capture actual ICON2 output, and restore services on exit.
+Use separate development media and link all external tools.
+```
+
+For a standalone exhibit, request the Disk-card profile; for a read-only media
+library, investigate the I/O-card CD-ROM path. Specify whether the original ICON
+needs a separate fallback build.
+
 ## Give it a direction
 
 | You want… | Try this prompt |
@@ -128,9 +149,11 @@ TMS5220 supplies a separate speech voice with coarse musical pitch steps. It can
 produce characterful robotic singing, but not a natural choir. Combined output
 needs level checks and listening review as well as timing tests.
 
-Networked applications, SDK windowing and ICON2-specific features are promising
-extensions to investigate. Their inclusion in the capability palette does not
-mean a particular app has already demonstrated them. The full Developer's Toolkit
+ICON2 is an explicit optional target with its own setup and acceptance path.
+Its hardware capabilities are grounded in upstream documentation; this skill
+update does not establish that a new application has used them successfully.
+Networked application protocols and SDK windowing still need project-specific
+probes. The full Developer's Toolkit
 public acquisition route remains unverified; the source map identifies public
 native C and speech examples that can support initial probes.
 
@@ -145,6 +168,7 @@ working native application.
 | [SKILL.md](SKILL.md) | The agent's entrypoint and overall working method. |
 | [External sources](references/sources.md) | Emulator, preservation/toolchain routes, public native C examples and speech documentation. |
 | [Toolchain and iteration](references/toolchain.md) | Quantum C setup, native builds, transfer and segmented-memory pitfalls. |
+| [ICON2 target](references/icon2.md) | Release 5.00 profiles, richer graphics, sampled audio, storage and native tests. |
 | [Capability palette](references/capabilities.md) | Choosing useful OS and hardware features for your idea. |
 | [Native runtime patterns](references/runtime.md) | Tasks, ownership, input, rendering, music and speech. |
 | [Verification](references/verification.md) | Evidence for builds, behavior, timing, output and delivery. |

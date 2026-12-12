@@ -14,7 +14,7 @@ Keep licenses and attribution with any permitted derivative application assets.
 | [Native speech workflow](https://github.com/danifunker/icon-emu/blob/main/docs/ADMIN.md#speech) | Native phrase utilities, expanded LPC frames and host encoding/preview instructions. Check which utilities the guest actually has before choosing a pipeline. |
 | [Headless guide](https://github.com/danifunker/icon-emu/blob/main/docs/HEADLESS.md) | Actual server/client commands, guest execution, file transfer, input, screenshots and printer capture. |
 | [Input/display notes](https://github.com/danifunker/icon-emu/blob/main/docs/input_video.md) | Original ICON keyboard, trackball and video interfaces; distinguishes confirmed and inferred reverse engineering. |
-| [ICON2 notes](https://github.com/danifunker/icon-emu/blob/main/docs/icon2_hardware.md) | Different CPU, cards, graphics and audio facilities; do not transplant original-ICON register code. |
+| [ICON2 notes](https://github.com/danifunker/icon-emu/blob/main/docs/icon2_hardware.md) | 80186-class target with different I/O, cards, graphics and audio facilities; do not transplant original-ICON register code. |
 | [Network notes](https://github.com/danifunker/icon-emu/blob/main/docs/com9026.md) | ICONNET hardware implementation; prefer QNX services for application networking. |
 | [Printer guide](https://github.com/danifunker/icon-emu/blob/main/docs/printer.md) | Guest print setup, ESC/P interpretation and authentic/clean PDF capture. |
 | [QNX 2.21 preservation archive](https://archive.org/details/qnx_2.21_86box) | Historical source used to obtain Quantum C compiler, assembler, linker and libraries for local experiments. Availability may vary; verify contents and access. This is not a modern SDK download or a license grant. |
@@ -40,6 +40,8 @@ manuals and probes when no reusable application source is available.
 
 The tested patterns include native input/music tasks, a separate speech sender,
 owned far-memory caches, retained rendering and LPC pitch-controlled scat.
-Multi-node application IPC, SDK windowing and ICON2-specific extensions are
-opportunities to probe, not results established by that game. Public upstream
+The [ICON2 target guide](icon2.md) adds an explicit release 5.00 development path
+based on upstream hardware and service documentation. Native application use of
+those features, multi-node application IPC and SDK windowing still needs its
+own probes; none is established by the original-ICON game. Public upstream
 links move; record a commit or release for reproducible implementation claims.

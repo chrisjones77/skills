@@ -419,8 +419,7 @@
       "slug": "icon-qnx-native-c",
       "title": "ICON QNX Native C",
       "source_path": "icon-qnx-native-c/SKILL.md",
-      "source_blob_sha": "56d58fcfe45c11372478bd96a0746cce4a661497",
-      "source_revision": "2cc25a7a8551a9a2da1b5c6f1f7d7f44c686b48b",
+      "source_blob_sha": "5b07687291ee57ca5143f223eb5e2d01f596c54d",
       "asset": "assets/icon-qnx-native-c.png",
       "asset_sha256": "5dcfcd8e52f2b5da3974257bf119429f03f80f6bca201ed11c8cf373963b2add",
       "transcript": [
@@ -431,13 +430,13 @@
         "05 Test together — exercise real guest input under redraw and audio load; inspect timing, output and clean shutdown.",
         "06 Share the source — deliver editable application material and dependency links without bundling tools or system media."
       ],
-      "limitation": "Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility.",
+      "limitation": "Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility. The retained artwork depicts the shared workflow; ICON2-specific display modes, DAC and cards are covered in the target guide, not illustrated here.",
       "prompt": "Create a polished six-panel concept storyboard titled \"ICON QNX Native C\". Landscape 3 columns by 2 rows, exactly six numbered panels left to right. Charcoal-black backgrounds, cream editorial typography, violet connectors and restrained amber highlights matching a professional technical skill gallery. In the scenes show retro beige Ontario ICON-like computers with built-in trackballs, vivid blue screens and yellow/green pixel art. Make it playful but precise. Each panel shows a concrete action, not just a text card. Short readable panel headings exactly: \"01 Choose the machine\", \"02 Find the tools\", \"03 Make one thing work\", \"04 Bring it to life\", \"05 Test together\", \"06 Share the source\". Scene1 person checks computer model and a separate disk copy. Scene2 external manual and compiler links lead to a workstation, no bundled software box. Scene3 trackball cursor activates a smiling pixel character. Scene4 independent input, music and speech tasks connected to an animated singing character and notes. Scene5 real machine screen beside timing trace and a clean console exit, no green certification badge. Scene6 editable source folder with external dependency links, no OS disk in the package. Subtitle \"Skill workflow · Concept illustration\". Footer \"Native QNX 2 · Tools linked, not bundled · Emulator evidence is not hardware qualification\". Small credit \"chrisjones77/skills\". No invented performance numbers, no logos, no claims of approval. Spacious gutters, clear visual flow, readable typography.",
       "review": {
         "method": "AI visual inspection against source and brief",
         "status": "reviewed-with-limits",
         "human_acceptance": "pending",
-        "notes": "Inspected six panels, external dependency links, trackball interaction, task/audio concept and source packaging. Revised invented qcc commands to cc and replaced Real machine with Emulated ICON. Hardware appearance and traces remain illustrative; transcript and skill are authoritative."
+        "notes": "Inspected six panels, external dependency links, trackball interaction, task/audio concept and source packaging. Revised invented qcc commands to cc and replaced Real machine with Emulated ICON. Hardware appearance and traces remain illustrative; transcript and skill are authoritative. Source-only update: ICON2 target selection, sampled audio and expanded graphics added. Retained artwork illustrates the shared workflow, not ICON2-specific hardware or new runtime evidence."
       }
     }
   ],

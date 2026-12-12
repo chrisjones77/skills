@@ -17,7 +17,7 @@ for additional services; this table is not an exhaustive API inventory.
 | Shared printer and spooler | Achievement certificates, comic incident reports, sheet music and dot-matrix maps. | Print a small guest-created page and inspect raw output and captured PDF. A host-generated PDF does not prove guest printing. |
 | Files, accounts and persistent state | Saved worlds, student profiles, replay logs and shared libraries. | Save/load a versioned file under the intended user's permissions; test restart and malformed data. Avoid requiring administrator access for ordinary play without cause. |
 | SDK graphics/window/console services | Native panels, menus, text tools and coexistence with other applications. | Inventory installed examples and prove one operation with the matching headers/libraries. Do not assume a working window server or borrow an undocumented ABI. |
-| ICON2 cards, audio and storage | A richer edition with the features actually present on that model. | Read ICON2 documentation, detect/configure the card and prove a minimal path. Original-ICON speaker/speech results do not establish DAC, SCSI or ICON2 compatibility. |
+| [ICON2 target](icon2.md) | 16-colour characters, sampled instruments, denser editors and local or read-only media libraries. | Choose the release 5.00/card profile; prove native mode, sound-service ownership and storage. Test segment-crossing framebuffers and audio under redraw. |
 
 For a music toy, prioritize trackball expression, a stable sequencer and speech
 character. For an educational game, prioritize legible cause/effect, generous

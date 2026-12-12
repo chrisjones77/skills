@@ -6,6 +6,9 @@ working disk copy; change one layer at a time. These checks complement the
 
 | Symptom | Next useful check |
 | --- | --- |
+| ICON2 boots but the app uses only original-ICON features | Check whether it runs under `icon_emul`; follow the [native ICON2 target path](icon2.md) for model-specific graphics and sound. |
+| ICON2 high-resolution graphics wrap or corrupt memory | Budget the selected framebuffer; 640×240×4 exceeds 64 KiB. Verify segment-crossing transfers and OS allocation. |
+| ICON2 sampled sound is silent or fights speech | Check card/release, installed sound services and exclusive hardware ownership. Original-ICON TMS5220 success does not establish the native DAC path. |
 | The skill is not discovered | Confirm the complete folder is under the host's skill directory, with `SKILL.md` at its root. In Codex, start a new turn and explicitly invoke `$icon-qnx-native-c`. |
 | No compiler is available | Inventory the actual guest programs and libraries. Use the [external source map](sources.md) to establish a separate development disk; installing the skill does not install Quantum C. |
 | The compiler rejects ordinary modern C | Check the period compiler's declaration rules, member names and supported syntax. Reduce to a small native example; a successful host C build is not proof of Quantum C compatibility. |

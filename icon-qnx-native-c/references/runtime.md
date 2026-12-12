@@ -3,6 +3,8 @@
 These are observed original-ICON/QNX 2 patterns. Verify service signatures,
 identifiers and memory layouts against the selected release before using them.
 Use the linked manuals and emulator sources; do not invent prototypes.
+For ICON2 graphics and sampled audio, use the [separate target guide](icon2.md);
+do not reuse the original-ICON port or speech adapters unchanged.
 
 ## Tasks, input and ownership
 

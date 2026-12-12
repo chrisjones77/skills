@@ -1,5 +1,9 @@
 # Verification and delivery
 
+For ICON2, also apply the [profile-specific acceptance checks](icon2.md#application-structure-and-acceptance).
+Record native versus compatibility execution and do not reuse original-ICON
+runtime evidence as proof of the second target.
+
 Match evidence to the features used. A small tool needs a small test, not every
 test from a large game. Retain the selected emulator/OS/compiler revisions and
 the source and artifact hashes needed to reproduce the result.
