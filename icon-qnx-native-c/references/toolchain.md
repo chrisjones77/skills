@@ -19,7 +19,9 @@ compiler installation out of public source packages.
 ## Build inside the guest
 
 Begin with a hello program using the installed compiler's own examples and
-syntax. Prove the native load file executes before adding graphics or hardware
+syntax. If examples are missing, use the public [native Quantum C example](https://github.com/danifunker/icon-emu/tree/main/icon/nvram)
+to learn the build/transfer sequence and adapter convention; run only its
+read-only display mode for a machine-service probe. Prove the native load file executes before adding graphics or hardware
 adapters. Native Quantum C builds used forms such as:
 
 ```text

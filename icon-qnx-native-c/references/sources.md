@@ -10,6 +10,8 @@ Keep licenses and attribution with any permitted derivative application assets.
 | [icon-emu](https://github.com/danifunker/icon-emu) and [releases](https://github.com/danifunker/icon-emu/releases) | Emulator, host CLI clients, release-specific setup and ROM acquisition instructions. |
 | [Rebuild guide](https://github.com/danifunker/icon-emu/blob/main/docs/REBUILD.md) | Source-media and system-installation routes; original ICON and release 5.00/ICON2 differ. Follow its current preservation links rather than guessing filenames. |
 | [System guides](https://github.com/danifunker/icon-emu/tree/main/docs/guide) and [administrator notes](https://github.com/danifunker/icon-emu/blob/main/docs/ADMIN.md) | Accounts, files, services, speech and administration for the installed release. |
+| [Native Quantum C example](https://github.com/danifunker/icon-emu/tree/main/icon/nvram) | Public K&R C source, a small `int 5Ch` assembly adapter and a headless build/transfer script. Study the source and use the read-only invocation; changing NVRAM is not required for a compiler probe. Do not bundle its prebuilt binary. |
+| [Native speech workflow](https://github.com/danifunker/icon-emu/blob/main/docs/ADMIN.md#speech) | Native phrase utilities, expanded LPC frames and host encoding/preview instructions. Check which utilities the guest actually has before choosing a pipeline. |
 | [Headless guide](https://github.com/danifunker/icon-emu/blob/main/docs/HEADLESS.md) | Actual server/client commands, guest execution, file transfer, input, screenshots and printer capture. |
 | [Input/display notes](https://github.com/danifunker/icon-emu/blob/main/docs/input_video.md) | Original ICON keyboard, trackball and video interfaces; distinguishes confirmed and inferred reverse engineering. |
 | [ICON2 notes](https://github.com/danifunker/icon-emu/blob/main/docs/icon2_hardware.md) | Different CPU, cards, graphics and audio facilities; do not transplant original-ICON register code. |
@@ -19,10 +21,14 @@ Keep licenses and attribution with any permitted derivative application assets.
 | [icon-elks](https://github.com/IGWeb-ca/icon-elks) | Comparative hardware examples and speech/graphics research. Its BIOS, Linux-like APIs and executable format are not the QNX SDK. Check each component's license before reuse. |
 | [MAME speech tables](https://github.com/mamedev/mame/blob/master/src/devices/sound/tms5110r.hxx) | Pitch/coefficient comparison; confirm the selected TMS variant against the emulator implementation. |
 
-Find the ICON Developer's Toolkit operations guides through the emulator's
-source references and the user's preservation collection. Check volume and
+A directly retrievable public acquisition route for the ICON Developer's Toolkit
+operations guides remains unverified. Look through the emulator's source
+references and the user's preservation collection. Check volume and
 release before deriving calling conventions. If a manual, header or library is
 missing, say which one is unavailable; do not fill the gap with a Neutrino API.
+The public native example supports a first compile/link and read-only machine
+service probe without unpublished game helpers. The speech workflow supports a
+separate phrase-playback probe. Neither is a substitute for the full SDK ABI.
 
 ## Evidence boundaries
 
