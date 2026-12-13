@@ -44,6 +44,24 @@ Read [timing-and-review.md](references/timing-and-review.md) before captioning.
 - Export editable SRT or ASS and retain timing provenance. Word-highlight karaoke requires word-level evidence; use line captions when word timing is weak.
 - When the user accepts timing, freeze a baseline: source-audio hash, duration, FPS, section boundaries, approved cut boundaries and protected intervals. Subdivide allowed windows for new shots; retain accepted boundaries unless the user authorizes a timing change. Record what was actually compared; use stream/pixel hashes when claiming identical audio or protected footage.
 
+### Limited animation option
+
+For enhanced movement without an external video service, build one proof of a
+repeated action before rendering the whole song. Separate scenery, characters,
+props and effects. Define pivots, contact points and the direction of travel.
+For example, animate paddles through reach, entry, pull and recovery. Attach
+hands to the shaft, pivot arms at the joints and place spray at water contact.
+Keep the shore stationary so the viewer can judge the boat's movement. Check
+for leftover props or halos on the clean background.
+
+At 24 fps, try 12 distinct poses per second with water, light and camera motion
+updated on every frame. Reuse a rig with different staging for later choruses.
+Use a custom renderer for layers and record its code, dependencies, timing,
+seeds, fonts and relative inputs in the kit. Describe which actions move and
+which illustrations remain still. Label reconstructions and remove sensitive
+details from the source before animating. Verify masks through every affected
+frame, including transitions and any reflected copies.
+
 ## 4. Assemble reproducibly
 
 Read [render-manifest.md](references/render-manifest.md). Use `scripts/render_video.py MANIFEST.json OUTPUT.mp4` for a basic full-frame moving-stills edit, or adapt it for a designed title/caption layout. Use an available font and FFmpeg with libass when burning captions. The renderer accepts already prepared art and optional ASS; it does not generate art or transcribe.
@@ -64,6 +82,12 @@ Then visually inspect representative frames: opening, each unique scene, critica
 - actual listening review, including its scope.
 
 Fix failures and rerun affected checks. A successful FFmpeg exit or playable first minute is insufficient.
+
+For a timing-locked revision, calculate each shot's frame count from rounded
+absolute endpoints. Check the complete output timestamp sequence, soundtrack
+and any protected inserts against the accepted reference. Sample every shot
+and show the start, contact and result of important actions in a motion board.
+Recheck the actual export after any coverage repair.
 
 ## 6. Deliver
 
