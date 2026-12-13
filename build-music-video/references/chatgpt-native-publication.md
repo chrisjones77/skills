@@ -24,6 +24,26 @@ This is a **host adapter guide**, not a new router, executor, or automatic permi
 3. Where a social-media integration imports public URLs, check the destination file's actual permissions: a URL query string such as `?usp=sharing` **does not** itself grant access. Record the granted access scope and minimise its lifetime as appropriate.
 4. Confirm that the social tool actually ingested its **own media copy**. Successful Drive upload is not proof of Metricool import. No connection between two third-party accounts should be assumed merely because both appear in ChatGPT.
 
+## Website handoff when requested
+
+Record separate decisions for song playback, channel listing, discovery and
+social promotion. A public player may be searchable even when absent from the
+channel. For a website-only job, skip social delivery. Keep private media maps,
+credentials and sensitive source references outside shared repositories.
+
+Start with the site's current production guide. Identify the served build on
+each canonical host, active deployment versions, selected edition and source
+pin before preparing changes. Recheck these at handoff, before uploading and
+before activation. Resolve drift against the live source and repeat affected
+tests. A prepared archive or merged change is evidence of staging only.
+
+Exercise the current production renderer with and without client enhancement.
+Exclude retired frontends from the release path. Check the song,
+poster, embed, audio controls and sitemap. For a channel hold, compare ordered
+IDs before and after, including initial playback, search, queue, alternate
+sorts and the page without scripts. Derive totals separately for playable and
+listed recordings. Verify the live URL, playback and seeking after activation.
+
 ## Metricool → Facebook example path (conditional)
 
 - Read/confirm the target brand ID using Metricool's brand-settings tool. Preserve any existing post state; check for duplicates before creating a new post when an earlier attempt's outcome is uncertain.
