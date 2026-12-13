@@ -37,7 +37,8 @@ pin before preparing changes. Recheck these at handoff, before uploading and
 before activation. Resolve drift against the live source and repeat affected
 tests. A prepared archive or merged change is evidence of staging only.
 
-Exercise each deployed renderer and generated fallback. Check the song,
+Exercise the current production renderer with and without client enhancement.
+Exclude retired frontends from the release path. Check the song,
 poster, embed, audio controls and sitemap. For a channel hold, compare ordered
 IDs before and after, including initial playback, search, queue, alternate
 sorts and the page without scripts. Derive totals separately for playable and
