@@ -14,3 +14,5 @@ For each line require `0 <= start < end <= duration`; avoid unintended overlap a
 
 ## Review record
 Use a small table with time, draft, heard/ASR wording, chosen caption, basis, and status. Note what was visually inspected and listened to. Set `listening_review: not_performed`, `sampled`, or `complete` based on real actions. Technical decode success means media integrity, not semantic or musical accuracy.
+
+For connected Suno recordings, follow the [optional Suno MCP adapter](suno-mcp.md). Record delegated provider listening separately as `provider_listening_review` (status and scope); it does not change `listening_review` for operator audition. Keep measured beat maps, model-estimated sections and aligned lyric spans separately attributable.
