@@ -5,7 +5,7 @@
   "created": "2026-10-22",
   "generator": "OpenAI built-in image_gen",
   "asset_status": "AI-generated concept illustrations",
-  "scope": "Current eighteen-entrypoint gallery. Repository-local and portable dispatch skills have separate boards. Prior snapshots and artwork are retained.",
+  "scope": "Current nineteen-entrypoint gallery. Repository-local and portable dispatch skills have separate boards. Prior snapshots and artwork are retained.",
   "boards": [
     {
       "slug": "harnessed-dispatch",
@@ -419,7 +419,7 @@
       "slug": "icon-qnx-native-c",
       "title": "ICON QNX Native C",
       "source_path": "icon-qnx-native-c/SKILL.md",
-      "source_blob_sha": "47d98b206037175780d9c87922b7188e140e8eae",
+      "source_blob_sha": "566126e8af37434bdc28624a2714c7e38f5e5c31",
       "asset": "assets/icon-qnx-native-c.png",
       "asset_sha256": "5dcfcd8e52f2b5da3974257bf119429f03f80f6bca201ed11c8cf373963b2add",
       "transcript": [
@@ -438,7 +438,31 @@
         "human_acceptance": "pending",
         "notes": "Inspected six panels, external dependency links, trackball interaction, task/audio concept and source packaging. Revised invented qcc commands to cc and replaced Real machine with Emulated ICON. Hardware appearance and traces remain illustrative; transcript and skill are authoritative. Source-only update: ICON2 target selection, sampled audio and expanded graphics added. Retained artwork illustrates the shared workflow, not ICON2-specific hardware or new runtime evidence."
       }
+    },
+    {
+      "slug": "icon-music-video",
+      "title": "ICON Music Video",
+      "source_path": "icon-music-video/SKILL.md",
+      "source_blob_sha": "1b807fb735b2d7b985edd01fccdc4005cec7f9b2",
+      "asset": "assets/icon-music-video.png",
+      "asset_sha256": "c31c25a4ac570f1c8d5aedf10897861a0cd6a92b05e7f2041e454613ddb6e772",
+      "transcript": [
+        "01 Match the cut — identify the recording and check timing against the film.",
+        "02 Trace the melody — protect repeated attacks and octave placement.",
+        "03 Build instruments — map clean stem samples to MIDI notes.",
+        "04 Pack the pictures — reduce settled frames to a shared palette and compress them.",
+        "05 Play on ICON2 — run the native player and capture the display and DAC together.",
+        "06 Compare takes — align excerpts, match loudness and listen for the lead."
+      ],
+      "limitation": "Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification.",
+      "prompt": "Create a landscape 1536x1024 technical gallery poster titled \"ICON Music Video\". Subtitle \"Skill workflow · Concept illustration\". Six beautifully illustrated distinct numbered panels, in a three-column two-row grid, read left to right. Rich charcoal black background with delicate purple borders, cream bold editorial type, restrained amber accents, teal glow. Carefully hand-drawn retro 1980s beige desktop computers, chunky built-in trackball, blue screens and pixel art. Each panel has ONLY the short heading specified, with the scene below it. Panel 01 \"Match the cut\" shows video filmstrip of a moonlit river and aligned audio waveform. 02 \"Trace the melody\" shows layered piano roll notes with highlighted amber repeated notes. 03 \"Build instruments\" shows individual small waveform samples mapped to piano keys. 04 \"Pack the pictures\" shows a river sunset landscape reduced to a pixel mosaic alongside color swatches. 05 \"Play on ICON2\" shows a beige retro workstation with trackball playing that same pixel river sunset with notes rising. 06 \"Compare takes\" shows a pair of headphones above two aligned waveforms with A and B buttons. Clear large text, equal panel sizes, no extra labels. Footer \"Native QNX 2 · Emulator capture · Listening review\" and small credit \"chrisjones77/skills\". No badges, logos or claims of approval.",
+      "review": {
+        "method": "AI visual inspection against source and brief",
+        "status": "reviewed-with-limits",
+        "human_acceptance": "pending",
+        "notes": "Checked all six headings, illustrated sample mapping, pixel conversion and A/B comparison. Hardware detail is illustrative."
+      }
     }
   ],
-  "refreshed": "2026-11-22"
+  "refreshed": "2026-12-17"
 }

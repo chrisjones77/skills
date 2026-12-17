@@ -59,7 +59,7 @@ actual guest demonstrates it. Keep a small capability note with the source,
 release, probe result and fallback. Expand it as the work discovers features.
 
 Sketch the most ambitious scene first. Budget what must change live. Prepare
-[packed artwork](references/asset-pipeline.md) and [ICON2 music phrases](references/icon2-audio.md)
+[packed artwork](references/asset-pipeline.md) and [ICON2 sampled phrases, MIDI instruments and buffered PCM](references/icon2-audio.md)
 on the host when that frees the guest to respond to the player. Use the
 [animation guide](references/animation.md) for poses, redraw and trackball focus.
 

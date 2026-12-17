@@ -1,0 +1,67 @@
+"""Host regression checks with generated fixtures. Run with the ICON music dependencies."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+
+import mido
+import numpy as np
+
+TOOLS = Path(__file__).resolve().parents[1] / "icon-music-video/scripts"
+
+
+class Helpers(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def tool(self, name, *args):
+        return subprocess.check_output([sys.executable, TOOLS / name, *args], cwd=self.root)
+
+    def test_attacks(self):
+        midi = mido.MidiFile(ticks_per_beat=480)
+        track = midi.add_track()
+        for pitch in (72, 72, 72, 84):
+            track.append(mido.Message("note_on", note=pitch))
+            track.append(mido.Message("note_off", note=pitch, time=96))
+        midi.save(self.root / "in.mid")
+        self.tool("score.py", "in.mid", "0.4", "plain")
+        self.tool("score.py", "in.mid", "0.4", "tagged", "--retrigger")
+        self.assertEqual(list((self.root / "plain/score").read_bytes()), [72]*6+[84]*2)
+        self.assertEqual(list((self.root / "tagged/score").read_bytes()), [72,72,200,200,72,72,84,84])
+
+    def test_ab(self):
+        rate = 48000
+        x = np.random.default_rng(1).uniform(-.22, .22, rate*3)
+        for path, signal in (("a.wav", x), ("b.wav", np.repeat(np.pad(x*3, (4800,0)),2))):
+            with wave.open(str(self.root / path), "wb") as f:
+                f.setparams((1,2,rate,0,"NONE",""))
+                f.writeframes(np.rint(signal*32767).astype("<i2").tobytes())
+        report = json.loads(self.tool("compare.py","a.wav","b.wav","out.wav",
+                                      "--offset",".2","--scale","2","--seconds","2"))
+        self.assertAlmostEqual(report["gain"][1], 1/3, delta=.01)
+        with wave.open(str(self.root / "out.wav"), "rb") as f:
+            data = np.frombuffer(f.readframes(f.getnframes()), "<i2")
+        self.assertEqual(len(data), int(4.5*rate))
+        self.assertFalse(data[2*rate:-2*rate].any())
+        self.assertGreater(np.corrcoef(data[:2*rate],data[-2*rate:])[0,1], .999)
+
+    def test_cut(self):
+        subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",
+                        "color=black:d=1:s=160x90[a];color=white:d=1:s=160x90[b];[a][b]concat",
+                        "-c:v","ffv1","test.mkv"],cwd=self.root,check=True)
+        digest = hashlib.sha256((self.root/"test.mkv").read_bytes()).hexdigest()
+        self.tool("film.py", "test.mkv", digest, "frames")
+        with np.load(self.root/"frames/reference.npz") as ref:
+            np.testing.assert_allclose(ref["times"], [0,1])
+            self.assertEqual(ref["packed"].shape, (2,180,160))
+            self.assertFalse(np.array_equal(*ref["packed"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -2,7 +2,7 @@
 
 [QVCH and UWH architecture storyboard](../qvch-uwh/README.md): the current component names and their shared six-step workflow, also embedded in the repository README.
 
-Eighteen six-panel concept illustrations cover the current skill-entrypoint inventory. The manifest records the source and image for each board. The original ten-board manifest, prompts, lineage and prior coverage-board image remain in [revision history](revisions/20261022/README.md).
+Nineteen six-panel concept illustrations cover the current skill-entrypoint inventory. The manifest records the source and image for each board. The original ten-board manifest, prompts, lineage and prior coverage-board image remain in [revision history](revisions/20261022/README.md).
 
 These are AI-generated illustrations, not implemented products. All sample UI data, including file sizes, timing and frame counts, are fictional and are not technical calculations or evidence. Canonical skill sources and their references take precedence. Human acceptance remains pending.
 
@@ -27,6 +27,7 @@ These are AI-generated illustrations, not implemented products. All sample UI da
 - [Farmer Jones Victory Garden](#farmer-jones-victory-garden)
 - [Universal Work Harness](#unified-work-harness)
 - [ICON QNX Native C](#icon-qnx-native-c)
+- [ICON Music Video](#icon-music-video)
 
 <a id="unified-work-harness"></a>
 
@@ -369,5 +370,24 @@ Human acceptance: pending.
 6. Share the source — deliver editable application material and dependency links without bundling tools or system media.
 
 Concept illustration only: hardware, terminal text and timing traces are illustrative, not screenshots or execution evidence. Tools are linked, not bundled. Emulator evidence does not establish physical-hardware compatibility. The retained artwork depicts the shared workflow; ICON2-specific display modes, DAC and cards are covered in the target guide, not illustrated here.
+
+Human acceptance: pending.
+
+<a id="icon-music-video"></a>
+
+## ICON Music Video
+
+[Canonical skill](../../icon-music-video/SKILL.md) · [Full PNG](assets/icon-music-video.png)
+
+![ICON Music Video: six-panel concept illustration](assets/icon-music-video.png)
+
+1. Match the cut — identify the recording and check timing against the film.
+2. Trace the melody — protect repeated attacks and octave placement.
+3. Build instruments — map clean stem samples to MIDI notes.
+4. Pack the pictures — reduce settled frames to a shared palette and compress them.
+5. Play on ICON2 — run the native player and capture the display and DAC together.
+6. Compare takes — align excerpts, match loudness and listen for the lead.
+
+Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification.
 
 Human acceptance: pending.

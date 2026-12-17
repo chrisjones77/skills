@@ -185,7 +185,7 @@ which checks can run on the host and leave emulator results open.
 | [ICON2 target](references/icon2.md) | Release 5.00 profiles, richer graphics, sampled audio, storage and native tests. |
 | [River Keepers](references/river-keepers.md) | Trace a playable station from shared C through two native targets. |
 | [Asset pipeline](references/asset-pipeline.md) | Pack art and budget scene banks. |
-| [ICON2 audio](references/icon2-audio.md) | Arrange and switch sampled music and reactions. |
+| [ICON2 audio](references/icon2-audio.md) | Switch phrases, stream PCM or mix MIDI-triggered instrument banks. For melody recovery and capture comparisons see [ICON Music Video](../icon-music-video/README.md). |
 | [Animation](references/animation.md) | Keep performers, feedback and pointer focus responsive. |
 | [Guest testing](references/guest-testing.md) | Check installed bytes, frames, audio continuity and console recovery. |
 | [Capability palette](references/capabilities.md) | Choosing useful OS and hardware features for your idea. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICON Music Video"
+  short_description: "Arrange MIDI and samples for native ICON2 videos"
+  default_prompt: "Use $icon-music-video to adapt my recording and MIDI for ICON2, then compare the emulator capture with the source."
