@@ -44,7 +44,7 @@ Expand the fields below for ownership/isolation uncertainty, handoff, external e
 
 **Purpose:** [why this outcome matters, who will use it and what decision or next step it enables]
 
-**Reuse check (proportionate):** [checked existing capability, material gap and evidence for the complete outcome; for material infrastructure include idle/recovery costs and a stop condition, or link to the existing plan/PR decision; see [reuse-first guidance](../../engineering-work-safety/references/framework.md#reuse-before-adding-machinery)]
+**Reuse check (proportionate):** [checked existing capability, material gap and evidence for the complete outcome; for material infrastructure include idle/recovery costs and a stop condition, or link to the existing plan/PR decision; see [reuse-first guidance](../../../engineering-work-safety/references/framework.md#reuse-before-adding-machinery)]
 
 ## Limitations and protocols
 
