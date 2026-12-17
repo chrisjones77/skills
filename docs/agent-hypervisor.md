@@ -30,7 +30,7 @@ Use the native tool exposed by the active harness. In the Codex runtime document
 
 ## Task packet
 
-The [work contract interface](work-contract-interface.md) distinguishes engineering purpose, dispatch kind, assignment revision, recipient disposition and review. The local CLI's optional contract extension provides the attended assignment loop; legacy packet state does not prove acceptance. See the [CLI guide](hypervisor-cli.md) for supported commands and compatibility.
+The [work contract interface](work-contract-interface.md) distinguishes engineering purpose, dispatch kind, assignment revision, recipient disposition and review. The local CLI's optional contract extension provides the attended assignment loop; legacy packet state does not prove acceptance. Check the host project’s CLI guide and installed version for supported commands and compatibility.
 
 Use a portable Markdown or JSON packet with these fields. The repository's [task-packet YAML template](delegation/templates/task-packet.yaml) is one fill-in format. Omit sensitive or irrelevant history; include exact paths and identifiers when they are needed to resume safely. Populate packets in task-local/private context and do not commit them by default.
 
@@ -127,7 +127,7 @@ After an abrupt stop, the successor begins with read-only inspection of the last
 
 This procedure is an interim continuity measure. Its existence does not establish root cause, reliable warning, or effective recovery. Keep those questions open with the task lead as owner, checkpoint preservation as interim protection, and a review at the next interruption or bounded rehearsal. A rehearsal record must identify scenario, expected behavior, actual observations and timestamps, evidence, gaps, and follow-up owner. Do not mark an exercise completed or close [issue #200] without actual rehearsal and successor evidence.
 
-For the next naturally occurring interruption, use the [claim-specific evidence protocol](docs/delegation/natural-interruption-protocol.md). Do not deliberately exhaust quota to produce evidence.
+For the next naturally occurring interruption, use the [claim-specific evidence protocol](delegation/natural-interruption-protocol.md). Do not deliberately exhaust quota to produce evidence.
 
 ## Control modes
 
@@ -187,4 +187,4 @@ Provider availability, model access, tool support, quotas, pricing, and connecti
 
 ## Relationship to this repository's dispatch workflow
 
-The existing [Harnessed Subagent Dispatch](docs/delegation/README.md) remains the repository's cross-harness operating procedure for delegated work. The hypervisor contract can carry its bounded objective, isolation, permission, evidence, and stop-condition fields between harnesses. Each destination still follows its own tool and repository rules; a portable packet does not bypass them.
+The existing [Harnessed Subagent Dispatch](delegation/README.md) remains the repository's cross-harness operating procedure for delegated work. The hypervisor contract can carry its bounded objective, isolation, permission, evidence, and stop-condition fields between harnesses. Each destination still follows its own tool and repository rules; a portable packet does not bypass them.

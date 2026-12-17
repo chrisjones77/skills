@@ -4,7 +4,7 @@ Issue [#232]. Status: proposed evaluation and compatibility discovery only. No a
 
 ## Outcome and reuse
 
-Determine whether a local classifier has a supported, useful advisory integration for each harness. An unsupported/deferred outcome is valid. First inspect existing native hooks and documented schemas; do not build a proxy merely because a model endpoint answers. Follow [reuse-first guidance](../operations/reuse-first-engineering.md). A native reviewer, advisory sidecar and approval replacement are distinct products with different authority; this task evaluates only an isolated advisory proof.
+Determine whether a local classifier has a supported, useful advisory integration for each harness. An unsupported/deferred outcome is valid. First inspect existing native hooks and documented schemas; do not build a proxy merely because a model endpoint answers. Follow [reuse-first guidance](../../engineering-work-safety/references/framework.md#reuse-before-adding-machinery). A native reviewer, advisory sidecar and approval replacement are distinct products with different authority; this task evaluates only an isolated advisory proof.
 
 A preceding backlog experiment used local Tev1 to suggest issue categories. It demonstrated topic sorting with manual correction, not action-authorization reliability, calibration or harness compatibility. Do not use those topic scores to authorize tools. The observed model name is a mutable alias: pin the actual installed digest/format and runtime version before any run.
 

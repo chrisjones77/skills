@@ -12,14 +12,14 @@ Use this skill when the lead determines bounded delegation would help with work 
 ## Procedure
 
 When dispatch uses the local work contract, first read the
-[project contract interface](docs/work-contract-interface.md). Confirm runtime
+[project contract interface](../docs/work-contract-interface.md). Confirm runtime
 support before applying a transfer procedure: the current contract checkpoint
 refuses writer transfers and has a reoffer gap after decline during pending
 reassessment. Preserve the concern and caller-owned checkpoint; do not downgrade
 the packet, change IDs, or require further worker participation to bypass it.
 
 1. Confirm the repository is the target repository. Before action, record actual root, branch, revision, workspace identity, and `git status --short --branch` including untracked files. Compare against the task's expected repository/base/workspace. Preserve all existing changes. Wrong root/base or an unexpected dirty state means stop and report.
-2. Read [`docs/delegation/README.md`](docs/delegation/README.md) and use [`docs/delegation/templates/dispatch-brief.md`](docs/delegation/templates/dispatch-brief.md) to define one objective, mode, repository/base, exact allowed paths/actions, exclusions, permissions, evidence, and stop condition. For cross-session work or handoff, use [`docs/delegation/templates/task-packet.yaml`](docs/delegation/templates/task-packet.yaml). Keep populated packets private/task-local; omit credentials and unrelated sensitive context.
+2. Read [`docs/delegation/README.md`](../docs/delegation/README.md) and use [`docs/delegation/templates/dispatch-brief.md`](../docs/delegation/templates/dispatch-brief.md) to define one objective, mode, repository/base, exact allowed paths/actions, exclusions, permissions, evidence, and stop condition. For cross-session work or handoff, use [`docs/delegation/templates/task-packet.yaml`](../docs/delegation/templates/task-packet.yaml). Keep populated packets private/task-local; omit credentials and unrelated sensitive context.
 3. Select **Review** for audits or validation, **Research** for source-backed investigation, and **Implementation** only when the user authorized edits. Keep reviews and research read-only.
 4. Check a candidate task's current state and owner before routing work; a title, summary, or idle status alone is not evidence of ownership or availability. Use the adapter for the active harness, passing only the complete task brief and necessary sanitized context; do not inherit unrelated conversation.
    - **Codex:** In the current Codex runtime, use `collaboration.spawn_agent` with a unique `task_name`, the brief in `message`, and `fork_turns: "none"` when unrelated thread history is not needed. This tool does not itself establish workspace isolation.
