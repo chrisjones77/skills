@@ -6,20 +6,60 @@ import os
 import platform
 import subprocess
 import sys
+import stat
 from pathlib import Path
 
 SOURCE = "34a0d388eac671d656eb05b125ad3ed6056168ed"
+WHEEL_SHA = "8a8be831777e3e02f16cfb5b676033d23b19f19a65eb4d2d61a592379405470b"
 LOCK_SHA = "b569d9a5a34a80aef405b8b15d53459576763acd58ed19594ceb79b42697ab99"
 LOCK = Path(__file__).resolve().parent / "locks/linux-x86_64-py312.lock"
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 def run(*args, env=None):
     subprocess.run([str(a) for a in args], check=True, env=env)
 
 def git(source, *args):
     return subprocess.check_output(["git", "-C", str(source), *args], text=True).strip()
+
+def verify_source(source):
+    if source.resolve()!=source or not (source/".git").is_dir() or (source/".git").is_symlink():
+        raise SystemExit("Invalid source root")
+    if git(source,"rev-parse","HEAD")!=SOURCE or git(source,"rev-parse","--show-object-format")!="sha1":
+        raise SystemExit("Source revision mismatch")
+    flags=subprocess.check_output(["git","-C",str(source),"ls-files","-v","-z"]).split(b"\x00")
+    if any(row and not row.startswith(b"H ") for row in flags):
+        raise SystemExit("Unsupported index flags")
+    tree=subprocess.check_output(["git","-C",str(source),"ls-tree","-r","-z",SOURCE])
+    expected=set()
+    for row in tree.split(b"\x00"):
+        if not row: continue
+        meta,name=row.split(b"\t",1)
+        mode,kind,oid=meta.split()
+        relative=os.fsdecode(name)
+        path=source/relative
+        if kind!=b"blob" or mode not in (b"100644",b"100755") or path.resolve()!=path:
+            raise SystemExit("Unsupported source member")
+        st=path.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size>32*1024*1024:
+            raise SystemExit("Invalid source member")
+        data=path.read_bytes()
+        if hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()!=oid.decode():
+            raise SystemExit("Source blob mismatch")
+        if bool(st.st_mode & stat.S_IXUSR)!=(mode==b"100755"):
+            raise SystemExit("Source mode mismatch")
+        expected.add(relative)
+    actual=set()
+    for directory,dirs,files in os.walk(source):
+        if Path(directory)==source: dirs.remove(".git")
+        for name in dirs:
+            if (Path(directory)/name).is_symlink(): raise SystemExit("Linked source directory")
+        for name in files: actual.add(str((Path(directory)/name).relative_to(source)))
+    if actual!=expected or git(source,"status","--porcelain","--untracked-files=all"):
+        raise SystemExit("Unexpected source membership or dirty source")
+    print("SOURCE_BYTES_VERIFIED",flush=True)
 
 def profile():
     if sys.version_info[:3] != (3, 12, 12) or platform.system() != "Linux" or platform.machine() != "x86_64":
@@ -56,21 +96,23 @@ def retrieve(root):
     if git(source, "rev-parse", "HEAD") != SOURCE:
         raise SystemExit("Source mismatch")
     python = bootstrap(root / "retrieval-env")
-    run(python, "-m", "pip", "--isolated", "download", "--only-binary=:all:", "--require-hashes", "--dest", root / "wheelhouse", "-r", LOCK)
+    run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "download", "--only-binary=:all:", "--require-hashes", "--dest", root / "wheelhouse", "-r", LOCK)
 
 def replay(root, output):
     source, wheels = root / "source", root / "wheelhouse"
-    if git(source, "rev-parse", "HEAD") != SOURCE or git(source, "status", "--porcelain", "--untracked-files=all"):
-        raise SystemExit("Source mismatch or dirty source")
+    verify_source(source)
     output.mkdir()
     env = dict(os.environ, SOURCE_DATE_EPOCH=git(source, "show", "-s", "--format=%ct", "HEAD"), PIP_NO_INDEX="1")
     python = bootstrap(output / "env")
-    run(python, "-m", "pip", "--isolated", "install", "--no-index", "--find-links", wheels, "--require-hashes", "-r", LOCK, env=env)
-    run(python, "-m", "pip", "--isolated", "wheel", "--no-index", "--no-deps", "--no-build-isolation", "--wheel-dir", output / "built", source, env=env)
+    run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--find-links", wheels, "--require-hashes", "-r", LOCK, env=env)
+    run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "wheel", "--no-index", "--no-deps", "--no-build-isolation", "--wheel-dir", output / "built", source, env=env)
     built = list((output / "built").glob("*.whl"))
     if len(built) != 1:
         raise SystemExit("Expected one built wheel")
-    run(python, "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", built[0], env=env)
+    if digest(built[0]) != WHEEL_SHA:
+        raise SystemExit("Built wheel digest mismatch")
+    print("PREINSTALL_WHEEL_SHA256", WHEEL_SHA, flush=True)
+    run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--no-deps", built[0], env=env)
     run(python, "-m", "pip", "check", env=env)
     run(output / "env/bin/specify", "version", env=env)
     run(output / "env/bin/specify", "init", output / "fixture", "--integration", "none", env=env)
