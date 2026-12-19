@@ -202,6 +202,41 @@ for(const v of fixture.vectors){
  const approved=step(submitted,'approve','fixture-reviewer',{evidence:'synthetic independent review'});
  assert.equal(step(approved,'close','fixture-reviewer',{evidence:'synthetic closure'}).packet.status,'complete');
  assert.equal(JSON.stringify(record),recordBefore);
+ // Close traceability gaps using the same independent reference.
+ const other=mkdtempSync(join(tmpdir(),'speckit-relocated-'));
+ try{
+ execFileSync('git',['clone','--no-local','--',root,join(other,'clone')],{env,stdio:'ignore'});
+ assert.deepEqual(buildManifest({...options,root:join(other,'clone')}),actual);
+ }finally{rmSync(other,{recursive:true,force:true});}
+ for(const role of ['plan','spec','tasks']){
+ const path=join(dir,role+'.md');
+ for(const bytes of [fixture.files[role]+'\n',fixture.files[role].replaceAll('\n','\r\n')]){
+ writeFileSync(path,bytes);const changedOptions=commit();
+ assert.notEqual(buildManifest(changedOptions).sha256,actual.sha256);
+ assert.throws(()=>verifyManifest(v.canonical,changedOptions),/Manifest mismatch/);
+ assert.throws(()=>buildManifest(options),/Source identity mismatch/);
+ restore();
+ }}
+ const parsed=JSON.parse(v.canonical);
+ const reordered=JSON.stringify({feature_id:parsed.feature_id,...parsed});
+ for(const bad of [reordered,' '.repeat(65537),v.canonical+' '])assert.throws(()=>verifyManifest(bad,options));
+ for(const bad of ['t001','T01','T1234567890'])assert.throws(()=>buildManifest({...options,taskIds:[bad]}));
+ for(const bad of ['# Tasks\n* [ ] T001 Unsupported syntax\n','- [ ] T001 First\n- [ ] T001 Duplicate\n']){
+ writeFileSync(join(dir,'tasks.md'),bad);assert.throws(()=>buildManifest({...commit(),taskIds:['T001']}),/Missing or ambiguous task/);restore();
+ }
+ for(const refs of [[],['speckit-manifest:v1:sha256:bad'],['speckit-manifest:v1:sha256:'+v.sha256,'speckit-manifest:v1:sha256:'+v.sha256]]){
+ const bad=structuredClone(projection.intake);bad.resources.dependencies=refs;
+ const badRecord=offer(bad);
+ assert.throws(()=>inspectBinding({...bindingOptions,record:badRecord,assignmentDigest:inspectCoordination(badRecord).assignmentDigest}),/Manifest dependency mismatch/);
+ }
+ assert.deepEqual(buildManifest(options),actual);
+ const sourceAfter=git('rev-parse','HEAD').toString().trim();
+ assert.equal(sourceAfter,git_revision);
+ assert.equal(JSON.stringify(record),recordBefore);
+ for(const id of ['C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16']){
+ if((id==='C01'&&v.git_object_format!=='sha1')||(id==='C02'&&v.git_object_format!=='sha256'))continue;
+ console.log(JSON.stringify({case:id,format:v.git_object_format,fixture_revision:git_revision,adapter_revision:process.env.GITHUB_SHA??'local-unpinned',expected:'assertions pass',actual:'pass',source_before:git_revision,source_after:sourceAfter,contract_before:hash(recordBefore),contract_after:hash(JSON.stringify(record)),scope:id==='C06'?'static revision mismatch; concurrent mutation unqualified':id==='C16'?'offline non-authorization only':id==='C15'?'ordinary UWH regression separate':'synthetic fixture'}));
+ }
  console.log('Clarification transfer and reviewer controls PASS',v.git_object_format);
  console.log('Lifecycle revision controls PASS',v.git_object_format);
  console.log('Contract binding controls PASS',v.git_object_format);
