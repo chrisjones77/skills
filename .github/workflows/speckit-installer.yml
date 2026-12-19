@@ -52,3 +52,15 @@ jobs:
           grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
       - name: Qualify network-isolated ordinary-user replay
         run: bash speckit-installer/network-replay.sh "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/network-replay"
+      - name: Qualify independent installer package
+        run: |
+          set -eu
+          /usr/bin/python3 speckit-installer/package.py > "$RUNNER_TEMP/package.json"
+          digest="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$RUNNER_TEMP/package.json")"
+          echo "INSTALLER_PACKAGE_SHA256 $digest"
+          /usr/bin/python3 speckit-installer/package.py --expected "$digest" --materialize "$RUNNER_TEMP/installer-package"
+          /usr/bin/python3 "$RUNNER_TEMP/installer-package/package.py" --expected "$digest"
+          node unified-work-harness/package.mjs inventory > "$RUNNER_TEMP/uwh.json"
+          node speckit-4h/package.mjs > "$RUNNER_TEMP/adapter.json"
+          /usr/bin/python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["sourceSha256"]=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25";assert json.load(open(sys.argv[2]))["sha256"]=="f87268ce2fe400262e4c749d881b98c462efa075f08e3d1557303d9bddbaefe9";print("ACCEPTED_PACKAGE_IDENTITIES_PASS")' "$RUNNER_TEMP/uwh.json" "$RUNNER_TEMP/adapter.json"
+          bash "$RUNNER_TEMP/installer-package/network-replay.sh" "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/package-replay"
