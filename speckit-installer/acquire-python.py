@@ -23,9 +23,13 @@ def extract(path, destination):
 def extract_verified(path, destination):
     destination.mkdir()
     with tarfile.open(path, "r:gz") as archive:
-        members = archive.getmembers()
-        if len(members) > 100000 or sum(m.size for m in members) > 2_000_000_000:
-            raise ValueError("Archive exceeds extraction limits")
+        members = []
+        total = 0
+        for member in archive:
+            total += member.size
+            if len(members) >= 100000 or total > 2_000_000_000 or member.size < 0:
+                raise ValueError("Archive exceeds extraction limits")
+            members.append(member)
         names = set()
         for member in members:
             name = pathlib.PurePosixPath(member.name)
