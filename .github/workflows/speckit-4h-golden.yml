@@ -14,5 +14,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Replay golden fixtures
         run: node speckit-4h/fixtures/replay.mjs
+
+      - name: Qualify isolated package
+        run: node speckit-4h/package-test.mjs
