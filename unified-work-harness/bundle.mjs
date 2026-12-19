@@ -361,7 +361,7 @@ function validateClarifications(packet, priorWorkspaces) {
   for (const c of packet.clarifications) {
     if (!exact(c, ['id', 'worker', 'assigner', 'human', 'question', 'base_revision', 'opened_at', 'status', 'responses', 'assessments', ...(c.context !== undefined ? ['context'] : []), ...(c.work_id !== undefined ? ['work_id','assignment_digest'] : []), ...(c.routes !== undefined ? ['routes'] : [])]) ||
         !id(c.id) || seen.has(c.id) || ![c.worker, c.assigner, c.human].every(value => text(value, 128)) ||
-        !text(c.question) || !/^[a-f0-9]{40}$/.test(c.base_revision) || !time(c.opened_at) || !STATES.includes(c.status) ||
+        !text(c.question) || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(c.base_revision) || !time(c.opened_at) || !STATES.includes(c.status) ||
         !Array.isArray(c.responses) || !Array.isArray(c.assessments) || c.responses.length > 100 || c.assessments.length > 100) throw new Error('Invalid clarification record.');
     seen.add(c.id);
     if (c.context !== undefined && (!exact(c.context,['task_id','objective','authorization']) || c.context.task_id !== packet.task_id || (!packet.work_contract && JSON.stringify(c.context) !== JSON.stringify({task_id:packet.task_id,objective:packet.objective,authorization:packet.authorization})))) throw new Error('Clarification context changed outside a revision.');
@@ -738,7 +738,7 @@ export function buildDraftBinding(inputs) {
     if (!same(intake.authority.allowed, ["execute-read-only"]) || !same(intake.authority.prohibited, ["write-source", "external-network"])) throw new Error();
     if (a.outcome !== intake.outcome || !same(a.exclusions, intake.exclusions) || a.assignee.accountable_human !== intake.accountableHuman || a.supervision.decision_owner !== intake.accountableHuman || a.acceptance.reviewer !== intake.acceptance.reviewer || a.data.classification !== intake.dataClass) throw new Error();
     if (a.supervision.available_effort_minutes !== intake.resources.effortMinutes || a.supervision.target_date !== (intake.resources.deadline === "none" ? null : intake.resources.deadline) || !same(a.supervision.dependencies, intake.resources.dependencies) || a.supervision.may_pause !== intake.escalation.mayPause || a.escalation.contact !== intake.escalation.contact || !same(a.escalation.stop_conditions, intake.escalation.stopConditions)) throw new Error();
-    if (Object.keys(workspace).sort().join() !== "identity,revision,root,status_digest" || typeof workspace.root !== "string" || !path.isAbsolute(workspace.root) || typeof workspace.identity !== "string" || !workspace.identity.startsWith(`${workspace.root}#`) || workspace.identity.length <= workspace.root.length + 1 || !/^[a-f0-9]{40}$/.test(workspace.revision) || workspace.status_digest !== sha256("") || a.resources.base_ref !== workspace.revision) throw new Error();
+    if (Object.keys(workspace).sort().join() !== "identity,revision,root,status_digest" || typeof workspace.root !== "string" || !path.isAbsolute(workspace.root) || typeof workspace.identity !== "string" || !workspace.identity.startsWith(`${workspace.root}#`) || workspace.identity.length <= workspace.root.length + 1 || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(workspace.revision) || workspace.status_digest !== sha256("") || a.resources.base_ref !== workspace.revision) throw new Error();
     const body = {
       schema_version: "unified-harness.draft-binding.v1",
       encoding: "compact-json-stringify-utf8-v1",
@@ -1752,8 +1752,15 @@ export function assertSafeGitSource(root, checkEntry) {
   const options={cwd:root,env:contractGitEnvironment(),timeout:5000,maxBuffer:8388608,
     encoding:"utf8",stdio:["ignore","pipe","pipe"]};
   const keys=execFileSync("git",["config","--no-includes","--null","--name-only","--list"],options).split("\0").filter(Boolean);
-  const allowed=/^(?:core\.(?:repositoryformatversion|filemode|bare|logallrefupdates|ignorecase|precomposeunicode)|user\.(?:name|email)|remote\.[^\n]+\.(?:url|fetch|pushurl)|branch\.[^\n]+\.(?:remote|merge|pushremote))$/;
+  const allowed=/^(?:core\.(?:repositoryformatversion|filemode|bare|logallrefupdates|ignorecase|precomposeunicode)|extensions\.objectformat|user\.(?:name|email)|remote\.[^\n]+\.(?:url|fetch|pushurl)|branch\.[^\n]+\.(?:remote|merge|pushremote))$/;
   if (!keys.every(key=>allowed.test(key))) throw new Error("Unsupported source Git configuration; use a clean local clone.");
+  // Permit only the native object-format extension, not arbitrary Git extensions.
+  const formatKeys = keys.filter(key => key === "extensions.objectformat");
+  if (formatKeys.length) {
+    const value = execFileSync("git", ["config","--no-includes","--get-all","extensions.objectformat"], options).trim();
+    const format = execFileSync("git", ["rev-parse","--show-object-format"], options).trim();
+    if (formatKeys.length !== 1 || !["sha1","sha256"].includes(value) || value !== format) throw new Error("Unsupported source Git object format");
+  }
   // -v lowercases the tag for assume-unchanged. S (including lowercase s)
   // marks skip-worktree. Split on NUL so a tracked filename cannot forge tags.
   const index = execFileSync("git", [...contractGitArgs, "ls-files", "-v", "--stage", "-z"], options);
@@ -2292,7 +2299,11 @@ async function prepareReadOnlyCheckout(projectRoot, worktree, baseRef) {
 
   const revision = await git(projectRoot, ["rev-parse", "--verify", "--end-of-options", baseRef + "^{commit}"]);
   mkdirSync(worktree, {mode: 0o700});
-  await git(worktree, ["init", "--quiet"]);
+  const format = await git(projectRoot, ["rev-parse", "--show-object-format"]);
+  const oidPattern = format === "sha1" ? /^[a-f0-9]{40}$/ : format === "sha256" ? /^[a-f0-9]{64}$/ : null;
+  if (!oidPattern || !oidPattern.test(revision)) throw new Error("Source Git object format mismatch");
+  await git(worktree, ["init", "--quiet", "--object-format=" + format]);
+  if (await git(worktree, ["rev-parse", "--show-object-format"]) !== format) throw new Error("Checkout Git object format mismatch");
   await git(worktree, ["fetch", "--depth=1", "--no-tags", "--no-recurse-submodules",
     "--no-write-fetch-head", "--", projectRoot, revision]);
   await git(worktree, ["checkout", "--quiet", "--detach", revision]);
