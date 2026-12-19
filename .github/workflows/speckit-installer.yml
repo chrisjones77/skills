@@ -64,3 +64,29 @@ jobs:
           node speckit-4h/package.mjs > "$RUNNER_TEMP/adapter.json"
           /usr/bin/python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["sourceSha256"]=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25";assert json.load(open(sys.argv[2]))["sha256"]=="f87268ce2fe400262e4c749d881b98c462efa075f08e3d1557303d9bddbaefe9";print("ACCEPTED_PACKAGE_IDENTITIES_PASS")' "$RUNNER_TEMP/uwh.json" "$RUNNER_TEMP/adapter.json"
           bash "$RUNNER_TEMP/installer-package/network-replay.sh" "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/package-replay"
+      - name: Package integrity negative controls and standalone acquisition
+        run: |
+          set -eu
+          pkg="$RUNNER_TEMP/installer-package"
+          digest="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$RUNNER_TEMP/package.json")"
+          cmp LICENSE "$pkg/LICENSE"
+          for kind in changed missing linked membership; do
+            bad="$RUNNER_TEMP/package-$kind"
+            cp -a "$pkg" "$bad"
+            case "$kind" in
+              changed) printf tamper >> "$bad/README.md";;
+              missing) rm "$bad/README.md";;
+              linked) rm "$bad/README.md"; ln -s "$pkg/README.md" "$bad/README.md";;
+              membership) printf '[]' > "$bad/package-files.json";;
+            esac
+            if /usr/bin/python3 "$bad/package.py" --expected "$digest"; then echo "Unexpected $kind success"; exit 1; fi
+            echo "PACKAGE_NEGATIVE_REJECTED $kind"
+          done
+          /usr/bin/python3 "$pkg/acquire-python.py" "$RUNNER_TEMP/standalone-python"
+          root="$RUNNER_TEMP/standalone-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          "$root/bin/python3.12" -I "$pkg/installer.py" retrieve "$RUNNER_TEMP/standalone-input"
+          bash "$pkg/network-replay.sh" "$root" "$RUNNER_TEMP/standalone-input" "$RUNNER_TEMP/standalone-replay"
+          echo STANDALONE_ACQUISITION_REPLAY_PASS
