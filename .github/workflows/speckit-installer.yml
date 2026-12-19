@@ -50,3 +50,5 @@ jobs:
             echo 'Tampered wheel accepted'; exit 1
           fi
           grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
+      - name: Qualify network-isolated ordinary-user replay
+        run: bash speckit-installer/network-replay.sh "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/network-replay"
