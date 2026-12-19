@@ -9,7 +9,7 @@ Obtain the accepted candidate revision and package SHA-256 from an independently
 On the qualified Linux host, with system Python supporting tarfile data filtering, Git, sudo, unshare, setpriv and iproute2:
 
 ```sh
-/usr/bin/python3 /trusted/speckit-installer/package.py --expected "$ACCEPTED_DIGEST" --materialize "$DEST"
+/usr/bin/python3 /trusted/speckit-installer/package.py --root "$CANDIDATE_ROOT" --expected "$ACCEPTED_DIGEST" --materialize "$DEST"
 # Run the following from the verified materialized package directory.
 /usr/bin/python3 acquire-python.py "$PYROOT"
 export LD_LIBRARY_PATH="$PYROOT/extracted/lib"
@@ -18,7 +18,7 @@ export PATH="$PYROOT/extracted/bin:/usr/bin:/bin"
 bash network-replay.sh "$PYROOT/extracted" "$INPUT" "$OUTPUT"
 ```
 
-Use fresh absolute paths. The trusted verifier must itself be obtained from the accepted revision; its default inventory root is its own directory. To verify a separate candidate, use the trusted inventory function with that explicit root. Retrieval is network-enabled. The qualification launcher fails closed on namespace setup or probe failure and drops privileges before replay. Direct installer.py replay alone does not establish OS isolation.
+Use fresh absolute paths. The trusted verifier must itself be obtained from the accepted revision; its default inventory root is its own directory. Use --root to select the untrusted candidate directory without executing its code. Retrieval is network-enabled. The qualification launcher fails closed on namespace setup or probe failure and drops privileges before replay. Direct installer.py replay alone does not establish OS isolation.
 
 ## Integrity and limitations
 
