@@ -1,0 +1,18 @@
+name: Spec Kit 4H golden replay
+on:
+  pull_request:
+    paths:
+      - 'speckit-4h/**'
+      - '.github/workflows/speckit-4h-golden.yml'
+permissions:
+  contents: read
+jobs:
+  golden:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Replay golden fixtures
+        run: node speckit-4h/fixtures/replay.mjs
