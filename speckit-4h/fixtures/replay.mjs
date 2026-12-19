@@ -1,3 +1,4 @@
+import {buildManifest,verifyManifest} from '../manifest.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -25,6 +26,24 @@ for(const v of fixture.vectors){
  const canonical=JSON.stringify({schema_version:'speckit-artifact-manifest.v1',feature_id:'001-example',git_object_format:v.git_object_format,git_revision,artifacts,selected_task_ids:['T001','T002']});
  assert.equal(canonical,v.canonical);
  assert.equal(hash(canonical),v.sha256);
+ const options={root,featureId:'001-example',revision:git_revision,objectFormat:v.git_object_format,taskIds:['T002','T001']};
+ const actual=buildManifest(options);
+ assert.equal(actual.canonical,v.canonical);assert.equal(actual.sha256,v.sha256);assert.equal(actual.execution_authorized,false);
+ assert.deepEqual(verifyManifest(v.canonical,options),actual);
+ for(const bad of [v.canonical+'\n',v.canonical.replace('"feature_id"','"unknown"'),v.canonical.replace('"feature_id":','"feature_id":"duplicate","feature_id":')])assert.throws(()=>verifyManifest(bad,options));
+ assert.throws(()=>buildManifest({...options,revision:'0'.repeat(git_revision.length)}));
+ assert.throws(()=>buildManifest({...options,taskIds:['T999']}));
+ assert.throws(()=>buildManifest({...options,taskIds:['T001','T001']}));
+ writeFileSync(join(dir,'spec.md'),'changed');
+ assert.throws(()=>buildManifest(options));
+ writeFileSync(join(dir,'spec.md'),fixture.files.spec);
+ writeFileSync(join(root,'untracked'),'fixture');
+ assert.throws(()=>buildManifest(options));rmSync(join(root,'untracked'));
+ git('update-index','--assume-unchanged','specs/001-example/spec.md');
+ assert.throws(()=>buildManifest(options));git('update-index','--no-assume-unchanged','specs/001-example/spec.md');
+ assert.deepEqual(buildManifest(options),actual);
+ assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ console.log('Adapter integrity controls PASS',v.git_object_format);
  console.log(v.git_object_format,git_revision,v.sha256,'PASS');
  }finally{rmSync(root,{recursive:true,force:true});}
 }
