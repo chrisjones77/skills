@@ -18,6 +18,7 @@ export function buildManifest({root,featureId,revision,objectFormat,taskIds}){
  need(config.every(k=>['core.repositoryformatversion','core.filemode','core.bare','core.logallrefupdates','core.ignorecase','core.precomposeunicode','extensions.objectformat','remote.origin.url','remote.origin.fetch','branch.main.remote','branch.main.merge'].includes(k)),'Unsupported local configuration');
  function snapshot(){
  need(git('rev-parse','--show-object-format').toString().trim()===objectFormat&&git('rev-parse','HEAD').toString().trim()===revision&&git('cat-file','-t',revision).toString().trim()==='commit','Source identity mismatch');
+ need(git('ls-files','--stage','-z').toString().split('\0').filter(Boolean).every(x=>/^100(644|755) |^120000 /.test(x)),'Unsupported index entry');
  need(git('status','--porcelain=v1','--untracked-files=all','--ignore-submodules=none').length===0,'Dirty source');
  need(git('ls-files','-v','-z').toString().split('\0').filter(Boolean).every(x=>x.startsWith('H ')),'Unsupported index flags');
  }
