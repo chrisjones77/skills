@@ -25,7 +25,7 @@ parent="$(readlink /proc/self/ns/net)"
 isolated() {
  sudo -n unshare --net -- setpriv --reuid "$uid" --regid "$gid" --clear-groups --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "PATH=$PATH" "$@"
 }
-isolated "$python" -I -c 'import os,socket,sys,json
+isolated "$python" -I -c 'import os,socket,sys,json,subprocess
 status=dict(line.split(":",1) for line in open("/proc/self/status") if ":" in line)
 interfaces=[name for _,name in socket.if_nameindex()]
 observed=dict(uid=os.getuid(),gid=os.getgid(),namespace=os.readlink("/proc/self/ns/net"),interfaces=interfaces,cap_eff=status["CapEff"].strip(),cap_bnd=status["CapBnd"].strip(),no_new_privs=status["NoNewPrivs"].strip())
@@ -36,7 +36,10 @@ assert observed["namespace"]!=sys.argv[2],"namespace unchanged"
 assert set(interfaces)=={"lo"},"unexpected interfaces"
 assert int(observed["cap_eff"],16)==0 and int(observed["cap_bnd"],16)==0,"capabilities retained"
 assert observed["no_new_privs"]=="1","privilege escalation enabled"
-assert len(open("/proc/net/route").read().splitlines())==1,"unexpected IPv4 routes"
+routes4=json.loads(subprocess.check_output(["/usr/sbin/ip","-j","-4","route","show","table","all"],text=True))
+routes6=json.loads(subprocess.check_output(["/usr/sbin/ip","-j","-6","route","show","table","all"],text=True))
+print(json.dumps(dict(ipv4_routes=routes4,ipv6_routes=routes6,proc_ipv4=open("/proc/net/route").read())),flush=True)
+assert not routes4 and not routes6,"unexpected namespace routes"
 try: socket.create_connection(("127.0.0.1",int(sys.argv[3])),2)
 except OSError: print("NETWORK_ISOLATION_PASS")
 else: raise SystemExit("Unexpected connectivity")' "$uid" "$parent" "$port" "$gid"
