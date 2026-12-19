@@ -79,7 +79,14 @@ jobs:
               linked) rm "$bad/README.md"; ln -s "$pkg/README.md" "$bad/README.md";;
               membership) printf '[]' > "$bad/package-files.json";;
             esac
-            if /usr/bin/python3 "$bad/package.py" --expected "$digest"; then echo "Unexpected $kind success"; exit 1; fi
+            if /usr/bin/python3 "$bad/package.py" --expected "$digest" > "$bad.log" 2>&1; then echo "Unexpected $kind success"; exit 1; fi
+            case "$kind" in
+              changed) expected="Package digest mismatch";;
+              missing) expected="FileNotFoundError";;
+              linked) expected="Linked package path";;
+              membership) expected="Unexpected package membership";;
+            esac
+            grep -F "$expected" "$bad.log"
             echo "PACKAGE_NEGATIVE_REJECTED $kind"
           done
           /usr/bin/python3 "$pkg/acquire-python.py" "$RUNNER_TEMP/standalone-python"
