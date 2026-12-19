@@ -18,21 +18,31 @@ def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
+def clean_env():
+    env={k:v for k,v in os.environ.items() if not k.startswith(("PIP_","PYTHON","GIT_"))}
+    env.update(PIP_CONFIG_FILE=os.devnull,PIP_DISABLE_PIP_VERSION_CHECK="1",GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,GIT_NO_REPLACE_OBJECTS="1")
+    return env
+
+def verify_wheel(path):
+    if digest(path)!=WHEEL_SHA:
+        raise SystemExit("Built wheel digest mismatch")
+    print("PREINSTALL_WHEEL_SHA256",WHEEL_SHA,flush=True)
+
 def run(*args, env=None):
-    subprocess.run([str(a) for a in args], check=True, env=env)
+    subprocess.run([str(a) for a in args], check=True, env=env if env is not None else clean_env())
 
 def git(source, *args):
-    return subprocess.check_output(["git", "-C", str(source), *args], text=True).strip()
+    return subprocess.check_output(["git", "-C", str(source), *args], text=True,env=clean_env()).strip()
 
 def verify_source(source):
     if source.resolve()!=source or not (source/".git").is_dir() or (source/".git").is_symlink():
         raise SystemExit("Invalid source root")
     if git(source,"rev-parse","HEAD")!=SOURCE or git(source,"rev-parse","--show-object-format")!="sha1":
         raise SystemExit("Source revision mismatch")
-    flags=subprocess.check_output(["git","-C",str(source),"ls-files","-v","-z"]).split(b"\x00")
+    flags=subprocess.check_output(["git","-C",str(source),"ls-files","-v","-z"],env=clean_env()).split(b"\x00")
     if any(row and not row.startswith(b"H ") for row in flags):
         raise SystemExit("Unsupported index flags")
-    tree=subprocess.check_output(["git","-C",str(source),"ls-tree","-r","-z",SOURCE])
+    tree=subprocess.check_output(["git","-C",str(source),"ls-tree","-r","-z",SOURCE],env=clean_env())
     expected=set()
     for row in tree.split(b"\x00"):
         if not row: continue
@@ -79,7 +89,7 @@ def bootstrap(output):
     # Do not use the host pip or permit a network upgrade in this environment.
     run(sys.executable, "-m", "venv", "--without-pip", output)
     python = output / "bin/python"
-    env = dict(os.environ, PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
+    env = dict(clean_env(), PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
     run(python, "-I", "-m", "ensurepip", "--default-pip", env=env)
     actual = subprocess.check_output([str(python), "-I", "-m", "pip", "--version"], text=True).split()[1]
     if actual != BOOTSTRAP_VERSION:
@@ -102,16 +112,14 @@ def replay(root, output):
     source, wheels = root / "source", root / "wheelhouse"
     verify_source(source)
     output.mkdir()
-    env = dict(os.environ, SOURCE_DATE_EPOCH=git(source, "show", "-s", "--format=%ct", "HEAD"), PIP_NO_INDEX="1")
+    env = dict(clean_env(), SOURCE_DATE_EPOCH=git(source, "show", "-s", "--format=%ct", "HEAD"), PIP_NO_INDEX="1")
     python = bootstrap(output / "env")
     run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--find-links", wheels, "--require-hashes", "-r", LOCK, env=env)
     run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "wheel", "--no-index", "--no-deps", "--no-build-isolation", "--wheel-dir", output / "built", source, env=env)
     built = list((output / "built").glob("*.whl"))
     if len(built) != 1:
         raise SystemExit("Expected one built wheel")
-    if digest(built[0]) != WHEEL_SHA:
-        raise SystemExit("Built wheel digest mismatch")
-    print("PREINSTALL_WHEEL_SHA256", WHEEL_SHA, flush=True)
+    verify_wheel(built[0])
     run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--no-deps", built[0], env=env)
     run(python, "-m", "pip", "check", env=env)
     run(output / "env/bin/specify", "version", env=env)
