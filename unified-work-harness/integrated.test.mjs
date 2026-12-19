@@ -238,6 +238,13 @@ for (const beforeRead of [false,true]) for (const scenario of (beforeRead ? redi
     }
     const packet = accept(inputs.packagePolicy ? buildPackageScope(inputs) :
       buildBoundScope(inputs.bindingInputs,inputs.endpoint,inputs.resultPolicy,inputs.invocationPolicy,inputs.executionWindow));
+    // Optional differential lane: change the ambient default only after the source fixture exists.
+    if (process.env.UWH_TEST_OPPOSITE_GIT_DEFAULT === '1') {
+      const original = process.env.GIT_DEFAULT_HASH;
+      const revision = JSON.parse(inputs.bindingInputs.workspaceJson).revision;
+      process.env.GIT_DEFAULT_HASH = revision.length === 64 ? 'sha1' : 'sha256';
+      t.after(()=>{ if(original === undefined) delete process.env.GIT_DEFAULT_HASH; else process.env.GIT_DEFAULT_HASH=original; });
+    }
     const run = contractRoundtrip({...inputs,packet});
     const success = status === 200 && (!windowCase || scenario === 'v5 expires after launch');
     if (success) assert.equal((await run).review_status,'pending');
