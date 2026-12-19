@@ -18,7 +18,7 @@ export function buildManifest({root,featureId,revision,objectFormat,taskIds}){
  const env={PATH:process.env.PATH,HOME:root,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_OPTIONAL_LOCKS:'0',GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1',LC_ALL:'C'};
  const git=(...args)=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.hooksPath=/dev/null',...args],{cwd:root,env,maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe']});
  need(git('rev-parse','--show-toplevel').toString().trim()===root,'Wrong root');
- const config=git('config','--no-includes','--null','--list').toString().split('\0').filter(Boolean);
+ const config=execFileSync('git',['config','--no-includes','--null','--list'],{cwd:root,env,stdio:['ignore','pipe','pipe']}).toString().split('\0').filter(Boolean);
  const seen=new Set();
  for(const item of config){
  const i=item.indexOf('\n'),k=item.slice(0,i),v=item.slice(i+1);
