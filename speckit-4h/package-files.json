@@ -1,0 +1,14 @@
+[
+  "speckit-4h/README.md",
+  "speckit-4h/binding.mjs",
+  "speckit-4h/fixtures/golden-v1.json",
+  "speckit-4h/fixtures/replay.mjs",
+  "speckit-4h/intake.mjs",
+  "speckit-4h/manifest.mjs",
+  "speckit-4h/package-files.json",
+  "speckit-4h/package.mjs",
+  "unified-work-harness/LICENSE",
+  "unified-work-harness/bundle.mjs",
+  "unified-work-harness/coordination.mjs",
+  "unified-work-harness/intake.mjs"
+]

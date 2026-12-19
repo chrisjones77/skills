@@ -1,0 +1,27 @@
+{
+  "provenance": "Independent Python hashlib/json and real temporary Git repositories; no adapter code used.",
+  "git": {
+    "name": "Fixture",
+    "email": "fixture@example.invalid",
+    "date": "2020-01-01T00:00:00Z",
+    "message": "Synthetic fixture",
+    "branch": "main"
+  },
+  "files": {
+    "plan": "# Plan\nVerify synthetic fixture.\n",
+    "spec": "# Specification\nFR-001: Preserve source.\n",
+    "tasks": "# Tasks\n- [ ] T001 Verify source.\n- [x] T002 Record evidence.\n"
+  },
+  "vectors": [
+    {
+      "git_object_format": "sha1",
+      "sha256": "f1bf2487df497add7df06a7bb8f5105fae071637749ac30623fb8ff0ba81bda1",
+      "canonical": "{\"schema_version\":\"speckit-artifact-manifest.v1\",\"feature_id\":\"001-example\",\"git_object_format\":\"sha1\",\"git_revision\":\"34d611ec0b9e870cadaa891eb942b21a87e41fa1\",\"artifacts\":[{\"role\":\"plan\",\"path\":\"specs/001-example/plan.md\",\"size_bytes\":33,\"sha256\":\"a9713b92accfd95b7dfbbe814fe21369f93eab33f572f13065c0d29ed4993e31\"},{\"role\":\"spec\",\"path\":\"specs/001-example/spec.md\",\"size_bytes\":41,\"sha256\":\"92756aa43e628c1100da0198cf8aef40ecca40fa4583fc51226af745998b0b24\"},{\"role\":\"tasks\",\"path\":\"specs/001-example/tasks.md\",\"size_bytes\":62,\"sha256\":\"8312cd739e6571e92122b63951581019b9813743a0ca9620fd8a12dbe41ec914\"}],\"selected_task_ids\":[\"T001\",\"T002\"]}"
+    },
+    {
+      "git_object_format": "sha256",
+      "sha256": "231f5b996608e7677367e5a3ce45d0dee81a042c2caca6f053bc169a7f92a094",
+      "canonical": "{\"schema_version\":\"speckit-artifact-manifest.v1\",\"feature_id\":\"001-example\",\"git_object_format\":\"sha256\",\"git_revision\":\"892b833e703bea4fc1a8926c3180a592186350860dd816a5653ffab69a13a3dd\",\"artifacts\":[{\"role\":\"plan\",\"path\":\"specs/001-example/plan.md\",\"size_bytes\":33,\"sha256\":\"a9713b92accfd95b7dfbbe814fe21369f93eab33f572f13065c0d29ed4993e31\"},{\"role\":\"spec\",\"path\":\"specs/001-example/spec.md\",\"size_bytes\":41,\"sha256\":\"92756aa43e628c1100da0198cf8aef40ecca40fa4583fc51226af745998b0b24\"},{\"role\":\"tasks\",\"path\":\"specs/001-example/tasks.md\",\"size_bytes\":62,\"sha256\":\"8312cd739e6571e92122b63951581019b9813743a0ca9620fd8a12dbe41ec914\"}],\"selected_task_ids\":[\"T001\",\"T002\"]}"
+    }
+  ]
+}
