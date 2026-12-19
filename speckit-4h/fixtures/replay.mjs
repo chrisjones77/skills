@@ -1,4 +1,6 @@
 import {buildManifest,verifyManifest} from '../manifest.mjs';
+import {projectIntake} from '../intake.mjs';
+import {inspectWorkIntake} from '../../unified-work-harness/bundle.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -73,6 +75,36 @@ for(const v of fixture.vectors){
  assert.throws(()=>buildManifest({...options,objectFormat:v.git_object_format==='sha1'?'sha256':'sha1'}),/Invalid revision/);
  assert.throws(()=>buildManifest({...options,taskIds:['T001','T001']}));
  assert.deepEqual(buildManifest(options),actual);
+ const intake={outcome:'Verify synthetic source',exclusions:['No source writes'],assignee:{kind:'human',id:'fixture-worker'},accountableHuman:'fixture-owner',authority:{allowed:['read-source'],prohibited:['write-source','external-network']},dataClass:'public',resources:{effortMinutes:15,dependencies:['git'],reviewerAvailability:'available',deadline:'none'},acceptance:{checks:['Verify source bytes'],reviewer:'fixture-reviewer'},escalation:{stopConditions:['Mismatch'],contact:'fixture-owner',mayPause:true},concerns:[]};
+ const before=JSON.stringify(intake);
+ assert.equal(inspectWorkIntake(intake).intake_status,'complete_for_review');
+ const projection=projectIntake({canonical:v.canonical,options,intake});
+ assert.equal(JSON.stringify(intake),before);
+ assert.equal(projection.execution_authorized,false);
+ assert.equal(projection.inspection.intake_status,'complete_for_review');
+ assert.equal(projection.manifest_sha256,v.sha256);
+ assert.deepEqual(projection.intake.resources.dependencies,['git','speckit-manifest:v1:sha256:'+v.sha256]);
+ assert.equal(projection.intake.acceptance.checks.length,2);
+ const expected=structuredClone(intake);expected.resources.dependencies.push('speckit-manifest:v1:sha256:'+v.sha256);expected.acceptance.checks.push('Verify the bound Spec Kit manifest and demonstrate satisfaction of the selected requirements.');
+ assert.deepEqual(projection.intake,expected);
+ assert.throws(()=>projectIntake({canonical:v.canonical,options,intake:projection.intake}),/Existing manifest reference/);
+ for(const dep of ['SPECKIT-MANIFEST:invalid',' speckit-manifest:v1:sha256:bad']){
+ const bad=structuredClone(intake);bad.resources.dependencies.push(dep);
+ assert.throws(()=>projectIntake({canonical:v.canonical,options,intake:bad}),/Existing manifest reference/);
+ }
+ for(const bad of [{...intake,concerns:['Open concern']},{...intake,dataClass:'restricted'},{...intake,unknown:true},{...intake,resources:{...intake.resources,reviewerAvailability:'unknown'}}]){
+ const prior=JSON.stringify(bad);assert.throws(()=>projectIntake({canonical:v.canonical,options,intake:bad}));assert.equal(JSON.stringify(bad),prior);
+ }
+ for(const field of ['dependencies','checks']){
+ const bad=structuredClone(intake);
+ if(field==='dependencies')bad.resources.dependencies=Array.from({length:32},(_,i)=>'dep-'+i);
+ else bad.acceptance.checks=Array.from({length:32},(_,i)=>'check-'+i);
+ assert.throws(()=>projectIntake({canonical:v.canonical,options,intake:bad}),/Projected intake held/);
+ }
+ assert.throws(()=>projectIntake({canonical:v.canonical+'\n',options,intake}),/Manifest mismatch/);
+ assert.equal(JSON.stringify(intake),before);
+ assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ console.log('Intake projection controls PASS',v.git_object_format);
  console.log('Gitlink and format controls PASS',v.git_object_format);
  console.log('Filesystem negative controls PASS',v.git_object_format);
  console.log('Adapter integrity controls PASS',v.git_object_format);
