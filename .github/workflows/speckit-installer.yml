@@ -59,7 +59,9 @@ jobs:
           digest="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$RUNNER_TEMP/package.json")"
           echo "INSTALLER_PACKAGE_SHA256 $digest"
           /usr/bin/python3 speckit-installer/package.py --expected "$digest" --materialize "$RUNNER_TEMP/installer-package"
-          /usr/bin/python3 "$RUNNER_TEMP/installer-package/package.py" --expected "$digest"
+          cp speckit-installer/package.py "$RUNNER_TEMP/trusted-verifier.py"
+          /usr/bin/python3 "$RUNNER_TEMP/trusted-verifier.py" --root "$RUNNER_TEMP/installer-package" --expected "$digest"
+          echo EXPLICIT_ROOT_VERIFICATION_PASS
           node unified-work-harness/package.mjs inventory > "$RUNNER_TEMP/uwh.json"
           node speckit-4h/package.mjs > "$RUNNER_TEMP/adapter.json"
           /usr/bin/python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["sourceSha256"]=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25";assert json.load(open(sys.argv[2]))["sha256"]=="f87268ce2fe400262e4c749d881b98c462efa075f08e3d1557303d9bddbaefe9";print("ACCEPTED_PACKAGE_IDENTITIES_PASS")' "$RUNNER_TEMP/uwh.json" "$RUNNER_TEMP/adapter.json"
@@ -79,7 +81,7 @@ jobs:
               linked) rm "$bad/README.md"; ln -s "$pkg/README.md" "$bad/README.md";;
               membership) printf '[]' > "$bad/package-files.json";;
             esac
-            if /usr/bin/python3 "$bad/package.py" --expected "$digest" > "$bad.log" 2>&1; then echo "Unexpected $kind success"; exit 1; fi
+            if /usr/bin/python3 "$RUNNER_TEMP/trusted-verifier.py" --root "$bad" --expected "$digest" > "$bad.log" 2>&1; then echo "Unexpected $kind success"; exit 1; fi
             case "$kind" in
               changed) expected="Package digest mismatch";;
               missing) expected="FileNotFoundError";;
