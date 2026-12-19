@@ -23,9 +23,7 @@ parent="$(readlink /proc/self/ns/net)"
 # Privilege is used only to create the namespace; drop all capabilities and
 # return to the original uid/gid before executing any installer code.
 isolated() {
- sudo -n unshare --net -- setpriv --reuid "$uid" --regid "$gid" --clear-groups --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "PATH=$PATH" "$@"
-}
-isolated "$python" -I -c 'import os,socket,sys,json,subprocess
+ sudo -n unshare --net -- setpriv --reuid "$uid" --regid "$gid" --clear-groups --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "PATH=$PATH" bash -c 'exec "$@"' bash "$python" -I -c 'import os,socket,sys,json,subprocess
 status=dict(line.split(":",1) for line in open("/proc/self/status") if ":" in line)
 interfaces=[name for _,name in socket.if_nameindex()]
 observed=dict(uid=os.getuid(),gid=os.getgid(),namespace=os.readlink("/proc/self/ns/net"),interfaces=interfaces,cap_eff=status["CapEff"].strip(),cap_bnd=status["CapBnd"].strip(),no_new_privs=status["NoNewPrivs"].strip())
@@ -42,7 +40,10 @@ print(json.dumps(dict(ipv4_routes=routes4,ipv6_routes=routes6,proc_ipv4=open("/p
 assert not routes4 and not routes6,"unexpected namespace routes"
 try: socket.create_connection(("127.0.0.1",int(sys.argv[3])),2)
 except OSError: print("NETWORK_ISOLATION_PASS")
-else: raise SystemExit("Unexpected connectivity")' "$uid" "$parent" "$port" "$gid"
+else: raise SystemExit("Unexpected connectivity")
+print("ISOLATED_EXEC",sys.argv[5:],flush=True)
+os.execv(sys.argv[5],sys.argv[5:])' "$uid" "$parent" "$port" "$gid" "$@"
+}
 snapshot() {
  (cd "$input"; find source wheelhouse -type f -print0 | sort -z | xargs -0 sha256sum)
 }
