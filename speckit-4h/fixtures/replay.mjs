@@ -245,6 +245,25 @@ for(const v of fixture.vectors){
  assert.throws(()=>buildManifest({...commit(),taskIds:['T001']}),/Missing or ambiguous task/);restore();
  }
  assert.deepEqual(buildManifest(options),actual);
+ // TR-01a: reject unsupported physical repository layout before normal Git discovery.
+ const invalidRoot=mkdtempSync(join(tmpdir(),'speckit-invalid-root-'));
+ try{
+ writeFileSync(join(invalidRoot,'.git'),'gitdir: '+join(root,'.git')+'\n');
+ assert.throws(()=>buildManifest({...options,root:invalidRoot}),/Unsupported Git directory/);
+ rmSync(join(invalidRoot,'.git'));symlinkSync(join(root,'.git'),join(invalidRoot,'.git'));
+ assert.throws(()=>buildManifest({...options,root:invalidRoot}),/Unsupported Git directory/);
+ }finally{rmSync(invalidRoot,{recursive:true,force:true});}
+ // TR-02a: indented code is not a task; supported list indentation is 0–3 spaces.
+ for(const body of ['    - [ ] T001 Code example\n','\t- [ ] T001 Code example\n']){
+ writeFileSync(join(dir,'tasks.md'),body);
+ assert.throws(()=>buildManifest({...commit(),taskIds:['T001']}),/Missing or ambiguous task/);restore();
+ }
+ for(const indent of ['',' ','  ','   ']){
+ writeFileSync(join(dir,'tasks.md'),indent+'- [ ] T001 Real task\n');
+ assert.equal(buildManifest({...commit(),taskIds:['T001']}).execution_authorized,false);restore();
+ }
+ assert.deepEqual(buildManifest(options),actual);
+ console.log('TR-01a TR-02a targeted controls PASS',v.git_object_format);
  const caseChecks={
  C01:()=>assert.equal(buildManifest(options).sha256,v.sha256),
  C02:()=>assert.equal(buildManifest(options).canonical,v.canonical),
