@@ -18,6 +18,9 @@ def verify(path):
 
 def extract(path, destination):
     verify(path)
+    extract_verified(path, destination)
+
+def extract_verified(path, destination):
     destination.mkdir()
     with tarfile.open(path, "r:gz") as archive:
         members = archive.getmembers()
