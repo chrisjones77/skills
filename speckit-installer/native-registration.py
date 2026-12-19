@@ -24,12 +24,49 @@ def fixture(root, invalid=False):
     (root / "extension.yml").write_text(yaml.safe_dump(manifest))
     return manifest
 
+def validate_governance(manifest, root):
+    """Stricter local policy, not a claim about native CLI validation."""
+    assert set(manifest["hooks"]) == set(EVENTS), "Hook membership"
+    commands = manifest["provides"]["commands"]
+    names = [c["name"] for c in commands]
+    assert len(names) == len(set(names)) == len(EVENTS), "Command membership"
+    for event in EVENTS:
+        hook = manifest["hooks"][event]
+        assert hook["optional"] is False, "Mandatory hook"
+        assert hook["command"] == f"speckit.{ID}.{event.replace('_','-')}", "Binding identity"
+        assert hook["command"] in names, "Missing command"
+    for command in commands:
+        path = root / command["file"]
+        assert path.is_file() and path.resolve().is_relative_to(root.resolve()), "Missing or escaping command file"
+
+def policy_negatives(expected, root):
+    import copy
+    cases = {
+        "unknown-hook": lambda m: m["hooks"].update(unknown_event=m["hooks"][EVENTS[0]]),
+        "missing-hook": lambda m: m["hooks"].pop(EVENTS[0]),
+        "optional-hook": lambda m: m["hooks"][EVENTS[0]].update(optional=True),
+        "duplicate-command": lambda m: m["provides"]["commands"].append(m["provides"]["commands"][0]),
+        "missing-command-file": lambda m: m["provides"]["commands"][0].update(file="commands/absent.md"),
+        "wrong-binding": lambda m: m["hooks"][EVENTS[0]].update(command=m["hooks"][EVENTS[1]]["command"]),
+    }
+    for name, mutate in cases.items():
+        candidate = copy.deepcopy(expected)
+        mutate(candidate)
+        try:
+            validate_governance(candidate, root)
+        except AssertionError as exc:
+            print("GOVERNANCE_NEGATIVE_REJECTED", name, str(exc), flush=True)
+        else:
+            raise AssertionError("Policy accepted " + name)
+
 def main():
     output = pathlib.Path(sys.argv[1]).resolve()
     cli = output / "env/bin/specify"
     project = output / "fixture"
     ext = output / "synthetic-extension"
     expected = fixture(ext)
+    validate_governance(expected, ext)
+    policy_negatives(expected, ext)
     subprocess.run([cli,"extension","add","--dev",ext],cwd=project,check=True)
     config = yaml.safe_load((project / ".specify/extensions.yml").read_text())
     assert ID in config["installed"]
