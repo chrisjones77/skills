@@ -479,3 +479,20 @@ for (const [label,change,error] of [
     assert.throws(()=>hypervisor.validatePacket(packet),error);
   });
 }
+
+for (const length of [40,64]) test('native Git clarification revision '+length,()=>{
+  const revision='a'.repeat(length);
+  let r=offerCoordination({...reviewed(intake),workspace:{...workspace,revision},id:'native-clarification',purpose:'0xB'});
+  r=step(r,'accept','worker');
+  r=step(r,'clarify','worker',{concernId:'units',question:'Which units?',human:'lead'});
+  assert.equal(r.packet.clarifications[0].base_revision,revision);
+  assert.throws(()=>step(r,'resume','worker'));
+  for(const invalid of ['b'.repeat(length),'a'.repeat(length-1),'a'.repeat(length===40?64:40)]){
+    const changed=structuredClone(r); changed.packet.clarifications[0].base_revision=invalid;
+    assert.throws(()=>inspectCoordination(changed));
+  }
+  r=step(r,'answer','owner',{concernId:'units',answer:'Use kPa'});
+  r=step(r,'reassess','worker',{concernId:'units',decision:'clear',responseDigest:r.packet.clarifications[0].responses.at(-1).digest});
+  r=step(r,'resume','worker');
+  assert.equal(r.packet.status,'active');
+});
