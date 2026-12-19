@@ -1752,8 +1752,15 @@ export function assertSafeGitSource(root, checkEntry) {
   const options={cwd:root,env:contractGitEnvironment(),timeout:5000,maxBuffer:8388608,
     encoding:"utf8",stdio:["ignore","pipe","pipe"]};
   const keys=execFileSync("git",["config","--no-includes","--null","--name-only","--list"],options).split("\0").filter(Boolean);
-  const allowed=/^(?:core\.(?:repositoryformatversion|filemode|bare|logallrefupdates|ignorecase|precomposeunicode)|user\.(?:name|email)|remote\.[^\n]+\.(?:url|fetch|pushurl)|branch\.[^\n]+\.(?:remote|merge|pushremote))$/;
+  const allowed=/^(?:core\.(?:repositoryformatversion|filemode|bare|logallrefupdates|ignorecase|precomposeunicode)|extensions\.objectformat|user\.(?:name|email)|remote\.[^\n]+\.(?:url|fetch|pushurl)|branch\.[^\n]+\.(?:remote|merge|pushremote))$/;
   if (!keys.every(key=>allowed.test(key))) throw new Error("Unsupported source Git configuration; use a clean local clone.");
+  // Permit only the native object-format extension, not arbitrary Git extensions.
+  const formatKeys = keys.filter(key => key === "extensions.objectformat");
+  if (formatKeys.length) {
+    const value = execFileSync("git", ["config","--no-includes","--get-all","extensions.objectformat"], options).trim();
+    const format = execFileSync("git", ["rev-parse","--show-object-format"], options).trim();
+    if (formatKeys.length !== 1 || !["sha1","sha256"].includes(value) || value !== format) throw new Error("Unsupported source Git object format");
+  }
   // -v lowercases the tag for assume-unchanged. S (including lowercase s)
   // marks skip-worktree. Split on NUL so a tracked filename cannot forge tags.
   const index = execFileSync("git", [...contractGitArgs, "ls-files", "-v", "--stage", "-z"], options);
