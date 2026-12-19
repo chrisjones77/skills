@@ -1,5 +1,6 @@
 """Bounded reference installer. Retrieval is explicit; replay uses local inputs."""
 import argparse
+import ensurepip
 import hashlib
 import os
 import platform
@@ -26,6 +27,18 @@ def profile():
     if digest(LOCK) != LOCK_SHA:
         raise SystemExit("Lock digest mismatch")
 
+def bootstrap(output):
+    # Do not use the host pip or permit a network upgrade in this environment.
+    run(sys.executable, "-m", "venv", "--without-pip", output)
+    python = output / "bin/python"
+    env = dict(os.environ, PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
+    run(python, "-I", "-m", "ensurepip", "--default-pip", env=env)
+    actual = subprocess.check_output([str(python), "-I", "-m", "pip", "--version"], text=True).split()[1]
+    if actual != ensurepip.version():
+        raise SystemExit("Unexpected bootstrap pip version")
+    print("BOOTSTRAP_PIP", actual)
+    return python
+
 def retrieve(root):
     root.mkdir()
     source = root / "source"
@@ -34,7 +47,8 @@ def retrieve(root):
     run("git", "-C", source, "checkout", "--detach", "FETCH_HEAD")
     if git(source, "rev-parse", "HEAD") != SOURCE:
         raise SystemExit("Source mismatch")
-    run(sys.executable, "-m", "pip", "--isolated", "download", "--only-binary=:all:", "--require-hashes", "--dest", root / "wheelhouse", "-r", LOCK)
+    python = bootstrap(root / "retrieval-env")
+    run(python, "-m", "pip", "--isolated", "download", "--only-binary=:all:", "--require-hashes", "--dest", root / "wheelhouse", "-r", LOCK)
 
 def replay(root, output):
     source, wheels = root / "source", root / "wheelhouse"
@@ -42,8 +56,7 @@ def replay(root, output):
         raise SystemExit("Source mismatch or dirty source")
     output.mkdir()
     env = dict(os.environ, SOURCE_DATE_EPOCH=git(source, "show", "-s", "--format=%ct", "HEAD"), PIP_NO_INDEX="1")
-    run(sys.executable, "-m", "venv", output / "env")
-    python = output / "env/bin/python"
+    python = bootstrap(output / "env")
     run(python, "-m", "pip", "--isolated", "install", "--no-index", "--find-links", wheels, "--require-hashes", "-r", LOCK, env=env)
     run(python, "-m", "pip", "--isolated", "wheel", "--no-index", "--no-deps", "--no-build-isolation", "--wheel-dir", output / "built", source, env=env)
     built = list((output / "built").glob("*.whl"))
