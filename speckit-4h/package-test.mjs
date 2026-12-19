@@ -35,6 +35,13 @@ try{
  assert.throws(()=>verifyPackage(original.sha256,temp),/Package digest mismatch/);
  writeFileSync(target,bytes);
  assert.deepEqual(verifyPackage(original.sha256,temp),original);
+ const listPath=join(temp,'speckit-4h/package-files.json'),listBytes=readFileSync(listPath);
+ const list=JSON.parse(listBytes);list.splice(list.indexOf('unified-work-harness/intake.mjs'),1,'unified-work-harness/extra.mjs');list.sort();
+ writeFileSync(join(temp,'unified-work-harness/extra.mjs'),'synthetic');
+ writeFileSync(listPath,JSON.stringify(list));
+ assert.throws(()=>packageInventory(temp),/Missing or unexpected package member/);
+ writeFileSync(listPath,listBytes);rmSync(join(temp,'unified-work-harness/extra.mjs'));
+ assert.deepEqual(verifyPackage(original.sha256,temp),original);
  rmSync(target);assert.throws(()=>verifyPackage(original.sha256,temp));
  console.log(JSON.stringify({package_sha256:original.sha256,members:original.members,uwh_source_sha256:uwh.sourceSha256,isolated_records:records.length,execution_authorized:false}));
  console.log('Package qualification PASS');
