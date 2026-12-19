@@ -90,3 +90,25 @@ jobs:
           "$root/bin/python3.12" -I "$pkg/installer.py" retrieve "$RUNNER_TEMP/standalone-input"
           bash "$pkg/network-replay.sh" "$root" "$RUNNER_TEMP/standalone-input" "$RUNNER_TEMP/standalone-replay"
           echo STANDALONE_ACQUISITION_REPLAY_PASS
+      - name: Targeted source and preinstallation negatives
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          for kind in hidden extra modified; do
+            bad="$RUNNER_TEMP/source-$kind"
+            cp -a "$RUNNER_TEMP/direct-input" "$bad"
+            case "$kind" in
+              hidden) git -C "$bad/source" update-index --assume-unchanged pyproject.toml; expected='Unsupported index flags';;
+              extra) printf extra > "$bad/source/unexpected-fixture"; expected='Unexpected source membership';;
+              modified) printf tamper >> "$bad/source/pyproject.toml"; expected='Source blob mismatch';;
+            esac
+            if "$root/bin/python3.12" -I speckit-installer/installer.py replay "$bad" --output "$bad-out" > "$bad.log" 2>&1; then exit 1; fi
+            grep -F "$expected" "$bad.log"
+            test ! -e "$bad-out"
+            echo "SOURCE_NEGATIVE_REJECTED $kind"
+          done
+          "$root/bin/python3.12" -I -c 'import runpy,pathlib,sys; m=runpy.run_path("speckit-installer/installer.py"); p=pathlib.Path(sys.argv[1]); p.write_bytes(b"invalid wheel"); m["verify_wheel"](p)' "$RUNNER_TEMP/bad-built.whl" > "$RUNNER_TEMP/bad-built.log" 2>&1 && exit 1
+          grep -F 'Built wheel digest mismatch' "$RUNNER_TEMP/bad-built.log"
+          echo PREINSTALL_NEGATIVE_REJECTED
