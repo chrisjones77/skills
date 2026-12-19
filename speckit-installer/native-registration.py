@@ -85,6 +85,7 @@ def main():
     result = subprocess.run([cli,"extension","add","--dev",bad],cwd=project,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(result.stdout)
     assert result.returncode != 0,"Invalid manifest accepted"
+    assert "Missing extension.id" in result.stdout,"Unexpected native rejection diagnostic"
     assert (project / ".specify/extensions.yml").read_bytes()==before,"Registry changed"
     print("INVALID_MANIFEST_REJECTED")
     print("NATIVE_REGISTRATION_PASS execution_authorized=false")
