@@ -28,4 +28,5 @@ jobs:
           UNIFIED_TEST_INSTALLED_OPENCODE: '0'
         run: |
           node --test --test-name-pattern='v6 refuses stale evidence|ambiguous endpoints and non-loopback IPv6|OpenCode completion after a source read, upstream status 200' integrated.test.mjs
-          node --test candidate.test.mjs
+          node --test candidate.test.mjs coordination.test.mjs
+          UWH_TEST_OPPOSITE_GIT_DEFAULT=1 node --test --test-name-pattern='OpenCode completion after a source read, upstream status 200' integrated.test.mjs
