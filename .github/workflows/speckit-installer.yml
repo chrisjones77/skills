@@ -51,6 +51,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      - name: Test extraction controls
+        run: /usr/bin/python3 speckit-installer/test_archive.py
       - name: Verify and extract pinned CPython archive
         run: |
           set -eu
