@@ -9,42 +9,6 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # observed v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # observed v5
-        with:
-          python-version: '3.12.12'
-      - name: Record bootstrap provenance
-        run: python speckit-installer/provenance.py
-      - name: Verify lock and retrieve exact inputs
-        run: |
-          set -eu
-          git rev-parse HEAD
-          python --version
-          python -m pip --version
-          sha256sum speckit-installer/locks/linux-x86_64-py312.lock
-          python speckit-installer/installer.py retrieve "$RUNNER_TEMP/q02-input"
-      - name: Replay twice
-        run: |
-          set -eu
-          python speckit-installer/installer.py replay "$RUNNER_TEMP/q02-input" --output "$RUNNER_TEMP/q02-a"
-          python speckit-installer/installer.py replay "$RUNNER_TEMP/q02-input" --output "$RUNNER_TEMP/q02-b"
-          cmp "$RUNNER_TEMP"/q02-a/built/*.whl "$RUNNER_TEMP"/q02-b/built/*.whl
-      - name: Reject corrupted dependency
-        run: |
-          set -eu
-          cp -r "$RUNNER_TEMP/q02-input" "$RUNNER_TEMP/q02-corrupt"
-          printf tamper >> "$(find "$RUNNER_TEMP/q02-corrupt/wheelhouse" -name 'click-*.whl' -print -quit)"
-          if python speckit-installer/installer.py replay "$RUNNER_TEMP/q02-corrupt" --output "$RUNNER_TEMP/q02-negative" > "$RUNNER_TEMP/negative.log" 2>&1; then
-            echo 'Tampered wheel accepted'; exit 1
-          fi
-          grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
-  archive:
-    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -73,3 +37,16 @@ jobs:
           "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-input" --output "$RUNNER_TEMP/direct-b"
           cmp "$RUNNER_TEMP"/direct-a/built/*.whl "$RUNNER_TEMP"/direct-b/built/*.whl
           echo '8a8be831777e3e02f16cfb5b676033d23b19f19a65eb4d2d61a592379405470b  '"$(find "$RUNNER_TEMP/direct-a/built" -name '*.whl' -print -quit)" | sha256sum -c -
+      - name: Reject corrupted dependency
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          cp -r "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/direct-corrupt"
+          printf tamper >> "$(find "$RUNNER_TEMP/direct-corrupt/wheelhouse" -name 'click-*.whl' -print -quit)"
+          if "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-corrupt" --output "$RUNNER_TEMP/direct-negative" > "$RUNNER_TEMP/negative.log" 2>&1; then
+            echo 'Tampered wheel accepted'; exit 1
+          fi
+          grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
