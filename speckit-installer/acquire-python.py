@@ -20,14 +20,14 @@ def extract(path, destination):
     verify(path)
     extract_verified(path, destination)
 
-def extract_verified(path, destination):
+def extract_verified(path, destination, *, max_members=100000, max_bytes=2_000_000_000):
     destination.mkdir()
     with tarfile.open(path, "r:gz") as archive:
         members = []
         total = 0
         for member in archive:
             total += member.size
-            if len(members) >= 100000 or total > 2_000_000_000 or member.size < 0:
+            if len(members) >= max_members or total > max_bytes or member.size < 0:
                 raise ValueError("Archive exceeds extraction limits")
             members.append(member)
         names = set()
