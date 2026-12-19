@@ -59,3 +59,17 @@ jobs:
           /usr/bin/python3 speckit-installer/acquire-python.py "$RUNNER_TEMP/q02-python"
           find "$RUNNER_TEMP/q02-python/extracted" -maxdepth 3 -name 'python*' -o -name 'setup.sh'
           find "$RUNNER_TEMP/q02-python/extracted" -name setup.sh -type f -exec sed -n '1,180p' {} \;
+      - name: Initialize extracted interpreter directly
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          "$root/bin/python3.12" -I -c 'import sys, pathlib, ssl, sqlite3, ensurepip; assert sys.version_info[:3] == (3,12,12); assert pathlib.Path(sys.base_prefix).resolve() == pathlib.Path(sys.executable).resolve().parent.parent; print(sys.version, sys.base_prefix, ensurepip.version())'
+          "$root/bin/python3.12" -I speckit-installer/provenance.py
+          "$root/bin/python3.12" -I speckit-installer/installer.py retrieve "$RUNNER_TEMP/direct-input"
+          "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-input" --output "$RUNNER_TEMP/direct-a"
+          "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-input" --output "$RUNNER_TEMP/direct-b"
+          cmp "$RUNNER_TEMP"/direct-a/built/*.whl "$RUNNER_TEMP"/direct-b/built/*.whl
+          echo '8a8be831777e3e02f16cfb5b676033d23b19f19a65eb4d2d61a592379405470b  '"$(find "$RUNNER_TEMP/direct-a/built" -name '*.whl' -print -quit)" | sha256sum -c -
