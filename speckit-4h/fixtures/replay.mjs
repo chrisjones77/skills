@@ -62,6 +62,18 @@ for(const v of fixture.vectors){
  assert.throws(()=>buildManifest(options),/Unsupported index flags/);
  git('update-index','--no-skip-worktree',rel);
  assert.deepEqual(buildManifest(options),actual);
+ // A gitlink at a required artifact path must not be treated as a blob.
+ rmSync(spec);
+ git('update-index','--force-remove',rel);
+ git('update-index','--add','--cacheinfo','160000,'+git_revision+','+rel);
+ mkdirSync(spec);
+ git('-c','commit.gpgsign=false','commit','-m','Gitlink negative fixture');
+ assert.throws(()=>buildManifest({...options,revision:git('rev-parse','HEAD').toString().trim()}));
+ rmSync(spec,{recursive:true,force:true});restore();
+ assert.throws(()=>buildManifest({...options,objectFormat:v.git_object_format==='sha1'?'sha256':'sha1'}),/Invalid revision/);
+ assert.throws(()=>buildManifest({...options,taskIds:['T001','T001']}));
+ assert.deepEqual(buildManifest(options),actual);
+ console.log('Gitlink and format controls PASS',v.git_object_format);
  console.log('Filesystem negative controls PASS',v.git_object_format);
  console.log('Adapter integrity controls PASS',v.git_object_format);
  console.log(v.git_object_format,git_revision,v.sha256,'PASS');
