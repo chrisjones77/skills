@@ -84,3 +84,7 @@ character, and test it in the emulator.” The skill includes guidance and
 [dependency links](icon-qnx-native-c/references/sources.md), not the emulator,
 compiler, SDK, ROM or system disks. Historical QNX 2 is the target; modern QNX
 Neutrino and ELKS are separate environments.
+
+## Upstream-first harness tooling
+
+Follow the [upstream-first tooling policy](docs/upstream-first-harness-tooling.md). Reusable tooling belongs in public skills after qualification and reviewed upstream adoption; project-specific configuration remains downstream.
