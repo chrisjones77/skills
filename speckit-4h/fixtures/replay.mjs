@@ -233,10 +233,6 @@ for(const v of fixture.vectors){
  const sourceAfter=git('rev-parse','HEAD').toString().trim();
  assert.equal(sourceAfter,git_revision);
  assert.equal(JSON.stringify(record),recordBefore);
- for(const id of ['C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16']){
- if((id==='C01'&&v.git_object_format!=='sha1')||(id==='C02'&&v.git_object_format!=='sha256'))continue;
- console.log(JSON.stringify({case:id,format:v.git_object_format,fixture_revision:git_revision,adapter_revision:execFileSync('git',['rev-parse','HEAD'],{cwd:new URL('../..',import.meta.url),encoding:'utf8'}).trim(),event_revision:process.env.GITHUB_SHA??null,expected:'assertions pass',actual:'pass',source_before:git_revision,source_after:sourceAfter,contract_before:hash(recordBefore),contract_after:hash(JSON.stringify(record)),scope:id==='C06'?'static revision mismatch; concurrent mutation unqualified':id==='C16'?'offline non-authorization only':id==='C15'?'ordinary UWH regression separate':'synthetic fixture'}));
- }
  // Targeted technical-review controls.
  git('config','core.bare','true');
  assert.throws(()=>buildManifest(options));git('config','core.bare','false');
@@ -249,6 +245,33 @@ for(const v of fixture.vectors){
  assert.throws(()=>buildManifest({...commit(),taskIds:['T001']}),/Missing or ambiguous task/);restore();
  }
  assert.deepEqual(buildManifest(options),actual);
+ const caseChecks={
+ C01:()=>assert.equal(buildManifest(options).sha256,v.sha256),
+ C02:()=>assert.equal(buildManifest(options).canonical,v.canonical),
+ C03:()=>{const t=mkdtempSync(join(tmpdir(),'case03-'));try{execFileSync('git',['clone','--no-local','--',root,join(t,'clone')],{env,stdio:'ignore'});assert.deepEqual(buildManifest({...options,root:join(t,'clone')}),actual);}finally{rmSync(t,{recursive:true,force:true});}},
+ C04:()=>assert.throws(()=>verifyManifest(v.canonical,{...options,taskIds:['T001']}),/Manifest mismatch/),
+ C05:()=>{writeFileSync(join(root,'case05-untracked'),'x');try{assert.throws(()=>buildManifest(options),/Dirty source/);}finally{rmSync(join(root,'case05-untracked'));}},
+ C06:()=>assert.throws(()=>buildManifest({...options,revision:'0'.repeat(git_revision.length)}),/Source identity mismatch/),
+ C07:()=>assert.throws(()=>verifyManifest(v.canonical+' ',options),/Manifest mismatch/),
+ C08:()=>assert.throws(()=>buildManifest({...options,taskIds:['T999']}),/Missing or ambiguous task/),
+ C09:()=>{const bad=structuredClone(projection.intake);bad.resources.dependencies=[];const r=offer(bad);assert.throws(()=>inspectBinding({...bindingOptions,record:r,assignmentDigest:inspectCoordination(r).assignmentDigest}),/Manifest dependency mismatch/);},
+ C10:()=>assert.throws(()=>inspectBinding({...bindingOptions,record:tampered})),
+ C11:()=>{assert.notEqual(revisedDigest,assignmentDigest);assert.equal(revised.packet.work_contract.acceptance,null);},
+ C12:()=>assert.throws(()=>respond(revised,'resume',{...recipient,assignmentDigest:revisedDigest})),
+ C13:()=>{const bad=structuredClone(changedProjection.intake);bad.authority.allowed.push('write-source');assert.throws(()=>reoffer(accepted,{by:'fixture-owner',assignmentDigest,note:'Forbidden',intake:bad,review:revisedReview,workspace}));},
+ C14:()=>assert.equal(inspectCoordination(active).review,'pending'),
+ C15:()=>assert.equal(inspectWorkIntake(intake).intake_status,'complete_for_review'),
+ C16:()=>assert.equal(inspectBinding({...bindingOptions,record:active}).execution_authorized,false)
+ };
+ for(const [id,check] of Object.entries(caseChecks)){
+ if((id==='C01'&&v.git_object_format!=='sha1')||(id==='C02'&&v.git_object_format!=='sha256'))continue;
+ const sourceBefore=git('rev-parse','HEAD').toString().trim(),contractBefore=hash(JSON.stringify(record));
+ check();
+ const sourceAfter=git('rev-parse','HEAD').toString().trim(),contractAfter=hash(JSON.stringify(record));
+ assert.equal(sourceBefore,sourceAfter);assert.equal(contractBefore,contractAfter);
+ assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ console.log(JSON.stringify({case:id,format:v.git_object_format,fixture_revision:git_revision,adapter_revision:execFileSync('git',['rev-parse','HEAD'],{cwd:new URL('../..',import.meta.url),encoding:'utf8'}).trim(),event_revision:process.env.GITHUB_SHA??null,expected:'case-specific assertion passes',actual:'pass',source_before:sourceBefore,source_after:sourceAfter,contract_before:contractBefore,contract_after:contractAfter,scope:id==='C06'?'static revision mismatch; concurrent mutation unqualified':id==='C16'?'offline non-authorization only':id==='C15'?'ordinary intake; full UWH regression separate':'synthetic representative case assertion'}));
+ }
  console.log('TR-01 TR-02 targeted controls PASS',v.git_object_format);
  console.log('Clarification transfer and reviewer controls PASS',v.git_object_format);
  console.log('Lifecycle revision controls PASS',v.git_object_format);
