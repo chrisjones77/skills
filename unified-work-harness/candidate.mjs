@@ -59,7 +59,7 @@ function validate(request) {
   need(/^0x[1-9A-F]$/.test(purpose), "Invalid engineering purpose");
   checkPackageProfile(request);
   need(exact(workspace, ["root","identity","revision","status_digest"]) && path.isAbsolute(workspace.root)
-    && /^[a-f0-9]{40}$/.test(workspace.revision) && workspace.status_digest === sha256(""), "Invalid candidate workspace");
+    && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(workspace.revision) && workspace.status_digest === sha256(""), "Invalid candidate workspace");
   need(inspectWorkIntake(intake).intake_status === "complete_for_review" && intake.assignee.kind === "agent"
     && sameSet(intake.authority.allowed, required) && sameSet(intake.authority.prohibited, forbidden)
     && ![intake.accountableHuman,intake.assignee.id].includes(intake.acceptance.reviewer), "Candidate intake or reviewer rejected");
@@ -154,7 +154,7 @@ function readSnapshot(request) {
       continue;
     }
     need(reads.includes(name), "Editing an existing file requires explicit read scope");
-    const match=/^100(?:644|755) blob ([0-9a-f]{40})\t/.exec(entry);
+    const match=/^100(?:644|755) blob ([0-9a-f]{40}|[0-9a-f]{64})\t/.exec(entry);
     need(match && entry.endsWith("\t"+name+"\0"),"Candidate input must be a regular tracked file");
     const size=Number(git(workspace,["cat-file","-s",match[1]]).toString().trim());
     need(Number.isSafeInteger(size) && size<=remaining,"Candidate context exceeds budget");
