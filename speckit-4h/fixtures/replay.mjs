@@ -1,6 +1,9 @@
 import {buildManifest,verifyManifest} from '../manifest.mjs';
 import {projectIntake} from '../intake.mjs';
 import {inspectWorkIntake} from '../../unified-work-harness/bundle.mjs';
+import {inspectBinding} from '../binding.mjs';
+import {reviewIntake} from '../../unified-work-harness/intake.mjs';
+import {offerCoordination,inspectCoordination} from '../../unified-work-harness/coordination.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -104,6 +107,47 @@ for(const v of fixture.vectors){
  assert.throws(()=>projectIntake({canonical:v.canonical+'\n',options,intake}),/Manifest mismatch/);
  assert.equal(JSON.stringify(intake),before);
  assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ const assessment={by:'fixture-reviewer',disposition:'clear',authority:'confirmed',scope:'consistent',concerns:'clear',availableMinutes:15,reviewerAvailable:true,evidenceRef:'synthetic-only',reviewedAt:new Date(Date.now()-1000).toISOString(),expiresAt:new Date(Date.now()+600000).toISOString()};
+ const review=reviewIntake(JSON.stringify(projection.intake),assessment);
+ assert.equal(review.disposition,'clear');
+ const workspace={root,identity:root+'#fixture',revision:git_revision,status_digest:hash('')};
+ const offer=(i=projection.intake,w=workspace,a=assessment)=>offerCoordination({intake:i,review:reviewIntake(JSON.stringify(i),a),id:'fixture-work',workspace:w,purpose:'0xB'});
+ const record=offer();
+ const assignmentDigest=inspectCoordination(record).assignmentDigest;
+ const bindingOptions={canonical:v.canonical,options,record,assignmentDigest};
+ const recordBefore=JSON.stringify(record);
+ const binding=inspectBinding(bindingOptions);
+ assert.equal(binding.manifest_sha256,v.sha256);
+ assert.equal(binding.intake_sha256,review.intake_sha256);
+ assert.equal(binding.review_sha256,review.review_sha256);
+ assert.equal(binding.contract_status,'paused');
+ assert.equal(binding.recipient_disposition,'offered');
+ assert.equal(binding.review_status,'pending');
+ assert.equal(binding.execution_authorized,false);
+ assert.throws(()=>inspectBinding({...bindingOptions,assignmentDigest:'0'.repeat(64)}),/Stale assignment/);
+ const changed=buildManifest({...options,taskIds:['T001']});
+ assert.throws(()=>inspectBinding({...bindingOptions,canonical:changed.canonical,options:{...options,taskIds:['T001']}}),/Manifest dependency mismatch/);
+ const changedProjection=projectIntake({canonical:changed.canonical,options:{...options,taskIds:['T001']},intake});
+ const changedRecord=offer(changedProjection.intake);
+ assert.notEqual(inspectCoordination(changedRecord).assignmentDigest,assignmentDigest);
+ assert.notEqual(changedRecord.review.intake_sha256,record.review.intake_sha256);
+ const wrongWorkspace=offer(projection.intake,{...workspace,revision:'0'.repeat(git_revision.length)});
+ assert.throws(()=>inspectBinding({...bindingOptions,record:wrongWorkspace,assignmentDigest:inspectCoordination(wrongWorkspace).assignmentDigest}),/Workspace binding mismatch/);
+ const tampered=structuredClone(record);tampered.intake.resources.dependencies.push('changed');
+ assert.throws(()=>inspectBinding({...bindingOptions,record:tampered}));
+ // Construct a genuinely reviewed offer using a short synthetic clock window, then inspect after expiry.
+ const originalNow=Date.now;
+ try{
+ const base=originalNow();
+ Date.now=()=>base;
+ const expiring=offer(projection.intake,workspace,{...assessment,reviewedAt:new Date(base-1000).toISOString(),expiresAt:new Date(base+1000).toISOString()});
+ const pin=inspectCoordination(expiring).assignmentDigest;
+ Date.now=()=>base+2000;
+ assert.throws(()=>inspectBinding({...bindingOptions,record:expiring,assignmentDigest:pin}),/expired|held/i);
+ }finally{Date.now=originalNow;}
+ assert.equal(JSON.stringify(record),recordBefore);
+ assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ console.log('Contract binding controls PASS',v.git_object_format);
  console.log('Intake projection controls PASS',v.git_object_format);
  console.log('Gitlink and format controls PASS',v.git_object_format);
  console.log('Filesystem negative controls PASS',v.git_object_format);
