@@ -1,0 +1,123 @@
+name: Spec Kit installer qualification
+on:
+  pull_request:
+    paths:
+      - 'speckit-installer/**'
+      - '.github/workflows/speckit-installer.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Test extraction controls
+        run: /usr/bin/python3 speckit-installer/test_archive.py
+      - name: Verify and extract pinned CPython archive
+        run: |
+          set -eu
+          /usr/bin/python3 speckit-installer/acquire-python.py "$RUNNER_TEMP/q02-python"
+          find "$RUNNER_TEMP/q02-python/extracted" -maxdepth 3 -name 'python*' -o -name 'setup.sh'
+          find "$RUNNER_TEMP/q02-python/extracted" -name setup.sh -type f -exec sed -n '1,180p' {} \;
+      - name: Initialize extracted interpreter directly
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          "$root/bin/python3.12" -I -c 'import sys, pathlib, ssl, sqlite3, ensurepip; assert sys.version_info[:3] == (3,12,12); assert pathlib.Path(sys.base_prefix).resolve() == pathlib.Path(sys.executable).resolve().parent.parent; print(sys.version, sys.base_prefix, ensurepip.version())'
+          "$root/bin/python3.12" -I speckit-installer/provenance.py
+          "$root/bin/python3.12" -I speckit-installer/installer.py retrieve "$RUNNER_TEMP/direct-input"
+          "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-input" --output "$RUNNER_TEMP/direct-a"
+          "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-input" --output "$RUNNER_TEMP/direct-b"
+          cmp "$RUNNER_TEMP"/direct-a/built/*.whl "$RUNNER_TEMP"/direct-b/built/*.whl
+          echo '8a8be831777e3e02f16cfb5b676033d23b19f19a65eb4d2d61a592379405470b  '"$(find "$RUNNER_TEMP/direct-a/built" -name '*.whl' -print -quit)" | sha256sum -c -
+      - name: Reject corrupted dependency
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          cp -r "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/direct-corrupt"
+          printf tamper >> "$(find "$RUNNER_TEMP/direct-corrupt/wheelhouse" -name 'click-*.whl' -print -quit)"
+          if "$root/bin/python3.12" -I speckit-installer/installer.py replay "$RUNNER_TEMP/direct-corrupt" --output "$RUNNER_TEMP/direct-negative" > "$RUNNER_TEMP/negative.log" 2>&1; then
+            echo 'Tampered wheel accepted'; exit 1
+          fi
+          grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
+      - name: Qualify network-isolated ordinary-user replay
+        run: bash speckit-installer/network-replay.sh "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/network-replay"
+      - name: Qualify independent installer package
+        run: |
+          set -eu
+          /usr/bin/python3 speckit-installer/package.py > "$RUNNER_TEMP/package.json"
+          digest="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$RUNNER_TEMP/package.json")"
+          echo "INSTALLER_PACKAGE_SHA256 $digest"
+          /usr/bin/python3 speckit-installer/package.py --expected "$digest" --materialize "$RUNNER_TEMP/installer-package"
+          cp speckit-installer/package.py "$RUNNER_TEMP/trusted-verifier.py"
+          /usr/bin/python3 "$RUNNER_TEMP/trusted-verifier.py" --root "$RUNNER_TEMP/installer-package" --expected "$digest"
+          echo EXPLICIT_ROOT_VERIFICATION_PASS
+          node unified-work-harness/package.mjs inventory > "$RUNNER_TEMP/uwh.json"
+          node speckit-4h/package.mjs > "$RUNNER_TEMP/adapter.json"
+          /usr/bin/python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["sourceSha256"]=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25";assert json.load(open(sys.argv[2]))["sha256"]=="f87268ce2fe400262e4c749d881b98c462efa075f08e3d1557303d9bddbaefe9";print("ACCEPTED_PACKAGE_IDENTITIES_PASS")' "$RUNNER_TEMP/uwh.json" "$RUNNER_TEMP/adapter.json"
+          bash "$RUNNER_TEMP/installer-package/network-replay.sh" "$RUNNER_TEMP/q02-python/extracted" "$RUNNER_TEMP/direct-input" "$RUNNER_TEMP/package-replay"
+      - name: Package integrity negative controls and standalone acquisition
+        run: |
+          set -eu
+          pkg="$RUNNER_TEMP/installer-package"
+          digest="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha256"])' "$RUNNER_TEMP/package.json")"
+          cmp LICENSE "$pkg/LICENSE"
+          for kind in changed missing linked membership; do
+            bad="$RUNNER_TEMP/package-$kind"
+            cp -a "$pkg" "$bad"
+            case "$kind" in
+              changed) printf tamper >> "$bad/README.md";;
+              missing) rm "$bad/README.md";;
+              linked) rm "$bad/README.md"; ln -s "$pkg/README.md" "$bad/README.md";;
+              membership) printf '[]' > "$bad/package-files.json";;
+            esac
+            if /usr/bin/python3 "$RUNNER_TEMP/trusted-verifier.py" --root "$bad" --expected "$digest" > "$bad.log" 2>&1; then echo "Unexpected $kind success"; exit 1; fi
+            case "$kind" in
+              changed) expected="Package digest mismatch";;
+              missing) expected="FileNotFoundError";;
+              linked) expected="Linked package path";;
+              membership) expected="Unexpected package membership";;
+            esac
+            grep -F "$expected" "$bad.log"
+            echo "PACKAGE_NEGATIVE_REJECTED $kind"
+          done
+          /usr/bin/python3 "$pkg/acquire-python.py" "$RUNNER_TEMP/standalone-python"
+          root="$RUNNER_TEMP/standalone-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          unset PYTHONHOME PYTHONPATH
+          "$root/bin/python3.12" -I "$pkg/installer.py" retrieve "$RUNNER_TEMP/standalone-input"
+          bash "$pkg/network-replay.sh" "$root" "$RUNNER_TEMP/standalone-input" "$RUNNER_TEMP/standalone-replay"
+          echo STANDALONE_ACQUISITION_REPLAY_PASS
+      - name: Targeted source and preinstallation negatives
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/q02-python/extracted"
+          export LD_LIBRARY_PATH="$root/lib"
+          export PATH="$root/bin:/usr/bin:/bin"
+          for kind in hidden extra modified; do
+            bad="$RUNNER_TEMP/source-$kind"
+            cp -a "$RUNNER_TEMP/direct-input" "$bad"
+            case "$kind" in
+              hidden) git -C "$bad/source" update-index --assume-unchanged pyproject.toml; expected='Unsupported index flags';;
+              extra) printf extra > "$bad/source/unexpected-fixture"; expected='Unexpected source membership';;
+              modified) printf tamper >> "$bad/source/pyproject.toml"; expected='Source blob mismatch';;
+            esac
+            if "$root/bin/python3.12" -I speckit-installer/installer.py replay "$bad" --output "$bad-out" > "$bad.log" 2>&1; then exit 1; fi
+            grep -F "$expected" "$bad.log"
+            test ! -e "$bad-out"
+            echo "SOURCE_NEGATIVE_REJECTED $kind"
+          done
+          "$root/bin/python3.12" -I -c 'import runpy,pathlib,sys; m=runpy.run_path("speckit-installer/installer.py"); p=pathlib.Path(sys.argv[1]); p.write_bytes(b"invalid wheel"); m["verify_wheel"](p)' "$RUNNER_TEMP/bad-built.whl" > "$RUNNER_TEMP/bad-built.log" 2>&1 && exit 1
+          grep -F 'Built wheel digest mismatch' "$RUNNER_TEMP/bad-built.log"
+          echo PREINSTALL_NEGATIVE_REJECTED

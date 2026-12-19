@@ -1,0 +1,13 @@
+[
+  "LICENSE",
+  "README.md",
+  "acquire-python.py",
+  "installer.py",
+  "locks/linux-x86_64-py312.lock",
+  "native-registration.py",
+  "network-replay.sh",
+  "package-files.json",
+  "package.py",
+  "provenance.py",
+  "test_archive.py"
+]
