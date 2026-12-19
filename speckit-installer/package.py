@@ -37,9 +37,10 @@ def inventory(root=ROOT):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--expected")
+    parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--materialize",type=Path)
     args=parser.parse_args()
-    record,data=inventory()
+    record,data=inventory(args.root)
     if args.expected is not None and args.expected!=record["sha256"]:
         raise SystemExit("Package digest mismatch")
     if args.materialize:
