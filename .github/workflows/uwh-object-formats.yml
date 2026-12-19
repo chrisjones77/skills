@@ -1,0 +1,31 @@
+name: UWH object formats
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [sha1, sha256]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify runtime and format
+        env:
+          GIT_DEFAULT_HASH: ${{ matrix.format }}
+        run: |
+          node --version
+          git init --quiet "$RUNNER_TEMP/format-probe"
+          test "$(git -C "$RUNNER_TEMP/format-probe" rev-parse --show-object-format)" = "$GIT_DEFAULT_HASH"
+      - name: Canonical v6 and candidate regressions
+        working-directory: unified-work-harness
+        env:
+          GIT_DEFAULT_HASH: ${{ matrix.format }}
+          UNIFIED_TEST_INSTALLED_OPENCODE: '0'
+        run: |
+          node --test --test-name-pattern='v6 refuses stale evidence|ambiguous endpoints and non-loopback IPv6|OpenCode completion after a source read, upstream status 200' integrated.test.mjs
+          node --test candidate.test.mjs
