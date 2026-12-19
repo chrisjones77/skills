@@ -43,3 +43,17 @@ jobs:
             echo 'Tampered wheel accepted'; exit 1
           fi
           grep -i 'do not match the hashes' "$RUNNER_TEMP/negative.log"
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify and extract pinned CPython archive
+        run: |
+          set -eu
+          /usr/bin/python3 speckit-installer/acquire-python.py "$RUNNER_TEMP/q02-python"
+          find "$RUNNER_TEMP/q02-python/extracted" -maxdepth 3 -name 'python*' -o -name 'setup.sh'
+          find "$RUNNER_TEMP/q02-python/extracted" -name setup.sh -type f -exec sed -n '1,180p' {} \;
