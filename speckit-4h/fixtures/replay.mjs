@@ -3,7 +3,7 @@ import {projectIntake} from '../intake.mjs';
 import {inspectWorkIntake} from '../../unified-work-harness/bundle.mjs';
 import {inspectBinding} from '../binding.mjs';
 import {reviewIntake} from '../../unified-work-harness/intake.mjs';
-import {offerCoordination,inspectCoordination} from '../../unified-work-harness/coordination.mjs';
+import {offerCoordination,inspectCoordination,respond,reoffer} from '../../unified-work-harness/coordination.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -147,6 +147,35 @@ for(const v of fixture.vectors){
  }finally{Date.now=originalNow;}
  assert.equal(JSON.stringify(record),recordBefore);
  assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ // Explicit synthetic lifecycle transitions; adapter itself remains read-only.
+ const recipient={by:'fixture-worker',assignmentDigest,note:'Synthetic checkpoint'};
+ assert.throws(()=>respond(record,'resume',recipient));
+ const accepted=respond(record,'accept',recipient);
+ assert.equal(accepted.packet.status,'paused');
+ assert.equal(accepted.packet.work_contract.disposition,'accepted');
+ assert.equal(accepted.packet.handoff.current_writer,null);
+ const revisedReview=reviewIntake(JSON.stringify(changedProjection.intake),assessment);
+ const revised=reoffer(accepted,{by:'fixture-owner',assignmentDigest,note:'Selected tasks changed',intake:changedProjection.intake,review:revisedReview,workspace});
+ const revisedDigest=inspectCoordination(revised).assignmentDigest;
+ assert.notEqual(revisedDigest,assignmentDigest);
+ assert.equal(revised.packet.status,'paused');
+ assert.equal(revised.packet.work_contract.disposition,'offered');
+ assert.equal(revised.packet.handoff.current_writer,null);
+ assert.throws(()=>respond(revised,'accept',recipient),/Stale assignment/);
+ assert.throws(()=>respond(revised,'resume',{...recipient,assignmentDigest:revisedDigest}));
+ assert.throws(()=>inspectBinding({...bindingOptions,record:revised,assignmentDigest:revisedDigest}),/Manifest dependency mismatch/);
+ const revisedBinding=inspectBinding({canonical:changed.canonical,options:{...options,taskIds:['T001']},record:revised,assignmentDigest:revisedDigest});
+ assert.equal(revisedBinding.execution_authorized,false);
+ for(const key of ['assignee','accountableHuman','authority']){
+ const bad=structuredClone(changedProjection.intake);
+ if(key==='assignee')bad.assignee.id='other-worker';
+ if(key==='accountableHuman')bad.accountableHuman='other-owner';
+ if(key==='authority')bad.authority.allowed.push('write-source');
+ assert.throws(()=>reoffer(accepted,{by:'fixture-owner',assignmentDigest,note:'Forbidden change',intake:bad,review:revisedReview,workspace}));
+ }
+ assert.equal(JSON.stringify(record),recordBefore);
+ assert.equal(git('status','--porcelain=v1','--untracked-files=all').length,0);
+ console.log('Lifecycle revision controls PASS',v.git_object_format);
  console.log('Contract binding controls PASS',v.git_object_format);
  console.log('Intake projection controls PASS',v.git_object_format);
  console.log('Gitlink and format controls PASS',v.git_object_format);
