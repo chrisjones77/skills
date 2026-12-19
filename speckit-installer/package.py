@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import stat
 
-FILES = ["README.md","acquire-python.py","installer.py","locks/linux-x86_64-py312.lock","native-registration.py","network-replay.sh","package-files.json","package.py","provenance.py","test_archive.py"]
+FILES = ["LICENSE","README.md","acquire-python.py","installer.py","locks/linux-x86_64-py312.lock","native-registration.py","network-replay.sh","package-files.json","package.py","provenance.py","test_archive.py"]
 ROOT = Path(__file__).absolute().parent
 
 def read_member(root, name):
