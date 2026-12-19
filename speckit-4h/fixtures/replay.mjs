@@ -235,7 +235,7 @@ for(const v of fixture.vectors){
  assert.equal(JSON.stringify(record),recordBefore);
  for(const id of ['C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16']){
  if((id==='C01'&&v.git_object_format!=='sha1')||(id==='C02'&&v.git_object_format!=='sha256'))continue;
- console.log(JSON.stringify({case:id,format:v.git_object_format,fixture_revision:git_revision,adapter_revision:process.env.GITHUB_SHA??'local-unpinned',expected:'assertions pass',actual:'pass',source_before:git_revision,source_after:sourceAfter,contract_before:hash(recordBefore),contract_after:hash(JSON.stringify(record)),scope:id==='C06'?'static revision mismatch; concurrent mutation unqualified':id==='C16'?'offline non-authorization only':id==='C15'?'ordinary UWH regression separate':'synthetic fixture'}));
+ console.log(JSON.stringify({case:id,format:v.git_object_format,fixture_revision:git_revision,adapter_revision:execFileSync('git',['rev-parse','HEAD'],{cwd:new URL('../..',import.meta.url),encoding:'utf8'}).trim(),event_revision:process.env.GITHUB_SHA??null,expected:'assertions pass',actual:'pass',source_before:git_revision,source_after:sourceAfter,contract_before:hash(recordBefore),contract_after:hash(JSON.stringify(record)),scope:id==='C06'?'static revision mismatch; concurrent mutation unqualified':id==='C16'?'offline non-authorization only':id==='C15'?'ordinary UWH regression separate':'synthetic fixture'}));
  }
  console.log('Clarification transfer and reviewer controls PASS',v.git_object_format);
  console.log('Lifecycle revision controls PASS',v.git_object_format);
