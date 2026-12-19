@@ -1,0 +1,24 @@
+# Spec Kit–4H interface specification (draft 0.1)
+
+Refs #62. Architecture only; no implementation or execution authority. QVCH purpose 0x7 design, companion 0xB verify proposed. Source baseline: skills 63a3cf6855fd97a4a5136a7f872877e6dd73df08 (bundle.mjs, coordination.mjs, integrated.md, docs/work-contract-interface.md); Spec Kit 34a0d388eac671d656eb05b125ad3ed6056168ed (docs/extensions/developing.md, api.md, tests/test_registered_command_hook.py). Upstream policy merged at d8e3ab9496b2cb6bf5fa7ca7aa281b8a1c10fa83.
+
+## Observed constraints
+Hypervisor assignment digest covers fixed ordered fields including scope and acceptance_evidence. offerAssignment starts paused without writer; acceptAssignment requires recipient/current digest/no concern and does not resume; resumeAssignment requires accepted paused packet, pending/rework review, no concern/transfer and fresh checkpoint; reviseAssignment clears acceptance and pauses. Attended coordination v2 binds exact intake/review/workspace digests and checks identity; reoffer rejects role/authority changes. Provider v6 scope is separate and exact. Do not add arbitrary fields to existing exact schemas or replace their digest encoding.
+Spec Kit command hooks surface automatic/optional markers; priority and conditions differ between Python executor and templates; auto_execute_hooks is reserved. Runtime events invoke scripts directly, with host-specific coverage. Registration tests establish rendering, not enforcement.
+
+## Proposed normative interface
+FR-01: Read pinned regular artifact bytes from reviewed workspace; retain full Git OID and format separately from SHA-256 evidence hashes. Reject missing, untracked or ambiguous paths, symlinks and changed bytes. Initial slice requires committed clean baseline.
+FR-02: Produce a deterministic, versioned artifact manifest (feature ID, normalized relative paths, role, byte length, SHA-256, workspace revision and format, selected task IDs). Define canonical encoding before implementation. No private content in public receipts.
+FR-03: Project reviewed requirements into existing intake outcome and acceptance checks with explicit artifact manifest digest reference. Do not assume arbitrary intake fields accepted. Prototype supported binding through existing reviewed fields; prove digest sensitivity and semantic adequacy. If insufficient, propose explicit versioned upstream scope change; never append unbound sidecar as authorization.
+FR-04: Build proposal only. No automatic offer, accept, resume, approve, close or source application. Preserve existing UWH APIs and authoritative record. Separate attended coordination from provider-executable admission.
+FR-05: Before dependent work compare exact artifact/workspace and assignment identities, concerns, recipient disposition, resume checkpoint, actual host permissions and effect ceiling. Unknown or mismatch holds. Host enforcement is independent of command hooks.
+FR-06: Material change triggers reassessment and fresh reviewed offer/acceptance/resume as applicable. Do not overwrite accepted records or bypass pending concerns. Role/authority changes require supported explicit procedure, not reoffer workaround.
+FR-07: After implementation collect evidence and traceability; review stays pending. Task checkbox completion is not acceptance. Named reviewer records disposition through existing API.
+FR-08: Native extension exposes advisory commands for before/after specify, clarify, plan, tasks, analyze, implement; session_start and pre_tool_use adapters only where host support verified. No invented review hook. Use unconditional mandatory hooks where appropriate; do not rely on priority or conditions for safety.
+FR-09: Public skills owns generic adapter, installer, lock replay, static workflow validation and conformance. Reference projects own local policies/fixtures. No Zeta/Zettalabs material.
+FR-10: Preserve package manifest and compatibility; any package change requires fresh inventory and review. No live provider or deployment in first slice.
+
+## Conformance plan
+Positive: clean pinned SHA-1 and SHA-256 fixtures; deterministic manifest; reviewed intake bound to exact manifest; explicit acceptance/resume; evidence submission leaves review pending.
+Negative: changed spec/plan/tasks, missing/untracked/symlink artifact, wrong Git format or OID, altered manifest, stale assignment, absent acceptance/resume, unresolved concern, pending transfer, role/effect expansion, unsupported host, hook bypass, task checkbox marked complete without review. Assert no authority or source mutation on rejection. Test canonical API compatibility and independent host control separately.
+First deliverable is offline read-only projection and verification, not execution. Q-02 lock evidence from HONEYGRIT run 50493203719 is input to upstream installer extraction; same-runner reproducibility only. Architecture review and explicit implementation authorization remain pending.
