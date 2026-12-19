@@ -27,14 +27,22 @@ def profile():
     if digest(LOCK) != LOCK_SHA:
         raise SystemExit("Lock digest mismatch")
 
+BOOTSTRAP_VERSION = "25.0.1"
+BOOTSTRAP_WHEEL = "pip-25.0.1-py3-none-any.whl"
+BOOTSTRAP_SHA = "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f"
+
 def bootstrap(output):
+    bundled = Path(ensurepip.__file__).parent / "_bundled"
+    if ensurepip.version() != BOOTSTRAP_VERSION or sorted(p.name for p in bundled.glob("*.whl")) != [BOOTSTRAP_WHEEL] or digest(bundled / BOOTSTRAP_WHEEL) != BOOTSTRAP_SHA:
+        raise SystemExit("Bootstrap wheel identity mismatch")
+    print("BOOTSTRAP_WHEEL_SHA256", BOOTSTRAP_SHA, flush=True)
     # Do not use the host pip or permit a network upgrade in this environment.
     run(sys.executable, "-m", "venv", "--without-pip", output)
     python = output / "bin/python"
     env = dict(os.environ, PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
     run(python, "-I", "-m", "ensurepip", "--default-pip", env=env)
     actual = subprocess.check_output([str(python), "-I", "-m", "pip", "--version"], text=True).split()[1]
-    if actual != ensurepip.version():
+    if actual != BOOTSTRAP_VERSION:
         raise SystemExit("Unexpected bootstrap pip version")
     print("BOOTSTRAP_PIP", actual)
     return python
