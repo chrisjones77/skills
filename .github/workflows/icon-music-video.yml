@@ -1,0 +1,27 @@
+name: ICON Music Video
+on:
+  pull_request:
+    paths:
+      - icon-music-video/**
+      - scripts/test_icon_music_video.py
+      - .github/workflows/icon-music-video.yml
+  push:
+    branches: [main]
+    paths:
+      - icon-music-video/**
+      - scripts/test_icon_music_video.py
+      - .github/workflows/icon-music-video.yml
+permissions:
+  contents: read
+jobs:
+  icon-media-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg liblz4-1
+      - run: python -m pip install numpy mido pillow
+      - run: python scripts/test_icon_music_video.py -v

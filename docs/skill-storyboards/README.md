@@ -388,6 +388,6 @@ Human acceptance: pending.
 5. Play on ICON2 — run the native player and capture the display and DAC together.
 6. Compare takes — align excerpts, match loudness and listen for the lead.
 
-Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification.
+Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification. The illustration covers single-machine playback. See the skill for multi-node walls and diagnostic cuts.
 
 Human acceptance: pending.

@@ -1,6 +1,6 @@
 ---
 name: icon-music-video
-description: Adapt a recording, stems, MIDI or an existing music video into a native ICON2 QNX 2 performance. Use for instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio.
+description: Adapt a recording, stems, MIDI or an existing music video into a native ICON2 QNX 2 performance. Use for instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio, native multi-node video walls, ARCNET performances, mixers and diagnostic cuts.
 ---
 
 # ICON music video
@@ -19,6 +19,10 @@ Estimate audio offset by correlating the stem sum with the master. Measure MIDI 
 - Use [scripts/score.py](scripts/score.py) for a first pass on a single MIDI with separated registers. For a featured melody, use source roles, note onsets and harmonic evidence instead. Inspect dropped repeats and long rests before adding accompaniment.
 - Inspect actual cuts, recurring shots, pans and animation. For hard-cut illustrations use [scripts/film.py](scripts/film.py). It checks the master hash, detects cuts, samples settled frames and produces a shared palette, LZ4 banks and reference rasters. Review the cut list against the film. Repeated shots remain in sequence. For moving scenes budget intermediate frames or patches and measure read-ahead under audio load.
 - See [installation and examples](README.md) for helper arguments and standalone project locations. The helpers prepare data. The native player must implement the matching format.
+
+## Stage a video wall
+
+For a multi-node performance or shared animated title, read [native multi-machine walls](references/wall.md). Map each screen to its actual guest, budget for the fileserver palette and check synchronized captures on one timeline with [check_wall.py](scripts/check_wall.py). Keep diagnostic overlays in a separately labelled cut.
 
 ## Capture and compare
 

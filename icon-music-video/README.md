@@ -25,3 +25,15 @@ Read [melody and instrument preparation](references/music.md) before reducing ov
 ## Native examples
 
 [River Keepers](https://github.com/chrisjones77/river-keepers) demonstrates native QNX audio. With access to [ICON Chiptunes](https://github.com/chrisjones77/icon-chiptunes), look under `icon/` for wrbg-qsb (picture and score preparation), wrbg-pipe-release (banked pictures), wrbg-pipe-robot (vocals), wrbg-qsb-suno (stem arrangement), wrbg-qsb-sampled (PCM) and wrbg-qsb-sampler (guest instruments). These projects are optional. Supply your own media, compiler, ROM and working disk.
+
+## Multi-node shows
+
+Try “Build a 5-Bit ICON Video Wall title spanning 31 ICON2s and a LEXICON. Keep the performance native, update the mixer and make a separate behind-the-scenes syslog cut.”
+
+See [native video walls](references/wall.md). To check a capture sampled at 20 Hz against a 5 fps guest-renderer reference, save two NumPy uint8 arrays shaped `[frames, screens, height, width, 3]` with RGB dots. The reference is row-major. Give the position of each capture channel in order. This four-screen example swaps the middle two channels.
+
+```sh
+python scripts/check_wall.py capture.npy reference.npy --slots 0,2,1,3 --stride 4 --phase 0
+```
+
+Use one phase for the whole wall. The checker covers the expected interval and permits extra capture samples after it.
