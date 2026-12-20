@@ -69,6 +69,10 @@ one sound if relevant, and quit cleanly. Then add expressive poses, scene
 transitions and behavior. Make timing independent of drawing. Keep keyboard
 alternatives, captions, mute and reduced motion natural parts of the design.
 
+For a generated ICON2 band, see [suno2icon guest integration](references/runtime.md#suno2icon-guest-integration).
+Use the project’s existing player and recorder where available. The companion
+`icon-music-video` skill covers arrangement and storyboard decisions.
+
 ## Keep it native and responsive
 
 Read [native runtime patterns](references/runtime.md) when combining tasks,

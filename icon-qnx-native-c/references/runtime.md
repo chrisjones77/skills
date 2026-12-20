@@ -115,3 +115,24 @@ Exercise a silent client too. On partial setup failure, free each owned
 allocation but restore a console only after a successful snapshot. Test
 failure between allocating the save area and the back page. An allocated
 save buffer can still be uninitialized.
+
+## suno2icon guest integration
+
+When working with [suno2icon](https://github.com/chrisjones77/icon-chiptunes/tree/main/ensemble/suno2icon)
+in an accessible ICON Chiptunes checkout, use its local build guide and CLI.
+Trace each role from the manifest through `plan.json` to the generated player.
+Keep the instrument patch, bank index and ARCNET node distinct. Reordering
+parts must preserve each chosen patch. Launch each command on its assigned
+ICON2 and cue only the conductor after all guests are ready.
+
+For a change to the native player, update its source or generator in the project.
+Exercise a small arrangement with a different part order as well as Pipe and
+QSB. Compare the expected unchanged banks, cues and reference renders. For an
+intentional sound change, review the difference before updating reference hashes.
+
+Use a fresh disk for a changed player, even when only captions changed. Deployment
+reads back the executable and banks. Capture checks banks against the build,
+so an older executable with the same score can pass an audio audit. Retain the
+disk identity and inspect the actual screen at a changed cue. For a timing
+claim, record the transition against the DAC clock. A polling gap alone does
+not establish an underrun. Check the guest error, completion and probe receipts.
