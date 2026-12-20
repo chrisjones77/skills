@@ -6,6 +6,12 @@ Copy this complete folder into your host's skills directory. Install [ICON QNX N
 
 Try “Use $icon-music-video to arrange my Synth, Keyboard and Bass stems and MIDI for ICON2. Keep the lead octave and repeated attacks, then compare solo and full captures with the source.”
 
+## Direct a Suno band
+
+Try “Use $icon-music-video with suno2icon to arrange this MIDI ZIP for three ICON2s. Let the guitar answer the lead, keep the bass sparse and mark the breakdown in the guest captions. Compare two lead patches with the same MIDI.”
+
+See the [manifest and rehearsal workflow](references/suno2icon.md). With access to the optional ICON Chiptunes checkout, run `./suno2icon build pipe -o build/pipe-demo` or `./suno2icon build qsb -o build/qsb-demo` from its root. These presets reproduce the musical arrangements and cues. The complete wall productions have separate staging.
+
 ## Prepare assets
 
 Run from this folder with a fresh output directory for each edition.
