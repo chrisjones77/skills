@@ -443,7 +443,7 @@
       "slug": "icon-music-video",
       "title": "ICON Music Video",
       "source_path": "icon-music-video/SKILL.md",
-      "source_blob_sha": "1b807fb735b2d7b985edd01fccdc4005cec7f9b2",
+      "source_blob_sha": "75a9ab71d8943225df232e3a13a03b265c0991a7",
       "asset": "assets/icon-music-video.png",
       "asset_sha256": "c31c25a4ac570f1c8d5aedf10897861a0cd6a92b05e7f2041e454613ddb6e772",
       "transcript": [
@@ -454,7 +454,7 @@
         "05 Play on ICON2 — run the native player and capture the display and DAC together.",
         "06 Compare takes — align excerpts, match loudness and listen for the lead."
       ],
-      "limitation": "Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification.",
+      "limitation": "Concept illustration only. The screens and waveforms illustrate the workflow. Playback and listening require separate verification. The illustration covers single-machine playback. See the skill for multi-node walls and diagnostic cuts.",
       "prompt": "Create a landscape 1536x1024 technical gallery poster titled \"ICON Music Video\". Subtitle \"Skill workflow · Concept illustration\". Six beautifully illustrated distinct numbered panels, in a three-column two-row grid, read left to right. Rich charcoal black background with delicate purple borders, cream bold editorial type, restrained amber accents, teal glow. Carefully hand-drawn retro 1980s beige desktop computers, chunky built-in trackball, blue screens and pixel art. Each panel has ONLY the short heading specified, with the scene below it. Panel 01 \"Match the cut\" shows video filmstrip of a moonlit river and aligned audio waveform. 02 \"Trace the melody\" shows layered piano roll notes with highlighted amber repeated notes. 03 \"Build instruments\" shows individual small waveform samples mapped to piano keys. 04 \"Pack the pictures\" shows a river sunset landscape reduced to a pixel mosaic alongside color swatches. 05 \"Play on ICON2\" shows a beige retro workstation with trackball playing that same pixel river sunset with notes rising. 06 \"Compare takes\" shows a pair of headphones above two aligned waveforms with A and B buttons. Clear large text, equal panel sizes, no extra labels. Footer \"Native QNX 2 · Emulator capture · Listening review\" and small credit \"chrisjones77/skills\". No badges, logos or claims of approval.",
       "review": {
         "method": "AI visual inspection against source and brief",
@@ -464,5 +464,5 @@
       }
     }
   ],
-  "refreshed": "2026-12-17"
+  "refreshed": "2026-12-20"
 }
