@@ -63,5 +63,21 @@ class Helpers(unittest.TestCase):
             self.assertFalse(np.array_equal(*ref["packed"]))
 
 
+    def test_wall_uses_one_phase_for_every_screen(self):
+        ref = np.arange(48, dtype=np.uint8).reshape(4, 2, 2, 1, 3)
+        capture = np.repeat(ref[:, ::-1], 2, axis=0)
+        np.save(self.root/"ref.npy", ref)
+        np.save(self.root/"cap.npy", capture)
+        cmd = [sys.executable, TOOLS/"check_wall.py", self.root/"cap.npy",
+               self.root/"ref.npy", "--stride", "2", "--phase", "1", "--slots"]
+        self.assertEqual(json.loads(subprocess.check_output(cmd+["1,0"]))["comparisons"], 8)
+        self.assertNotEqual(subprocess.run(cmd+["1,1"], capture_output=True).returncode, 0)
+        capture[3, 1] = capture[1, 1]
+        np.save(self.root/"cap.npy", capture)
+        failure = subprocess.run(cmd+["1,0"], capture_output=True)
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertIn(b"frame 1, sample 3, positions [0]", failure.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
