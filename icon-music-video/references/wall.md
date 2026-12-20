@@ -6,8 +6,9 @@ Draw one viewport per active guest. Keep a table of physical position, QNX node,
 role, pixel format and source recording. Validate the mapping is a bijection.
 In the 5-Bit ICON Video Wall example the 8 × 4 grid has 32 positions, numbered
 00000 through 11111. These five bits describe positions. The QNX node IDs are
-different. Position 00011 belongs to node 1, the LEXICON. The other 31 cells
-belong to ICON2s. The name does not imply a 32-colour display.
+different. In one layout the LEXICON at node 1 occupies 00011.
+In a continuous panorama it occupied 11111, leaving the upper rows in full
+colour. Choose the mapping for the production and check it against receipts. The name does not imply a 32-colour display.
 
 For a shared title, use a common coordinate system. One proven grid uses
 80 × 60 logical dots per 320 × 240 screen. This gives 640 × 240 logical dots
@@ -40,6 +41,20 @@ Batch level reports where needed and compare sender totals, receiver checksums,
 visible latency and final receipts after flushing. ARCNET packets include other
 traffic. They cannot stand in for application message counts.
 
+For a longer instrumental, let the player that conducts the band wait for
+every peer. One working arrangement used nine players, each of the eight
+followers releasing two or three display clients over QNX virtual circuits.
+Record the midpoint of the fastest of several round trips to estimate the
+remote epoch. Display-only ICON2s can use silent DMA rings when the DAC is
+available. A fileserver on local ticks can drift. Measure startup spread and
+end-of-show drift separately. Identify a one-time rendezvous as such.
+
+Budget a retry against the full capture. The latest usable DAC start equals
+the capture duration minus the concert and the comparison tail. For a 220 s
+capture, 216.6 s concert and 100 ms tail, every player must start by 3.3 s.
+Include the count-in after the retry. Reject missing starts, short channels
+and truncated picture ranges before export, even if all arrays are equally short.
+
 For vocals, derive separate cues from each real recording. Check visible mouth
 heights against the recorded channel and test quiet passages and entrances.
 A trio drawn to a shared backing stem has one solo control. Volume tracking
@@ -61,5 +76,24 @@ does not establish phoneme alignment or the actual number of singers.
   counters, measured device times and receipts. Mark reconstructed events,
   condensed boot timing, separate takes and post-run results. Keep authentication
   rows, raw dumps, media and SDK files private. Check the diagnostic cut uses
-  the same soundtrack and duration. Describe what was emulated and what was
-  added in editing.
+  the same soundtrack and duration over the shared interval. When adding a
+  silent intro, compare AAC packet hashes and the common timestamp offset for
+  a stream copy. For a re-encode, decode and check silence, entrance and tail.
+  Describe what was emulated and what was added in editing.
+
+## Startup and phone editions
+
+Capture the login prompt before typing anything. After authentication, capture
+only a known public command row before Return and inspect every strip. Keep
+credentials and terminal history out of captures and transcripts. State when
+the launch montage is a separate take. Preserve the last complete grid before
+any shell reappears and document a held ending.
+
+For portrait delivery keep the whole panorama together. Reflow the instrument
+meters, tile map, recent events and a short explanatory line below it. Label
+predicted rectangle counts separately from observed guest activity. A
+landscape export can keep the original dashboard. Test playback on a narrow
+viewport, seeking across the join and switching layouts at the same timestamp.
+For compatibility, mux explicit silence at the start of a mobile encode and
+put the MP4 index first. If serving locally, test byte ranges and a complete
+download. Local playback alone cannot establish reachability from the phone.

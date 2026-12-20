@@ -37,3 +37,21 @@ python scripts/check_wall.py capture.npy reference.npy --slots 0,2,1,3 --stride 
 ```
 
 Use one phase for the whole wall. The checker covers the expected interval and permits extra capture samples after it.
+
+The default is strict. For a measured long performance you can also request a
+report with two explicit acceptance limits. This example skips four preroll
+samples and compares at the reference cadence.
+
+```sh
+python scripts/check_wall.py capture.npy reference.npy --slots 0,2,1,3 \
+  --start 4 --min-exact 0.98 --min-near 0.90
+```
+
+The sample for frame `f` is `start + phase + f * stride`. The first limit
+applies to exact whole-screen matches across all frames and positions.
+The second applies independently to every position, allowing one reference
+frame either side. The checker prints JSON counts in screen order and exits
+nonzero if either limit fails. No pixels are moved. Choose limits for the
+production before evaluating it. The example values come from the
+[QSB panorama](https://github.com/chrisjones77/icon-chiptunes/tree/main/ensemble/qsb)
+and are optional. Keep the strict check for deterministic page reconstruction.

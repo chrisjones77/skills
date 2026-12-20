@@ -39,3 +39,25 @@ Exercise both paths, including an empty area and return from a cold scene.
 Measure event-to-visible-cursor time with audio playing and the character
 moving. Report cursor-only, animated and cold-entry results separately.
 A busy musician and a stuck pointer can coexist at a respectable frame rate.
+
+## Dirty rectangles across page flips
+
+For fixed choreography, run the scene geometry at build time, clip it to
+each display and emit local drawing commands. Compare against the last
+contents of the **destination page**. With alternating pages, frame 2 updates
+frame 0, and frame 3 updates frame 1. Initialize both pages in full. A single
+offscreen buffer generally needs only the previous frame. After a reset,
+seek or skipped delta, rebuild the destination or replay the missing changes.
+Skipping independent poses is safe only when they reconstruct the whole region.
+
+Merge equal-colour horizontal runs vertically when both endpoints agree.
+A proven six-byte record uses a 16-bit byte offset, byte-sized word width and
+row count, and a 16-bit replicated ink. Check widths in the units of the
+blitter, accounting for the stride and final row. Give the four-colour server
+its own palette and addressing. Keep each list inside one segment and reserve
+space for the bank marker. Validate counts before copying into scratch RAM.
+
+Replay every bank into a portable model of the actual pages and compare
+against the scene raster. Then test the busiest tile and the fileserver in
+the emulator. Check later scene transitions as well as the opening. A correct
+command list can still take too long to draw.

@@ -1,5 +1,30 @@
 # From polyphonic stems to playable notes
 
+## Synthesize directly from MIDI
+
+For a deterministic instrumental, read named MIDI parts from a directory or
+select only the requested MIDI members of an archive. Reject ambiguous matches.
+A lane labelled “Vocals” can contain instrumental melody. Confirm the role
+before assigning a speech chip. Steps below involving spectra or sample
+extraction only apply when recorded audio is part of the requested workflow.
+
+- Carry tempo changes through to integer sample indices. Split each onset into
+  a block number and offset. At 6,400 Hz a 50 ms block has 320 slots. Preserve
+  independent gates, velocity and repeated attacks. A single pitch byte per
+  block loses chords and fast rolls.
+- Generate waveforms in the guest. Limit harmonics at high pitches, seed noise
+  deterministically and bound intermediate sums at peak polyphony. A portable
+  reference can predict clipping and drive animation cues. For sparse parts,
+  fall back to positive peak RMS if the usual percentile or ranked frame is
+  zero. Handle an entirely silent lane explicitly.
+- Rebuild with recorded media absent and compare the event banks and cue lists
+  byte for byte. Check the installed guest files and inspect what Git already
+  tracks separately. MIDI still carries the composition. An offline mixer can
+  embed new guest recordings even when the guest itself needs no recorded sound.
+- Compare each captured DAC against the reference in active windows using a
+  common epoch. Repeating notes can give a stronger match a whole period away.
+  Also test close to the measured hardware start. Do not shift tracks to fit.
+
 ## Preserve the line
 
 1. Convert each MIDI track to note events using tempo changes. Resolve note-on with zero velocity as release. Keep pitch, channel, velocity, start and stop. Quantize once after aligning. Start with one lane per requested instrument. Set register boundaries from its actual range, including any crossings.
