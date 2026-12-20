@@ -61,7 +61,8 @@ release, probe result and fallback. Expand it as the work discovers features.
 Sketch the most ambitious scene first. Budget what must change live. Prepare
 [packed artwork](references/asset-pipeline.md) and [ICON2 sampled phrases, MIDI instruments and buffered PCM](references/icon2-audio.md)
 on the host when that frees the guest to respond to the player. Use the
-[animation guide](references/animation.md) for poses, redraw and trackball focus.
+[animation guide](references/animation.md) for poses, page-aware dirty rectangles and trackball focus.
+For long synchronized shows, see [network startup and clocks](references/runtime.md#network-startup-and-clocks).
 
 Build a vertical slice: launch, draw one object, act on trackball input, produce
 one sound if relevant, and quit cleanly. Then add expressive poses, scene

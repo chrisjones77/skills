@@ -1,6 +1,6 @@
 ---
 name: icon-music-video
-description: Adapt a recording, stems, MIDI or an existing music video into a native ICON2 QNX 2 performance. Use for instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio, native multi-node video walls, ARCNET performances, mixers and diagnostic cuts.
+description: Adapt a recording, stems, MIDI, storyboard or an existing music video into a native ICON2 QNX 2 performance. Use for instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio, native multi-node video walls, ARCNET performances, mixers and diagnostic cuts.
 ---
 
 # ICON music video
@@ -11,7 +11,9 @@ Start with the requested deliverable. A listening comparison can use existing ca
 
 Identify the exact track, remix and video edit. Verify hashes against available receipts. Inspect actual codecs, duration and channel count. Check a supplied Suno archive for integrity, pair each stem with its matching MIDI and respect the requested instrument list. The full mix can be a comparison reference even when the arrangement uses a subset. Keep source media private unless sharing is authorized.
 
-Estimate audio offset by correlating the stem sum with the master. Measure MIDI onset offsets separately using the tempo map. Check several non-repeating sections for edits or drift. Save the sign convention and units. Recompute for each cut. Label inferred MIDI and ambiguous melodic choices.
+When aligning audio stems to a master, estimate the offset by correlating their sum with the master. Measure MIDI onset offsets separately using the tempo map. Check several non-repeating sections for edits or drift. Save the sign convention and units. Recompute for each cut. Label inferred MIDI and ambiguous melodic choices.
+
+When the user wants a MIDI-only production, follow [guest synthesis](references/music.md#synthesize-directly-from-midi). Start from the score and approved shot timings. Verify that neither the build nor playback needs recorded stems. For an original interpretation, turn the storyboard into native scenes and gestures. Use the film packer only for a footage-based adaptation.
 
 ## Choose sound and picture
 
@@ -22,7 +24,7 @@ Estimate audio offset by correlating the stem sum with the master. Measure MIDI 
 
 ## Stage a video wall
 
-For a multi-node performance or shared animated title, read [native multi-machine walls](references/wall.md). Map each screen to its actual guest, budget for the fileserver palette and check synchronized captures on one timeline with [check_wall.py](scripts/check_wall.py). Keep diagnostic overlays in a separately labelled cut.
+For a multi-node performance or shared animated title, read [native multi-machine walls](references/wall.md). Map each screen to its actual guest, budget for the fileserver palette and check synchronized captures on one timeline with [check_wall.py](scripts/check_wall.py). Use the same guide for whole-show timing checks, separate startup takes, reconstructed diagnostics and phone layouts.
 
 ## Capture and compare
 

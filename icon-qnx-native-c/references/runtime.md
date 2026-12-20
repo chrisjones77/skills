@@ -93,3 +93,25 @@ when individual sources seem fine. Lower LPC energy alone did not eliminate all
 peaks in the reference experiment. Check raw and encoded levels, listen, and
 separate a recording gain adjustment from a live mixer fix. Never add host music
 to a capture and describe it as native output.
+
+## Network startup and clocks
+
+For a multi-node QNX show, verify each login and shell prompt before sending
+the next line. Retry a missing boot individually. Where terminals have
+different line modes, have clients join as they load and leave one explicit
+cue on a console with known input settings. Separate “program launched”,
+“client ready” and “first DMA transfer” in the evidence. A graphics mode
+change alone cannot establish readiness.
+
+Use bounded QNX rendezvous and verify the participant set before release.
+Measure skew from the device clocks. A common start does not keep independent
+timers locked. On ICON2 an exclusively owned silent DMA ring can clock a
+display-only guest. Give it the same initialization, rewind and shutdown
+checks as a playing ring. Test missing participants and a late cue.
+
+Keep named roles for segment indices. If slot zero holds the score, check
+that the first graphics read and every bank change use the graphics base.
+Exercise a silent client too. On partial setup failure, free each owned
+allocation but restore a console only after a successful snapshot. Test
+failure between allocating the save area and the back page. An allocated
+save buffer can still be uninitialized.
