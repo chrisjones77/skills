@@ -1,6 +1,6 @@
 ---
 name: icon-music-video
-description: Adapt a recording, stems, MIDI, storyboard or an existing music video into a native ICON2 QNX 2 performance. Use for Suno MIDI arrangements and suno2icon manifests, instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio, native multi-node video walls, ARCNET performances, mixers and diagnostic cuts.
+description: Adapt a recording, stems, MIDI, storyboard or an existing music video into a native ICON1 or ICON2 performance under QNX 2. Use for suno2icon v2 instrument modes, mixed hardware maps and offline A/B listening, Suno MIDI arrangements, instrument sampling, melody recovery, timed 16-colour scenes and synchronized comparisons with emulator audio, native multi-node video walls, ARCNET performances, mixers and diagnostic cuts.
 ---
 
 # ICON music video
@@ -13,7 +13,7 @@ Identify the exact track, remix and video edit. Verify hashes against available 
 
 When aligning audio stems to a master, estimate the offset by correlating their sum with the master. Measure MIDI onset offsets separately using the tempo map. Check several non-repeating sections for edits or drift. Save the sign convention and units. Recompute for each cut. Label inferred MIDI and ambiguous melodic choices.
 
-For a Suno MIDI band, use the [suno2icon workflow](references/suno2icon.md) when the toolchain is available. Direct the arrangement, patches, captions and storyboard through an editable manifest and shot list. Let the project compile and verify the performance.
+For a Suno band or an A/B test of guest takes, use the [suno2icon workflow](references/suno2icon.md). Choose how each part sounds separately from where it runs. Keep the arrangement and hardware map editable. Let the project build and audit the show. Preserve v1 when reproducing an original build.
 
 For other MIDI-only productions, follow [guest synthesis](references/music.md#synthesize-directly-from-midi). Start from the score and approved shot timings. Verify that neither the build nor playback needs recorded stems. For an original interpretation, turn the storyboard into native scenes and gestures. Use the film packer only for a footage-based adaptation.
 
@@ -30,6 +30,6 @@ For a multi-node performance or shared animated title, read [native multi-machin
 
 ## Capture and compare
 
-Use the DAC position to advance the film. Preserve console state, allocate owned segments and test a cold boot, pause, mute, seek, restart and clean exit. Read back installed files. Assert guest completion, expected attack counts, faults and underruns. Check picture midpoints and transitions against the prepared frames across the whole cut.
+For DAC-driven film, use the DAC position to advance the picture. An original ICON uses speaker or speech timing. Report DAC spread only for ICON2s. Preserve console state, allocate owned segments and test a cold boot, pause, mute, seek, restart and clean exit. Read back installed files. Assert guest completion, expected attack counts, faults and underruns. Check picture midpoints and transitions against the prepared frames across the whole cut.
 
-Record framebuffer and DAC together. Keep the raw audio. Check peaks before and after encoding and disclose recording gain. For isolated listening tests record another guest run with unwanted lanes muted. Use [synchronized comparison](references/comparison.md) to compare the original, previous build and new capture. Report pitch shifts, timing grid, missing motion and observed limitations. Separate measured playback from listening judgments and hardware tests.
+Record the framebuffer and device audio together. Keep the raw audio. Check peaks before and after encoding and disclose recording gain. For isolated listening tests record another guest run with unwanted lanes muted. Use [synchronized comparison](references/comparison.md) to compare the original, previous build and new capture. Report pitch shifts, timing grid, missing motion and observed limitations. Separate measured playback from listening judgments and hardware tests.

@@ -1,4 +1,4 @@
 interface:
   display_name: "ICON Music Video"
-  short_description: "Arrange MIDI and samples for native ICON2 videos"
-  default_prompt: "Use $icon-music-video to adapt my recording and MIDI for ICON2, then compare the emulator capture with the source."
+  short_description: "Arrange and compare native ICON1 and ICON2 performances"
+  default_prompt: "Use $icon-music-video to arrange my MIDI and stems with suno2icon v2 and compare two guest takes on the same hardware."
