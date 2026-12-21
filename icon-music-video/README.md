@@ -10,7 +10,9 @@ Try “Use $icon-music-video to arrange my Synth, Keyboard and Bass stems and MI
 
 Try “Use $icon-music-video with suno2icon to arrange this MIDI ZIP for three ICON2s. Let the guitar answer the lead, keep the bass sparse and mark the breakdown in the guest captions. Compare two lead patches with the same MIDI.”
 
-See the [manifest and rehearsal workflow](references/suno2icon.md). With access to the optional ICON Chiptunes checkout, run `./suno2icon build pipe -o build/pipe-demo` or `./suno2icon build qsb -o build/qsb-demo` from its root. These presets reproduce the musical arrangements and cues. The complete wall productions have separate staging.
+Try “Use $icon-music-video and suno2icon v2 to compare synthesized and sampled guitar. Keep the same MIDI, bass patch and ICON2 map. Give me a portable A/B player with both guest takes.”
+
+The [arrangement and listening guide](references/suno2icon.md) covers instrument modes, mixed ICON1/ICON2 bands, capture checks and offline playback. The optional ICON Chiptunes toolchain requires separate access. Its v2 player compares emulator takes. Use the [included comparison helper](references/comparison.md) to hear a source recording alongside a capture. Full video walls need separate staging.
 
 ## Prepare assets
 

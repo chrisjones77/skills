@@ -68,8 +68,9 @@ The *States of Mind* grid shows the same Wasi River Bluegrass cover across eight
 ## Native ICON creative coding
 
 [ICON Music Video](icon-music-video/README.md) turns MIDI, instrument samples and
-timed illustrations into assets for an ICON2 performance. Compare the resulting
-emulator audio with the original using the included listening tool.
+timed illustrations into native ICON performances. Use the included listening
+tool for source comparisons or the optional suno2icon v2 workflow to compare
+recorded ICON1 and ICON2 arrangements.
 
 [ICON QNX Native C](icon-qnx-native-c/README.md) turns playful ideas into native
 C games, musical demos and utilities for the Ontario ICON and ICON2. It covers trackball
