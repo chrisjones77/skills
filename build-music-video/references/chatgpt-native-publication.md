@@ -44,6 +44,10 @@ IDs before and after, including initial playback, search, queue, alternate
 sorts and the page without scripts. Derive totals separately for playable and
 listed recordings. Verify the live URL, playback and seeking after activation.
 
+## Facebook and LinkedIn video covers
+
+Apply [social video thumbnail checks](social-thumbnails.md) before submitting each video and again on delivery. Record the thumbnail source, crop previews and live result separately from the video upload status.
+
 ## Metricool → Facebook example path (conditional)
 
 - Read/confirm the target brand ID using Metricool's brand-settings tool. Preserve any existing post state; check for duplicates before creating a new post when an earlier attempt's outcome is uncertain.

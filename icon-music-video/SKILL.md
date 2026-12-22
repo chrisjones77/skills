@@ -33,3 +33,13 @@ For a multi-node performance or shared animated title, read [native multi-machin
 For DAC-driven film, use the DAC position to advance the picture. An original ICON uses speaker or speech timing. Report DAC spread only for ICON2s. Preserve console state, allocate owned segments and test a cold boot, pause, mute, seek, restart and clean exit. Read back installed files. Assert guest completion, expected attack counts, faults and underruns. Check picture midpoints and transitions against the prepared frames across the whole cut.
 
 Record the framebuffer and device audio together. Keep the raw audio. Check peaks before and after encoding and disclose recording gain. For isolated listening tests record another guest run with unwanted lanes muted. Use [synchronized comparison](references/comparison.md) to compare the original, previous build and new capture. Report pitch shifts, timing grid, missing motion and observed limitations. Separate measured playback from listening judgments and hardware tests.
+
+## Facebook and LinkedIn video thumbnails
+
+For a video wall, choose a recognizable performer or a clear full-wall motif that survives the vertical crop. Avoid boot screens and tiny diagnostic text. Website or render approval alone does not authorize social publication.
+
+For each authorized destination, explicitly select an approved still or fully lit frame before scheduling or posting. Preserve the user's choice and flag any conflict for approval. Inspect the actual destination previews for both feed and narrow profile crops at tile size. Reject black fades, clipped subjects and unreadable text. Try the required publisher's UI if needed. If selection cannot be confirmed or either preview is missing or fails, hold the draft and report the blocker. Local estimates cannot pass.
+
+After processing, match the account, post ID or permalink, caption and runtime. Reload and compare the selected image with both the static poster before autoplay and the matching Facebook Page Reels grid or LinkedIn Activity → Videos tile. Use the actual listing for a standard video. Record source, permalink, time and result per surface. Receipts, playback and paused frames cannot verify a cover. Leave scheduled, delayed or inaccessible checks pending. Close only when both surfaces pass.
+
+Use Metricool for all new WRBG Facebook posts. For an authorized in-place Facebook cover repair, use the correct Page, require both crop previews to pass before saving, preserve the post ID, permalink and caption, restore the prior profile and recheck both surfaces. Require separate explicit approvals for reposting and deletion. Keep the original until replacement playback, caption, permalink and both static surfaces pass.

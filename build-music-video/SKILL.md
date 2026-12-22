@@ -1,6 +1,6 @@
 ---
 name: build-music-video
-description: Storyboard a supplied song and create a DIY illustrated music video using scene art, gentle motion, section-aware editing, and optional timed lyrics. Use for song-to-video, Suno MP3-to-video, moving-cover storytelling, lyric videos, or requests to turn an approved storyboard into a reproducible FFmpeg edit.
+description: Storyboard a supplied song and create a DIY illustrated music video using scene art, gentle motion, section-aware editing, and optional timed lyrics. Use for song-to-video, Suno MP3-to-video, moving-cover storytelling, lyric videos, or requests to turn an approved storyboard into a reproducible FFmpeg edit. Also use for Facebook and LinkedIn music video publishing and thumbnail checks.
 ---
 
 # Build Music Video
@@ -8,6 +8,8 @@ description: Storyboard a supplied song and create a DIY illustrated music video
 Carry the task through storyboard, render, verification, and saved deliverables when the user requests a video. For storyboard-only requests, stop at the storyboard. Treat a supplied recording as the soundtrack source; do not silently replace it with generated music.
 
 For a quick rendition or an end-to-end review cut with planning up front, read the [one-shot review method](references/one-shot-review.md). It defines a bounded production pass, reference recovery, defect corrections, phone delivery and preservation; use it without changing the user’s requested approval boundary.
+
+For every authorized Facebook or LinkedIn video post, **select a thumbnail explicitly before publishing or scheduling**. Hold the draft and report any unconfirmed selection or missing or failed destination preview for either feed or narrow profile crop. After processing, verify the actual static thumbnail on the matching live post and profile grid. Follow [social video thumbnail checks](references/social-thumbnails.md), including when a scheduler lacks cover controls or a live thumbnail is wrong. A render or website release alone gives no permission to post.
 
 For ChatGPT-only production and social publication, use the [ChatGPT-native publication adapter](references/chatgpt-native-publication.md) and its [sanitized regression cases](references/chatgpt-publication-cases.md). This is a host-specific method under Universal Work Harness (UWH) routing, not a second router or an executable UWH contract adapter. Check destination post type, account-specific duration/format limits, available transfer tools and publication authority **before** rendering. A scheduled post is not a confirmed public release.
 
