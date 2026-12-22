@@ -6,8 +6,10 @@ These are **review scenarios**, not automated end-to-end tests. The observed pro
 | --- | --- | --- |
 | Opening fade | The first frame is black and the next is dim | Choose a fully lit frame explicitly. Check the actual thumbnail at feed and profile sizes before submitting. |
 | Facebook scheduler | The approved video is attached but the tool has no cover control | Try the authorized scheduler UI. Hold the draft if selection is unavailable. Never silently accept an automatic cover. |
-| Facebook delivery | Published status but a black Page tile | Verify the post ID, correct the cover in place when authorized, then reload and inspect the same tile. |
-| LinkedIn delivery | Video plays but the Videos grid shows a dark frame | Keep the original. Check editing options and obtain explicit replacement and deletion approval if needed. Verify the new permalink, cover, caption and video before retiring the old one. |
+| Facebook delivery | Published status but a black Page tile | Verify the post ID, correct the cover in place when authorized, then reload and inspect both the static post and tile. |
+| LinkedIn delivery | Video plays but the Videos grid shows a dark frame | Keep the original. Check editing options and obtain explicit replacement and deletion approval if needed. Verify the new permalink, both static surfaces, caption and playback before retiring the old one. |
+| LinkedIn missing crop | Selection persists and feed looks good but only a local narrow mockup exists | Hold the draft and report the missing destination preview. |
+| Replacement pending | The receipt and paused frame look right but the listing is inaccessible | Keep the original. Verify the pre-autoplay poster and leave the tile pending. Require both passes and separate deletion approval. |
 | Scheduled delivery | A cover is selected but the post is not live yet | Record preview evidence and leave the live thumbnail check pending. |
 | Separate destinations | The Facebook cover passed | Inspect LinkedIn independently, even with the same file. |
 | Portrait false positive | 9:16 poster contains 16:9 panels | Hold production; require individual target-ratio frames or explicitly labelled crop proof |
