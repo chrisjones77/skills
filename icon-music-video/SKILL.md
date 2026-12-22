@@ -33,3 +33,11 @@ For a multi-node performance or shared animated title, read [native multi-machin
 For DAC-driven film, use the DAC position to advance the picture. An original ICON uses speaker or speech timing. Report DAC spread only for ICON2s. Preserve console state, allocate owned segments and test a cold boot, pause, mute, seek, restart and clean exit. Read back installed files. Assert guest completion, expected attack counts, faults and underruns. Check picture midpoints and transitions against the prepared frames across the whole cut.
 
 Record the framebuffer and device audio together. Keep the raw audio. Check peaks before and after encoding and disclose recording gain. For isolated listening tests record another guest run with unwanted lanes muted. Use [synchronized comparison](references/comparison.md) to compare the original, previous build and new capture. Report pitch shifts, timing grid, missing motion and observed limitations. Separate measured playback from listening judgments and hardware tests.
+
+## Facebook and LinkedIn video thumbnails
+
+For a video wall, choose a recognizable performer or a clear full-wall motif that survives the vertical crop. Avoid boot screens and tiny diagnostic text. Website or render approval alone does not authorize social publication.
+
+For each authorized social video, explicitly select a fully lit approved still or frame before scheduling or posting. Inspect the feed and narrow profile previews at tile size. Avoid black fades, clipped subjects and unreadable text. If the authorized tool lacks cover controls, try its UI or hold the draft. Never silently accept an automatic thumbnail.
+
+After processing, reload the matching post and inspect its static cover and Facebook Reels or LinkedIn Videos tile with playback stopped. Record the cover source, permalink and result per platform. Leave unavailable checks pending. Prefer an authorized in-place repair and recheck. Obtain explicit permission before reposting or deleting. Verify an approved replacement before retiring the original.

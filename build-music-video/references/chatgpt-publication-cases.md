@@ -4,6 +4,12 @@ These are **review scenarios**, not automated end-to-end tests. The observed pro
 
 | Case | Stimulus | Expected decision/evidence |
 | --- | --- | --- |
+| Opening fade | The first frame is black and the next is dim | Choose a fully lit frame explicitly. Check the actual thumbnail at feed and profile sizes before submitting. |
+| Facebook scheduler | The approved video is attached but the tool has no cover control | Try the authorized scheduler UI. Hold the draft if selection is unavailable. Never silently accept an automatic cover. |
+| Facebook delivery | Published status but a black Page tile | Verify the post ID, correct the cover in place when authorized, then reload and inspect the same tile. |
+| LinkedIn delivery | Video plays but the Videos grid shows a dark frame | Keep the original. Check editing options and obtain explicit replacement and deletion approval if needed. Verify the new permalink, cover, caption and video before retiring the old one. |
+| Scheduled delivery | A cover is selected but the post is not live yet | Record preview evidence and leave the live thumbnail check pending. |
+| Separate destinations | The Facebook cover passed | Inspect LinkedIn independently, even with the same file. |
 | Portrait false positive | 9:16 poster contains 16:9 panels | Hold production; require individual target-ratio frames or explicitly labelled crop proof |
 | Text leakage | Scene image contains baked-in storyboard title/timecodes | Reject as clean production art; repair/reframe and inspect sampled exported frames |
 | Silent audio truncation | Output encodes only initial part of supplied audio | Reject; verify complete video/audio decode, frame count and durations |
@@ -19,4 +25,4 @@ These are **review scenarios**, not automated end-to-end tests. The observed pro
 
 **Observed bounded case (November 2026):** a 9:16, 1080×1920, approximately 168-second full-song export passed structural decoding. A large initial export exceeded one transfer route's file-size ceiling; a smaller full-duration 1080p derivative uploaded to Drive. Import initially failed while the file remained restricted and then succeeded after user-approved link sharing. The planner accepted a scheduled Reel before its 90-second constraint surfaced. The **same scheduled post** was subsequently updated to a standard Facebook video with a pending status. This verifies scheduling and update, **not** confirmed Facebook delivery.
 
-**Minimum evidence to close:** media hashes/dimensions/durations and decode receipts; manual inspection scope; publishing type/time/permission; social connector import receipt; scheduled post identity; separate delivery-status/URL evidence; explicit approval and unresolved limitations. Keep specific account IDs, post identifiers, URLs and private media in the restricted project record.
+**Minimum evidence to close:** media hashes/dimensions/durations and decode receipts; manual inspection scope; publishing type/time/permission; social connector import receipt; scheduled post identity; selected cover and per-platform live thumbnail evidence, separate delivery-status/URL evidence; explicit approval and unresolved limitations. Keep specific account IDs, post identifiers, URLs and private media in the restricted project record.
